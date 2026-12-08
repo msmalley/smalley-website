@@ -53,13 +53,15 @@ AI-augmented engineering methodology applied to framework-level architecture. Bu
 
 • Built and deployed the first board game MCP server (tools.moddable.games): 94 AI-callable tools, Cloudflare Worker with Durable Object sessions, MCP + REST + OpenAPI + llms.txt, serving 250K+ requests per week from external AI agents
 
-• Engineered the AI and test layers: minimax with transposition tables and quiescence search, MCTS, per-family evaluators and opening books, backed by 6,887 tests across 211 suites
+• Engineered the AI and test layers: minimax with transposition tables and quiescence search, MCTS, per-family evaluators and opening books, and an AI for hidden-piece games that plays from its own side's view, backed by 6,887 tests across 211 suites
 
 • Shipped 535 commits across 10+ repositories in 16 days using LLM-augmented development. Demonstrates the methodology's viability for startup-speed delivery at architecture quality
 
 • Designed and deployed autonomous agent orchestration: Researcher and Builder routines on cloud infrastructure manage a 6-repo production pipeline via label-triggered coordination. Research agents investigate and verify sources; Builder agents branch, implement, test, and merge. The system ships rulebooks, resolves issues, and expands content continuously without a terminal open
 
-• Built Neon Knights, a cyberpunk RPG produced by a local open-model pipeline (Stable Audio Open, Kokoro text-to-speech, SDXL with ControlNet, Depth Anything V2 and SAM 2 for motion, CLAP output checks): 9 maps, 144 interiors and 414 placed characters. Live character conversation runs on Cloudflare Workers AI (Llama 3.2 with MeloTTS), and its in-game board games are played on the Moddable engine, a second product built on the same consumer APIs
+• Built and open-sourced ForgeHorde (MIT), a private studio of open models on one laptop: 36 tools behind one REST API and MCP server, scoped agent keys with an audit log, a memory-aware job queue, and licence tracing on every export. Evaluation-first model selection: retrieval over a 1,304-document corpus took a small local model from 6 to 44 of 50 checked answers; 130 commits in four weeks
+
+• Built Neon Knights, a cyberpunk RPG whose sound, voices and motion came from that local pipeline: 9 maps, 144 interiors and 414 placed characters. Live character conversation runs on Cloudflare Workers AI (Llama 3.2 with MeloTTS), and its in-game board games are played on the Moddable engine, a second product built on the same consumer APIs
 
 Head of Engineering — CakeDefi — Singapore
 

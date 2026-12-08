@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B0F1A">
+<meta name="robots" content="noindex, nofollow">
+<style>html{background:#0B0F1A}body{opacity:0;transition:opacity .15s ease}</style>
+<title>After District 42: The Scripts Became a Studio — Mark Smalley</title>
+<meta name="description" content="Six days after the District 42 post, the scripts behind it became ForgeHorde: an open-source studio of local models on a 16 GB laptop, with editors, an agent API and licence tracking. What it fixed from the missing list, and what it still cannot do.">
+<link rel="canonical" href="https://smalley.my/thoughts/forgehorde-after-district-42/">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/_sm.css?v=1.0.51">
+<link rel="stylesheet" href="../../css/thoughts.css?v=1.0.51">
+<link rel="stylesheet" href="../../css/pages.css?v=1.0.51">
+</head>
+<body>
+<div id="nav-root"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Thoughts</div>
+    <h1>After District 42: The Scripts Became a Studio</h1>
+  </div>
+</section>
+
+<section class="page-content">
+  <div class="container">
+    <div class="article-content">
+      <div class="article-date">December 2026 · 14 min read</div>
+
+      <figure>
+        <video src="../../img/thoughts/forgehorde/pour.mp4" poster="../../img/thoughts/forgehorde/pour-poster.webp" autoplay muted loop playsinline aria-label="A painted forge: molten metal pours from a tilted crucible along a channel into a row of stone moulds, sparks rising and steam drifting"></video>
+        <figcaption>The pour from the <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde</a> site: a still from FLUX.2 Klein 4B set moving by Wan 2.2, both run by ForgeHorde on the same laptop, started by a single script</figcaption>
+      </figure>
+
+      <p>A month ago I wrote up <a href="../../thoughts/neon-knights-local-models/">District 42</a>, the first district of a cyberpunk role-playing game built mostly by scripts, with its sound, voices and motion made by open models on a 16 GB MacBook. The post ended with a list of what was still missing, and it was longer than the list of what worked.</p>
+
+      <p>Since then the game has had five commits. The tools behind it have had 130. Six days after that post went up, the loose collection of scripts I had been running from a terminal became one console, and that console has since grown into <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde</a>: an open-source studio of open models that runs privately on one machine. As of today it is public on <a href="https://github.com/Moddable-Games/forgehorde" target="_blank" rel="noopener">GitHub</a> under the MIT licence.</p>
+
+      <p>This post is what happened in between: why the scripts had to become a product, what it fixed from that missing list, what it still cannot do, and what a month of measuring local models on a laptop taught me that the model cards did not.</p>
+
+      <table>
+        <thead>
+          <tr><th>ForgeHorde</th><th>Today (0.13.0)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tools</td><td>36, each a form in the browser, a REST call and an MCP call</td></tr>
+          <tr><td>Editors</td><td>Sprite, Audio, Video, Design and Scene, saved on the server</td></tr>
+          <tr><td>Models</td><td>Chat, coding, image, video, voice, music, sound and 3D, each run by its own engine with no network</td></tr>
+          <tr><td>Agents</td><td>Scoped keys in the macOS Keychain, every call logged, decisions held for the owner</td></tr>
+          <tr><td>Machine</td><td>A 16 GB Apple Silicon laptop, one heavy job at a time</td></tr>
+          <tr><td>Cost</td><td>No cloud service and no credits: time and disk space</td></tr>
+          <tr><td>Built</td><td>12 November to 8 December 2026, 130 commits</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Why the scripts had to become a studio</h2>
+
+      <p>District 42 was made by about a hundred scripts, and each model had its own. One script drew pictures, another made sound effects and asked a second model to judge them, another voiced lines and another cut figures out of backgrounds. They worked, but only for me, only from a terminal, and only if I remembered which of them could never run at the same time.</p>
+
+      <p>Three problems kept coming back. Nothing knew what anything else was doing, so two heavy jobs could start together, and on 16 GB that nearly took the laptop down. Results landed in folders with no record of which model made them, from what, or under which licence. There was also no way for an agent to use any of it safely, which mattered because most of the work was already being done with a coding assistant at my side.</p>
+
+      <p>On 12 November I started a small console to fix the first problem: a chat page over local models, a queue that ran one heavy job at a time, and an API with keys so an agent could use the same models I could. I named it ForgeHorde that afternoon. Every script that proved itself since then has become a tool inside it.</p>
+
+      <h2>Plan, Define, Ideate, Edit</h2>
+
+      <p>ForgeHorde is grouped by the work being done rather than by model, because nobody making a game thinks "I need a diffusion model". They think "I need this character walking left".</p>
+
+      <ul>
+        <li><strong>Plan</strong> — chat with local models through Ollama and Apple's MLX, and compare several on the same prompt</li>
+        <li><strong>Define</strong> — People, Places and Scripts: a character keeps their rules, approved pictures, poses and voice, and every drawing and voice tool reads them</li>
+        <li><strong>Ideate</strong> — the 36 tools: pictures, pixel art, cut-outs, depth and layers, music, sound, acted and cloned voices, talking heads, video and 3D</li>
+        <li><strong>Edit</strong> — ForgeHorde's own Sprite, Audio, Video, Design and Scene editors, with open plug-in formats for shader effects and browser synths</li>
+        <li><strong>Curate</strong> — a Gallery that works as an inbox: every result waits for a title, tags and a decision</li>
+        <li><strong>Analyze</strong> — the job queue, evaluations on my own data and a coding bench</li>
+        <li><strong>Govern</strong> — per-agent keys, the audit log, and the decisions agents are not allowed to make</li>
+      </ul>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/define-people.jpg" alt="ForgeHorde's People page: eight characters from Neon Knights as cards, including DJ Neon, The Knight, Pim, Riot Police and The Shaman, each with kept pictures and a count waiting for review; The Knight and The White Knight are marked Face hidden" loading="lazy">
+        <figcaption>People: the Neon Knights cast as records the tools read. The Knight is marked Face hidden, and every drawing tool keeps that rule.</figcaption>
+      </figure>
+
+      <p>The People page is the part I would least want to lose. The game's hero is a hooded figure whose face, skin and gender are never shown. In District 42 that rule lived in my head and in the prompts I remembered to write it into. In ForgeHorde it is part of the character's record, and a run that would break it is refused before it reaches the queue: a gendered word for a character kept neutral, or a hidden face that neither the prompt nor its Avoid list guards.</p>
+
+      <h2>Down the missing list</h2>
+
+      <p>The District 42 post listed what local models could not yet do for the game. Here is where each of the ones that ForgeHorde touches stands now.</p>
+
+      <h3>Pixel art that behaves like pixel art</h3>
+
+      <p>This was the biggest gap, and it is narrower now rather than closed. A trial on 24 November put four free pixel art add-ons (LoRAs) against the SDXL set-up the game had used, on the same four prompts. The winner, a LoRA for FLUX.2 Klein 4B released under Apache 2.0, drew the cleanest outlines and the most readable objects in 65 to 76 seconds a picture, against 120 to 137 seconds for the SDXL route. It also painted its own trigger word, "PXART4", onto a shop sign and a vending machine. Dropping the word kept the style and lost the graffiti.</p>
+
+      <p>Even the best model still paints an impression of pixels, with smooth shading inside the outlines. So the tool now finishes every picture with a true-pixel cut at 8 or 16 pixels, and the part a model cannot do moved into an editor. ForgeHorde's own Sprite editor replaced Pixelorama on 18 November: selections, transforms, mirrored drawing, dithering, frame timings and tags, palette files and GIF export, with tweens that move, fade or reshape a figure across frames in whole pixels and the sprite's own colours.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/edit-sprite.jpg" alt="ForgeHorde's Sprite editor showing a flaming pixel art skull, a 29-frame strip along the bottom, drawing tools on the left and layers, motion and effects panels on the right" loading="lazy">
+        <figcaption>The Sprite editor: a 29-frame flying skull, with the frames along the bottom and motion and effects on the right</figcaption>
+      </figure>
+
+      <h3>Characters that walk</h3>
+
+      <p>The local walk cycles in District 42 fell apart, and the trial that followed explained why. Klein follows the pose of the first reference picture it is given and ignores a pose drawn in the second, so asking it for "the same character, walking" returns the same character, standing. Boards work far better: ask for four views in one picture and the costume, colours and size hold across all four.</p>
+
+      <p>Video models had the same habit in a different form. Wan 2.2, given the standing hero in a long robe, changed the pixels round the legs by about 1.5 levels a frame: almost still. Given the same hero drawn mid-stride, it walked, at 5.2 levels a frame. The start pose decides whether anything moves at all. The tool that came out of this is Rig walk, which takes one standing character, rigs the legs and arms with OpenBone (MIT) and draws a four-way walk sheet, with no video model involved.</p>
+
+      <h3>Voices that act</h3>
+
+      <p>Every line in District 42 was voiced by Kokoro, which speaks a line as written and takes no direction. ForgeHorde's Expressive speech tool puts five newer voice models on Apple's MLX beside it, and I tested them the way the game needs them: six lines (calm, angry, sad, whispered, laughing and excited) through six models, every take transcribed by Whisper and checked against the script.</p>
+
+      <p>Kokoro, Chatterbox and both modes of Qwen3-TTS were word-perfect on all six. Dia garbled one line and, on another, looped "bye-bye" for 17 seconds. VoxCPM2 read its acting instructions aloud ("Furious, shouting, hey!") on every line. It had been given the words of the voice recording it was cloning as well as the recording; given the recording alone, it was word-perfect too. That was a fault in how I called it rather than in the model, and the transcriber caught it on the first pass. VoxCPM2 is now the default: Apache 2.0, 3.2 GB, about 13 seconds a line, cloning a voice and acting to a written instruction in one call.</p>
+
+      <p>The same check found the real problems in the game's existing lines. Whisper over 744 scripted lines turned up names said wrong: "Amunet" came out as "I'm a net". Nine names were re-recorded with a spelling the voice reads correctly, while the line shown on screen stays as written.</p>
+
+      <h3>Faces that talk</h3>
+
+      <p>Only the Ripperdoc talks back in District 42, in text and voice. A Talking head tool now turns a portrait and a voice line into a speaking video at about 70 milliseconds a frame on the Mac's GPU. Apple's Neural Engine failed the model's own quality check, so it is not used. High-resolution portraits hold up far better than small faceset cells, and the emotion setting barely changed the face: choosing a matching expression from the character's faceset did much more.</p>
+
+      <p>Characters whose faces are covered (a visor, an LED mask) are animated anyway. A second tool, Talking rig, splits a character into layers for a puppet that turns its head, blinks and speaks, and for a face without a human mouth it draws lit overlays that follow the speech instead.</p>
+
+      <h3>Every game the engine can play</h3>
+
+      <p>This item was never ForgeHorde's to fix, and the city's clubs still hold only chess, shogi and xiangqi. The <a href="../../thoughts/the-moddable-layer-cake/">Moddable engine</a> underneath them has moved, though, and in the direction the city needs. It plays <span data-stat="variants">322</span> variants across <span data-stat="families">31</span> families today, and December's additions are the kind a back room in District 42 is made for.</p>
+
+      <ul>
+        <li><strong>The Landlord's Game</strong> — Elizabeth Magie's 1906 edition, the game Monopoly was later taken from, played to its own rules: auctions, houses, franchises, Speculation, Chance and Jail, with Monarch of the World, the Single Tax variant and the 1932 Prosperity rules beside it</li>
+        <li><strong>Hidden pieces</strong> — L'Attaque, Dover Patrol, Aviation and Tri-Tactics on a new combat plugin, with an AI that plays from its own side's view: it builds a belief about the board from what it can see and the opening position, and never peeks</li>
+        <li><strong>Seats that see only their own cards</strong> — a game held on a server refuses a move from the wrong seat and sends each seat only what it may see, which is what a poker den with real players (or agents playing as players) needs</li>
+      </ul>
+
+      <h2>Your own data beats a bigger model</h2>
+
+      <p>The first thing ForgeHorde measured was not pictures. It was whether a small model on a laptop could answer questions about my own work. I built a corpus of 1,304 documents from the Moddable rulebooks, engine, tools and site, with the licence of every source recorded, and wrote 50 questions whose answers are quoted from it and checked word for word.</p>
+
+      <p>Closed book, the best small model got 6 of 50 right. Most of what it said was a guess or something it half-remembered from the public version of a game. Given four passages found by plain word search, the same model got 44 of 50. Word search put the right passage in front of the model for 48 of the 50 questions, and the fancier search by meaning did not beat it (47). The game told the same story: Qwen3.5 9B answered none of 12 questions about the Neon Knights repository on its own, and 10 of 12 with the repository's own passages.</p>
+
+      <p>That result set the order of everything after it. Own the corpus and the evaluation first, look things up second, and fine-tune only where the evaluation shows a gap that retrieval cannot close. It also showed how much the runtime matters: the same 9-billion-parameter model ran about 30% faster through MLX than through Ollama (33.6 tokens a second against 25.8), peaked at 14.2 GB of memory rather than 16.1, and added nothing to swap where Ollama pushed out 4.5 GB.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/analyze-jobs.jpg" alt="ForgeHorde's Jobs page: a Waiting on you panel with nothing open, then three lanes; the heavy lane is paused while a site art pour clip finishes with ten jobs waiting, the light lane is idle and the script lane is running the site pour clip" loading="lazy">
+        <figcaption>The Jobs page: one heavy job, one light job and one agent script at a time, with everything else waiting in line</figcaption>
+      </figure>
+
+      <h2>Agents as users, on a short leash</h2>
+
+      <p>Everything in ForgeHorde is a tool with a form, a REST endpoint and an MCP tool, so a person in the browser and an agent in a terminal use exactly the same thing. That only works if the agent's access is narrower than mine, so every agent gets its own key with only the scopes it needs (chat, run tools, read outputs, admin). The key lives in the macOS Keychain and ForgeHorde stores only its hash. Every call is logged, and when an agent needs a decision that is mine to make, it files a review that waits on the Jobs page until I answer it.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/govern-keys.jpg" alt="ForgeHorde's Keys page: make a key for an agent by name, with scope checkboxes for chat, run-tools, read-outputs and admin, and a line explaining what each scope allows" loading="lazy">
+        <figcaption>Keys: each agent gets only the scopes it needs, and the key itself never leaves the Keychain</figcaption>
+      </figure>
+
+      <p>Agents that chain several tools can send ForgeHorde one JavaScript script instead of a call per step. The script runs in a sandbox with no network and no files, as the agent's own key, in its own lane of the queue, and it is never run twice. The clip at the top of this post was made that way: one script asked for the picture to be set moving, and its result is the video.</p>
+
+      <p>The same models are also served through an OpenAI-style endpoint, so existing coding tools can use them. On a throwaway branch, Aider driving Qwen3.5 9B fixed a function with two bugs, running the tests and retrying until they passed. Since 5 December, ForgeHorde's own Chat can act as well: with one box ticked, a local model looks up the docs, finds the right tool, reads its inputs and queues the run itself, with a character from People attached and their rules kept, and it is limited to three runs per message.</p>
+
+      <h2>Licences as a feature</h2>
+
+      <p>Open models are not all open in the same way, and a picture is only as usable as the model that drew it. Every model ForgeHorde has tried has a research record with the licence read from its source, and every result has a file beside it naming the tool, model, licence, inputs and job that made it.</p>
+
+      <p>When a design is exported, ForgeHorde traces every picture in it back to its model and warns about the non-commercial ones, and it tells two kinds apart: models whose terms still allow their pictures to be used commercially, and models whose terms need checking first (FLUX.2 Klein 9B among them). The art on the <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde site</a> was made only with models whose licences allow published, commercial use: FLUX.2 Klein 4B and Wan 2.2 under Apache 2.0 and BiRefNet under MIT. Each picture there was matched back to the job that made it.</p>
+
+      <p>Outside code gets the same caution. Every cloned engine runs under a macOS sandbox profile first: no network, writes only inside its own folder, and no access to keys, SSH or cloud credentials.</p>
+
+      <h2>What the laptop taught me that the model cards did not</h2>
+
+      <p><strong>Memory, not prompts, explains most failures.</strong> On 16 GB, most of the generation jobs that "failed" had simply been stopped by macOS when memory ran out. The fix was in the queue (one heavy job at a time, each job's memory peak recorded) and in saying so on the job card in plain words, not in a better model.</p>
+
+      <p><strong>One heavy job at a time is not enough.</strong> After a layer-splitting run that took 67 minutes and peaked at 21 GB, the next image job crawled through swap and was stopped at 11 of its 12 pictures. The machine needs time to settle between big jobs. The queue now also has an overnight window: the longest jobs wait for 23:00 and leave a summary of what ran for the morning.</p>
+
+      <p><strong>Speeds on a model card do not transfer.</strong> "A few seconds" for a music model turned out to be on an NVIDIA card; the Mac route is a separate MLX build with its own weights. A 14-billion-parameter video model took about three hours for 33 frames and produced nothing usable, so it was removed. Swapping in a tiny decoder turned a three-hour video decode into minutes.</p>
+
+      <p><strong>Bigger than the machine is sometimes possible.</strong> A 35-billion-parameter mixture-of-experts model, 21 GB on disk, ran in under 3 GB of memory by streaming its weights from the SSD. At about two tokens a second it is too slow for chat, though fast enough for an evaluation run queued behind everything else.</p>
+
+      <p><strong>Check a model with a model, then write down what you found.</strong> The District 42 lesson held: Whisper caught what my ears missed. ForgeHorde made it a habit. Every model tried gets a record of its licence, timings and verdict, kept or removed, and one tidy-up after a round of trials gave back about 55 GB of disk.</p>
+
+      <h2>What is still missing</h2>
+
+      <p>A month ago this list was about the game. Now it is about the studio as well.</p>
+
+      <p><strong>The city itself.</strong> The buildings that do not match the new streets, the half-furnished interiors, the people who never walk indoors and the monorail that will not stop at its platform are all still where the District 42 post left them. Some of the tools for them now exist. The game has not had the hours.</p>
+
+      <p><strong>A model that knows Moddable.</strong> Retrieval answers most of the questions. Fine-tuning waits until the evaluation shows a gap that looking things up cannot close.</p>
+
+      <p><strong>Local agents closing real issues.</strong> Aider fixed one function on a throwaway branch. The long-term test is a local model working through the Moddable engine's own GitHub issues on throwaway branches, checked by the engine's own tests, and the first issue in ForgeHorde's tracker is left open on purpose as its test case.</p>
+
+      <p><strong>Beyond one laptop.</strong> ForgeHorde can already list a model on another machine beside the local ones. Serving the studio itself to more than one person is still on the roadmap.</p>
+
+      <h2>Why open it up</h2>
+
+      <p>The District 42 post ended by saying the game was never the product: it was about improving my workflows and learning what local models can and cannot do on a laptop. ForgeHorde is that workflow, turned into something someone else can run. It makes characters, voices, pictures, music, film and 3D privately on your own machine, with no cloud service and no credits, and it keeps every result editable, licensed and traceable.</p>
+
+      <p>It is a <a href="https://moddable.games" target="_blank" rel="noopener">Moddable Games</a> open-source project, MIT licensed, and it starts like this on an Apple Silicon Mac:</p>
+
+      <pre><code class="language-bash">git clone https://github.com/Moddable-Games/forgehorde.git
+cd forgehorde
+brew install ollama &amp;&amp; brew services start ollama
+ollama pull qwen3.5:9b
+python3.12 -m venv .venv &amp;&amp; .venv/bin/pip install -r server/requirements.txt
+bin/forge</code></pre>
+
+      <p>The <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde site</a> walks through the studio screen by screen, in two languages: one for developers that names every model, and one for creators that never mentions AI at all. The <a href="https://github.com/Moddable-Games/forgehorde" target="_blank" rel="noopener">repository</a> has the roadmap, every model tried with its licence and verdict, and the open issues. District 42 is still <a href="https://neon.smalley.my" target="_blank" rel="noopener">playable in the browser</a>, and the Ripperdoc is still the only one who will talk back. For now.</p>
+
+      <div class="article-tags">
+        <a class="pill" href="../../explore/?tag=AI/LLM">AI/LLM</a>
+        <a class="pill" href="../../explore/?tag=Open source">Open source</a>
+        <a class="pill" href="../../explore/?tag=Moddable Games">Moddable Games</a>
+        <a class="pill" href="../../explore/?tag=Game design">Game design</a>
+        <a class="pill" href="../../explore/?tag=MCP">MCP</a>
+        <a class="pill" href="../../explore/?tag=Ollama">Ollama</a>
+        <a class="pill" href="../../explore/?tag=MLX">MLX</a>
+        <a class="pill" href="../../explore/?tag=FLUX.2 Klein">FLUX.2 Klein</a>
+        <a class="pill" href="../../explore/?tag=Wan 2.2">Wan 2.2</a>
+        <a class="pill" href="../../explore/?tag=VoxCPM2">VoxCPM2</a>
+        <a class="pill" href="../../explore/?tag=Whisper">Whisper</a>
+        <a class="pill" href="../../explore/?tag=Qwen3.5">Qwen3.5</a>
+        <a class="pill" href="../../explore/?tag=Kokoro">Kokoro</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+<script src="../../js/sm-loader.js?v=1.0.51"></script>
+</body>
+</html>

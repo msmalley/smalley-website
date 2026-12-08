@@ -46,6 +46,11 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 
 ## Changelog
 
+#### 2026-12-08
+- Draft article (not yet listed): "After District 42: The Scripts Became a Studio", on ForgeHorde, the open-source local model studio that grew out of the Neon Knights scripts
+- CTO, DevRel and RegTech CVs add ForgeHorde: agent API and MCP, evaluation-first model choice, and governance (scoped keys, audit log, licence checks) for the RegTech reader
+- Live-stat fallbacks and CV figures brought up to date with the Moddable engine: 322 variants across 31 families, 94 MCP tools, eight board topologies
+
 #### 2026-11-06
 - New article: "District 42: A Cyberpunk City Built by Scripts and Brought to Life on a Laptop", on building the Neon Knights city in RPGJS Studio with scripts and local models, with playable music and voice samples in its tables
 - Article tables can carry play buttons for short audio clips (`js/sm-audio-samples.js`)

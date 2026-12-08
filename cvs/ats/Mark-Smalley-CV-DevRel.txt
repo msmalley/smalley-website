@@ -38,11 +38,13 @@ Written & Published
 
 Open Source & Developer Community
 
-• Moddable Engine — micro-kernel board game engine with a family-agnostic play SDK and embed protocol: 322 playable variants across 31 families compose from shared movement primitives over eight pluggable topologies. Developer guides, plugin tutorials, and a full API reference ship alongside it
+• Moddable Engine — micro-kernel board game engine with a family-agnostic play SDK and embed protocol: 322 playable variants across 31 families over eight pluggable topologies, with developer guides, plugin tutorials and a full API reference
 
 • Moddable Rules (rules.moddable.games) — open rulebook system and JSON API: 46 games and 296 variants generate 513 rule pages and 667 PDFs from a single content source, with oracle tables and entity indexes exposed to developers and AI agents
 
-• MCP Tools Server (tools.moddable.games) — first board game engine MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt on a Cloudflare Worker, serving 250K+ requests per week from external AI agents. Connect with one command from any MCP client
+• MCP Tools Server (tools.moddable.games) — first board game engine MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt on a Cloudflare Worker, serving 250K+ requests per week from external AI agents
+
+• ForgeHorde (github.com/Moddable-Games/forgehorde) — MIT-licensed studio of local open models: 36 tools, each a browser form, REST call and MCP tool, with a plug-in format and a public record of every model tried
 
 • SADO Protocol (github.com/sadoprotocol) — co-authored open-source, self-authenticating decentralised order-book for Bitcoin Ordinals; adopted by Ordzaar and third-party exchanges
 

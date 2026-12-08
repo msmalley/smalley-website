@@ -44,7 +44,7 @@ Open Source & Developer Community
 
 • MCP Tools Server (tools.moddable.games) — first board game engine MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt on a Cloudflare Worker, serving 250K+ requests per week from external AI agents
 
-• ForgeHorde (github.com/Moddable-Games/forgehorde) — MIT-licensed studio of local open models: 36 tools, each a browser form, REST call and MCP tool, with a plug-in format and a public record of every model tried
+• ForgeHorde (github.com/Moddable-Games/forgehorde) — MIT-licensed studio of local open models: 42 tools, each a browser form, REST call and MCP tool, with a plug-in format and a public record of every model tried
 
 • SADO Protocol (github.com/sadoprotocol) — co-authored open-source, self-authenticating decentralised order-book for Bitcoin Ordinals; adopted by Ordzaar and third-party exchanges
 

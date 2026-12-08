@@ -536,6 +536,29 @@
   border: 1px solid var(--sm-border);
   margin: 0 0 8px;
 }
+.article-content .figure-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 8px;
+}
+.article-content .figure-trio video {
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 0 0 6px;
+}
+.article-content .figure-trio-label {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--sm-muted);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .article-content .figure-trio {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
 .article-content figcaption {
   font-size: 0.85rem;
   color: var(--sm-muted);

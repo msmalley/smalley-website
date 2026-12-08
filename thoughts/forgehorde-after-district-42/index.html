@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <style>html{background:#0B0F1A}body{opacity:0;transition:opacity .15s ease}</style>
 <title>After District 42: The Scripts Became a Studio — Mark Smalley</title>
-<meta name="description" content="Six days after the District 42 post, the scripts behind it became ForgeHorde: an open-source studio of local models on a 16 GB laptop, with editors, an agent API and licence tracking. What it fixed from the missing list, and what it still cannot do.">
+<meta name="description" content="Six days after the District 42 post, the scripts behind it became ForgeHorde: an open-source studio of local models with five editors where people and agents work on the same pictures, songs, films and characters. District 42, taken through all of them.">
 <link rel="canonical" href="https://smalley.my/thoughts/forgehorde-after-district-42/">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
@@ -28,26 +28,26 @@
 <section class="page-content">
   <div class="container">
     <div class="article-content">
-      <div class="article-date">December 2026 · 14 min read</div>
+      <div class="article-date">December 2026 · 22 min read</div>
 
       <figure>
-        <video src="../../img/thoughts/forgehorde/pour.mp4" poster="../../img/thoughts/forgehorde/pour-poster.webp" autoplay muted loop playsinline aria-label="A painted forge: molten metal pours from a tilted crucible along a channel into a row of stone moulds, sparks rising and steam drifting"></video>
-        <figcaption>The pour from the <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde</a> site: a still from FLUX.2 Klein 4B set moving by Wan 2.2, both run by ForgeHorde on the same laptop, started by a single script</figcaption>
+        <video src="../../img/thoughts/forgehorde/c11-film.mp4" poster="../../img/thoughts/forgehorde/c11-film.jpg" autoplay muted loop playsinline controls aria-label="A short film: a hooded figure on a District 42 rooftop under a red moon, the title District 42 fading in, rain falling and then snow, with captions reading Rain, and the neon wakes up, Then the snow, and Every layer, title and cut stays editable"></video>
+        <figcaption>A title-screen test for Neon Knights: one rooftop picture cut into depth layers and finished in ForgeHorde's Video editor with titles, weather, transitions and a soundtrack. Turn the sound on to hear it.</figcaption>
       </figure>
 
       <p>A month ago I wrote up <a href="../../thoughts/neon-knights-local-models/">District 42</a>, the first district of a cyberpunk role-playing game built mostly by scripts, with its sound, voices and motion made by open models on a 16 GB MacBook. The post ended with a list of what was still missing, and it was longer than the list of what worked.</p>
 
       <p>Since then the game has had five commits. The tools behind it have had 130. Six days after that post went up, the loose collection of scripts I had been running from a terminal became one console, and that console has since grown into <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde</a>: an open-source studio of open models that runs privately on one machine. As of today it is public on <a href="https://github.com/Moddable-Games/forgehorde" target="_blank" rel="noopener">GitHub</a> under the MIT licence.</p>
 
-      <p>This post is what happened in between: why the scripts had to become a product, what it fixed from that missing list, what it still cannot do, and what a month of measuring local models on a laptop taught me that the model cards did not.</p>
+      <p>Most of what is interesting about it is not the models. It is the five editors around them, where a picture, a song, a film or a character stays something that can still be changed, by me in a browser or by an agent through an API, on the same saved copy. This post takes District 42 through all five: the same street, landmarks, soundtrack and characters from the first post, in the states they reached once they could be edited rather than only generated.</p>
 
       <table>
         <thead>
           <tr><th>ForgeHorde</th><th>Today (0.13.0)</th></tr>
         </thead>
         <tbody>
-          <tr><td>Tools</td><td>36, each a form in the browser, a REST call and an MCP call</td></tr>
-          <tr><td>Editors</td><td>Sprite, Audio, Video, Design and Scene, saved on the server</td></tr>
+          <tr><td>Editors</td><td>Sprite, Audio, Video, Design and Scene, saved on the server with every revision numbered</td></tr>
+          <tr><td>Tools</td><td>42, each a form in the browser, a REST call and an MCP call</td></tr>
           <tr><td>Models</td><td>Chat, coding, image, video, voice, music, sound and 3D, each run by its own engine with no network</td></tr>
           <tr><td>Agents</td><td>Scoped keys in the macOS Keychain, every call logged, decisions held for the owner</td></tr>
           <tr><td>Machine</td><td>A 16 GB Apple Silicon laptop, one heavy job at a time</td></tr>
@@ -64,15 +64,17 @@
 
       <p>On 12 November I started a small console to fix the first problem: a chat page over local models, a queue that ran one heavy job at a time, and an API with keys so an agent could use the same models I could. I named it ForgeHorde that afternoon. Every script that proved itself since then has become a tool inside it.</p>
 
+      <p>The bigger reason only became clear once the console existed. A script, like a model, hands back a finished file. If the rain is too heavy or the hero stands in the wrong place, you start again, and so does the agent working with you. What the game needed was somewhere a picture, a song or a film stays an object with layers, tracks and revisions, that I can open in a browser and an agent can open through the API, and that both of us can change without starting over. ForgeHorde is that place first, and a model launcher second.</p>
+
       <h2>Plan, Define, Ideate, Edit</h2>
 
       <p>ForgeHorde is grouped by the work being done rather than by model, because nobody making a game thinks "I need a diffusion model". They think "I need this character walking left".</p>
 
       <ul>
         <li><strong>Plan</strong> — chat with local models through Ollama and Apple's MLX, and compare several on the same prompt</li>
-        <li><strong>Define</strong> — People, Places and Scripts: a character keeps their rules, approved pictures, poses and voice, and every drawing and voice tool reads them</li>
-        <li><strong>Ideate</strong> — the 36 tools: pictures, pixel art, cut-outs, depth and layers, music, sound, acted and cloned voices, talking heads, video and 3D</li>
-        <li><strong>Edit</strong> — ForgeHorde's own Sprite, Audio, Video, Design and Scene editors, with open plug-in formats for shader effects and browser synths</li>
+        <li><strong>Define</strong> — People, Places and Scripts: a character or location keeps its rules, approved pictures and voice, and every drawing and voice tool reads them</li>
+        <li><strong>Ideate</strong> — the 42 tools: pictures, pixel art, cut-outs, depth and layers, redraws, music, stems and notes, acted and cloned voices, talking heads, video and 3D</li>
+        <li><strong>Edit</strong> — the Sprite, Audio, Video, Design and Scene editors, with open plug-in formats for shader effects and browser synths</li>
         <li><strong>Curate</strong> — a Gallery that works as an inbox: every result waits for a title, tags and a decision</li>
         <li><strong>Analyze</strong> — the job queue, evaluations on my own data and a coding bench</li>
         <li><strong>Govern</strong> — per-agent keys, the audit log, and the decisions agents are not allowed to make</li>
@@ -85,20 +87,138 @@
 
       <p>The People page is the part I would least want to lose. The game's hero is a hooded figure whose face, skin and gender are never shown. In District 42 that rule lived in my head and in the prompts I remembered to write it into. In ForgeHorde it is part of the character's record, and a run that would break it is refused before it reaches the queue: a gendered word for a character kept neutral, or a hidden face that neither the prompt nor its Avoid list guards.</p>
 
-      <h2>Down the missing list</h2>
+      <h2>Five editors, one city</h2>
 
-      <p>The District 42 post listed what local models could not yet do for the game. Here is where each of the ones that ForgeHorde touches stands now.</p>
+      <p>Every editor saves its work on the ForgeHorde server rather than in the browser, with a revision number that goes up on every save. The page I work in and an agent calling the API read and write the same object, and what an editor shows on screen and what it exports are drawn by the same engine, so there is no second render that comes out differently. A render is a job like any other: it names the design or film and the revision it came from, so any picture can be traced back and made again.</p>
+
+      <p>In practice the work is shared. The first Neon Knights comic was built by an agent through the API and had reached revision 68 before I opened the same design in the browser to check it. The street scene below went the other way: I made it in the browser, and the redraws that followed were queued from it. Every one of the five editors has District 42 in it somewhere, so that is the tour.</p>
+
+      <h3>Design: one street, four ways</h3>
+
+      <p>The first District 42 post showed the street where every player wakes up: Centre Mart's striped konbini, The Velvet Glass club with its tall pink neon cat, and the noodle bar across the road, as top-down pixel art.</p>
+
+      <figure>
+        <img src="../../img/thoughts/neon-knights/d42-street-centre.jpg" alt="A District 42 street at night in pixel art: a konbini, a club with its doorman and VIP host, and a noodle bar across the road" loading="lazy">
+        <figcaption>The street as the first post showed it: the game's own map</figcaption>
+      </figure>
+
+      <p>FLUX.2 Klein 9B was given a screenshot of that street and told to keep every building in the same order, at the same widths and heights, with the same signs, words and neon colours, and to turn the pixels into concrete, brick, glass and neon tubes at eye level from across a wet road. It took 194 seconds. The hero, drawn earlier by Klein 4B and cut out with BiRefNet, went on top as a layer of its own, and the Design editor rendered that as revision 2. I then added two effect layers, fog and rain (three depths of falling streaks, slanted by the wind, with the scene dimmed under the cloud), and rendered revision 4. Both renders are jobs that name the design and the revision they came from.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/velvet-glass-revisions.jpg" alt="The same District 42 street as a photograph at night, split down the middle: on the left revision 2 with the hooded hero in front of the konbini and The Velvet Glass, on the right revision 4 of the same design with rain and fog layers added" loading="lazy">
+        <figcaption>Revision 2 and revision 4 of one design: the street photographed from the game's map, then rain and fog added as layers rather than redrawn</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/edit-design-weather.jpg" alt="ForgeHorde's Design editor with The Velvet Glass street open: a layers list with Rain, the hero pose, Fog and the street picture, the rain effect's settings for amount, speed, wind and streak length, and a notice that one picture comes from a non-commercial model" loading="lazy">
+        <figcaption>The Design editor: four layers, the rain's own settings, and a licence warning on export</figcaption>
+      </figure>
+
+      <p>The rainy street then went to the Redraw tool, which redraws a picture with anime models, in colour or as manga with one spot colour kept. At a strength of 0.25 the street stays the street: the konbini, the club's door and the cat signs survive, and only the drawing changes. Animagine took about 50 seconds a picture and Anima about 110. A manga pass with Illustrious at 0.2 kept it almost line for line.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/velvet-glass-redraws.jpg" alt="Four anime redraws of the rainy street at strength 0.25: Animagine in colour and as manga with red kept, Anima in colour and as manga with red kept" loading="lazy">
+        <figcaption>One reference, two models, two looks: colour, and manga with a single spot colour</figcaption>
+      </figure>
+
+      <p>Strength is the dial that matters, and the compare sheet exists so the choice is made by looking rather than guessing. With a short description of the scene added and the spot colour switched to magenta, twelve pictures across two models and three strengths took 38 minutes. At 0.35 both models still drew The Velvet Glass. At 0.55 Anima Aesthetic started building its own city out of cat signs, and at 0.75 the reference was only a suggestion: both models drew a new street, and the hero became someone else.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/velvet-glass-strengths.jpg" alt="A compare sheet of twelve redraws in four rows and three columns: Animagine and Anima Aesthetic, each in colour and manga, at strengths 0.35, 0.55 and 0.75; the street holds at 0.35 and is replaced by invented neon streets and cat signs by 0.75" loading="lazy">
+        <figcaption>The compare sheet: the street holds at 0.35 and is gone by 0.75</figcaption>
+      </figure>
+
+      <p>The same editor letters comics. Neon Knights #1, <em>Wake Up, District 42</em>, began as a seven-page script planned by Qwen3.5 9B on the laptop and was assembled by an agent: panels laid out from the script, each drawn with the cast's reference pictures and redrawn by an anime model, then balloons, captions and sound effects placed from the script's lines. I take it from there in the browser, moving a balloon or resizing a sound effect, and the agent can pick it up again from whatever revision I leave. Every panel drawn by a model with a non-commercial licence carries a "check" tag in the layers list, and the finished pages export as a print PDF in CMYK.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/edit-design-comic.jpg" alt="ForgeHorde's Design editor showing page 6 of the Neon Knights comic in grey manga tones with red accents: a FWOOSH sound effect selected with its font settings, speech balloons reading You're late. Again. and Again?, and a caption reading I'm missing three days of logs. I didn't want to worry you; the layers list marks four panels with a check tag" loading="lazy">
+        <figcaption>Page 6 of Neon Knights #1 in the Design editor: panels, balloons, a caption and a sound effect, each a layer</figcaption>
+      </figure>
+
+      <h3>Places: the four corners at street level</h3>
+
+      <p>District 42 ends in four landmarks, one in each corner map, and the first post showed them as the game draws them. In ForgeHorde each is a Place: its game picture, its spot on the map, the music that plays inside, and a note for every tool that draws it ("keep its signs, words and colours"). An agent asked Klein 9B to photograph each one, with the map picture first for the layout and the game picture second for the lettering, then again at eye level, with the camera at 1.6 metres and the horizon mid-frame.</p>
+
+      <figure>
+        <img src="../../img/thoughts/neon-knights/corner-landmarks.jpg" alt="The four corner landmarks in pixel art: a pyramid megastructure, a dragon pagoda, a sphinx pyramid complex and a pyramid fortress" loading="lazy">
+        <figcaption>The four corner landmarks, as the first post showed them</figcaption>
+      </figure>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/corner-landmarks-photoreal.jpg" alt="The same four landmarks as night photographs at street level in the rain: the Pyramid of the Open Eye, the Pagoda of the Canal Dragon, the Sphinx Pyramid Museum and the Fortress Pyramid, each on a wet plaza with the monorail and towers behind" loading="lazy">
+        <figcaption>The same four at street level: the eye over the door, the dragon banner, the sphinxes and the fortress's red seal all came through</figcaption>
+      </figure>
+
+      <p>All sixteen of those pictures are still marked as waiting in Places. The agent could make them, but only I can decide which one becomes the reference that the comic, the redraws and the next round of art all read from. The Pagoda is already in a rooftop scene in the Design editor, with the hero looking across at it.</p>
+
+      <h3>Video: the title screen idea, on a timeline</h3>
+
+      <p>The title screen in the first post was one still image brought to life by a depth model and about 200 lines of Python. That script is now the Parallax tool, with a second tool for weather, and the Video editor is where the results meet. The film at the top of this post is a test for a new title screen. It started as an empty rooftop over the city, drawn by Klein 9B (prompt C, seed 11, hence its name), with the hero added as a figure of their own. Parallax cut the picture into near, middle and far layers with Depth Anything V2 Small, and Klein filled in the canal hidden under the ledge so the layers could move apart without leaving a hole. In the editor each layer is a track of its own, beside the weather shots of rain and snow, three animated effects (a focus pull, neon bloom waking up and a colour shudder), two transitions, the titles and a 60-second synthwave track from ACE-Step.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/edit-video.jpg" alt="ForgeHorde's Video editor with the Rooftop C11 film open: a preview of the hooded figure under a red moon captioned Rain, and the neon wakes up, and a timeline of tracks for titles, music, weather shots, animated effects, transitions and the scene's figure layer" loading="lazy">
+        <figcaption>The rooftop film in the Video editor: titles, music, weather, effects and transitions, each on its own track</figcaption>
+      </figure>
+
+      <p>An agent built that film as the editor's example, and I can retime a title or swap the snow for fog without touching anything else. That is the difference from the first post's title screen, which was correct the moment it was rendered and could only be changed by running the script again.</p>
+
+      <h3>Audio: the soundtrack, in pieces</h3>
+
+      <p>District 42's building tracks were written as <a href="https://lmms.io" target="_blank" rel="noopener">LMMS</a> projects rather than generated as audio, so that any of them could still be opened and edited by hand. The Audio editor now opens LMMS projects and writes them back. Angels Falling, one of the DJ Kaspa tracks the club DJs play, opens as 14 tracks of samples and patterns, and the editor's mix sits within 0.2 dB of LMMS's own render. Browser synths (OB-Xd, Dexed and four more) run sealed off in their own frames and play any notes track.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/edit-audio.jpg" alt="ForgeHorde's Audio editor with Angels Falling open from its LMMS project: fourteen tracks of samples and drum patterns with their waveforms on a timeline, and a piano roll below" loading="lazy">
+        <figcaption>Angels Falling, from the clubs of District 42, opened from its LMMS project in the Audio editor</figcaption>
+      </figure>
+
+      <p>Generated music gets the same treatment. Every District 42 track quotes the city's four-note motif, D-C-A-F, so ACE-Step was asked for a title theme built on it, in D minor at 90 beats a minute. It returned 30 seconds of audio in under three minutes. Demucs split that into drums, bass and the rest in seconds, and Basic Pitch turned each stem into notes: 185 drum hits, 57 bass notes and 460 for everything else. In the Audio editor the original recording is muted and the three parts play as notes on instruments, with each stem kept underneath to switch back to. A generated song stops being a file I keep or throw away and becomes a part I can rewrite bar by bar.</p>
+
+      <h3>Sprite and Scene</h3>
+
+      <p>The Sprite editor replaced Pixelorama on 18 November and holds the hero's walk tests: selections, transforms, mirrored drawing, dithering, frame timings and tags, palette files and GIF export, with tweens that move, fade or reshape a figure across frames in whole pixels and the sprite's own colours. The Scene editor is the newest, for 3D: physically based materials, path-traced pictures, and Make realistic, which photographs a low-poly model from four sides, has Klein redraw each view, and projects the result back onto the model as its texture. District 42 has a lot of vending machines, so that is what it practised on.</p>
+
+      <h3>People: Uncle Lau, three ways</h3>
+
+      <p>Only the Ripperdoc talks back in District 42, in text and voice. Uncle Lau runs the xiangqi table in the North-East club, and he became the test for faces that talk. Every version below says the same line in the same voice, the Kokoro recording the game already uses: "Here we play xiangqi as it has always been played. The river, the palace, nothing new."</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/lau-sources.jpg" alt="Four pictures of Uncle Lau: the game's pixel art of him at a xiangqi table, his anime faceset portrait, the same portrait split into separate layers such as hair, glasses, face and hands, and a sheet of drawn mouth shapes" loading="lazy">
+        <figcaption>Where the third version came from: game art, anime faceset, layers, and a sheet of mouths</figcaption>
+      </figure>
+
+      <figure>
+        <div class="figure-trio">
+          <div>
+            <video src="../../img/thoughts/forgehorde/lau-portrait.mp4" poster="../../img/thoughts/forgehorde/lau-portrait.jpg" autoplay muted loop playsinline controls preload="none" aria-label="Uncle Lau as a photographic portrait on a grey background, speaking, his whole face and head moving"></video>
+            <p class="figure-trio-label">Photo portrait, 512 px</p>
+          </div>
+          <div>
+            <video src="../../img/thoughts/forgehorde/lau-photo.mp4" poster="../../img/thoughts/forgehorde/lau-photo.jpg" autoplay muted loop playsinline controls preload="none" aria-label="Uncle Lau as a sharper photographic portrait lit in purple, chin on his hand, speaking"></video>
+            <p class="figure-trio-label">Photo faceset, 1024 px</p>
+          </div>
+          <div>
+            <video src="../../img/thoughts/forgehorde/lau-rig.mp4" poster="../../img/thoughts/forgehorde/lau-rig.jpg" autoplay muted loop playsinline controls preload="none" aria-label="Uncle Lau as an anime puppet on white, swaying gently, his drawn mouth changing shape with the words"></video>
+            <p class="figure-trio-label">Anime puppet</p>
+          </div>
+        </div>
+        <figcaption>One line, one voice, three faces. Turn the sound on to hear him.</figcaption>
+      </figure>
+
+      <p><strong>The photo portrait</strong> was the first try: a 512-pixel photographic portrait from Klein, given to the Talking head tool, which animates a whole face from one picture at about 70 milliseconds a frame on the Mac's GPU. Apple's Neural Engine failed the model's own quality check, so it is not used. Six seconds of speech took 18 seconds. It moves convincingly and looks soft.</p>
+
+      <p><strong>The photo faceset</strong> fixed the softness. Klein 9B drew Uncle Lau in twelve expressions at 1,024 pixels, about five and a half minutes each, from his game art, and the same tool on the neutral one looked far better. Higher-resolution sources win. The emotion setting barely changed the face, while choosing the matching expression from the faceset did much more.</p>
+
+      <p><strong>The anime puppet</strong> is a different kind of thing. See-through, a layer splitter that needed eight lines changed to run on a Mac at all, cut his anime portrait into separate layers for hair, glasses, face, hands and jacket. Klein drew eight mouth shapes to match, and Catchlight (MIT or Apache 2.0) rigged it all into a puppet that sways and speaks. Making the rig is slow. Using it is not: reading the voice into mouth shapes and rendering the six-second clip took about four seconds in the light lane, with no large model loaded.</p>
+
+      <p>The first two are videos: finished, convincing, and only changeable by making them again. The third is a rig, saved as a file of its own, which any new line of dialogue can drive in seconds. For a game with 159 named characters and a line for every one of them, that is the version that scales, and the version a person and an agent can both go on editing.</p>
+
+      <h2>Down the rest of the missing list</h2>
+
+      <p>Talking faces were one item on the District 42 post's list of what local models could not yet do for the game. Here is where the others that ForgeHorde touches stand now.</p>
 
       <h3>Pixel art that behaves like pixel art</h3>
 
-      <p>This was the biggest gap, and it is narrower now rather than closed. A trial on 24 November put four free pixel art add-ons (LoRAs) against the SDXL set-up the game had used, on the same four prompts. The winner, a LoRA for FLUX.2 Klein 4B released under Apache 2.0, drew the cleanest outlines and the most readable objects in 65 to 76 seconds a picture, against 120 to 137 seconds for the SDXL route. It also painted its own trigger word, "PXART4", onto a shop sign and a vending machine. Dropping the word kept the style and lost the graffiti.</p>
-
-      <p>Even the best model still paints an impression of pixels, with smooth shading inside the outlines. So the tool now finishes every picture with a true-pixel cut at 8 or 16 pixels, and the part a model cannot do moved into an editor. ForgeHorde's own Sprite editor replaced Pixelorama on 18 November: selections, transforms, mirrored drawing, dithering, frame timings and tags, palette files and GIF export, with tweens that move, fade or reshape a figure across frames in whole pixels and the sprite's own colours.</p>
-
-      <figure>
-        <img src="../../img/thoughts/forgehorde/edit-sprite.jpg" alt="ForgeHorde's Sprite editor showing a flaming pixel art skull, a 29-frame strip along the bottom, drawing tools on the left and layers, motion and effects panels on the right" loading="lazy">
-        <figcaption>The Sprite editor: a 29-frame flying skull, with the frames along the bottom and motion and effects on the right</figcaption>
-      </figure>
+      <p>This was the biggest gap, and it is narrower now rather than closed. A trial on 24 November put four free pixel art add-ons (LoRAs) against the SDXL set-up the game had used, on the same four prompts. The winner, a LoRA for FLUX.2 Klein 4B released under Apache 2.0, drew the cleanest outlines and the most readable objects in 65 to 76 seconds a picture, against 120 to 137 seconds for the SDXL route. It also painted its own trigger word, "PXART4", onto a shop sign and a vending machine. Dropping the word kept the style and lost the graffiti. Even the best model still paints an impression of pixels, with smooth shading inside the outlines, so the tool finishes every picture with a true-pixel cut at 8 or 16 pixels, and the rest is work for the Sprite editor.</p>
 
       <h3>Characters that walk</h3>
 
@@ -113,12 +233,6 @@
       <p>Kokoro, Chatterbox and both modes of Qwen3-TTS were word-perfect on all six. Dia garbled one line and, on another, looped "bye-bye" for 17 seconds. VoxCPM2 read its acting instructions aloud ("Furious, shouting, hey!") on every line. It had been given the words of the voice recording it was cloning as well as the recording; given the recording alone, it was word-perfect too. That was a fault in how I called it rather than in the model, and the transcriber caught it on the first pass. VoxCPM2 is now the default: Apache 2.0, 3.2 GB, about 13 seconds a line, cloning a voice and acting to a written instruction in one call.</p>
 
       <p>The same check found the real problems in the game's existing lines. Whisper over 744 scripted lines turned up names said wrong: "Amunet" came out as "I'm a net". Nine names were re-recorded with a spelling the voice reads correctly, while the line shown on screen stays as written.</p>
-
-      <h3>Faces that talk</h3>
-
-      <p>Only the Ripperdoc talks back in District 42, in text and voice. A Talking head tool now turns a portrait and a voice line into a speaking video at about 70 milliseconds a frame on the Mac's GPU. Apple's Neural Engine failed the model's own quality check, so it is not used. High-resolution portraits hold up far better than small faceset cells, and the emotion setting barely changed the face: choosing a matching expression from the character's faceset did much more.</p>
-
-      <p>Characters whose faces are covered (a visor, an LED mask) are animated anyway. A second tool, Talking rig, splits a character into layers for a puppet that turns its head, blinks and speaks, and for a face without a human mouth it draws lit overlays that follow the speech instead.</p>
 
       <h3>Every game the engine can play</h3>
 
@@ -145,22 +259,20 @@
 
       <h2>Agents as users, on a short leash</h2>
 
-      <p>Everything in ForgeHorde is a tool with a form, a REST endpoint and an MCP tool, so a person in the browser and an agent in a terminal use exactly the same thing. That only works if the agent's access is narrower than mine, so every agent gets its own key with only the scopes it needs (chat, run tools, read outputs, admin). The key lives in the macOS Keychain and ForgeHorde stores only its hash. Every call is logged, and when an agent needs a decision that is mine to make, it files a review that waits on the Jobs page until I answer it.</p>
+      <p>Everything in ForgeHorde is a tool with a form, a REST endpoint and an MCP tool, and every editor's project can be read and saved through the same API, so a person in the browser and an agent in a terminal use exactly the same thing. That only works if the agent's access is narrower than mine, so every agent gets its own key with only the scopes it needs (chat, run tools, read outputs, admin). The key lives in the macOS Keychain and ForgeHorde stores only its hash. Every call is logged, and when an agent needs a decision that is mine to make, it files a review that waits on the Jobs page until I answer it.</p>
 
       <figure>
         <img src="../../img/thoughts/forgehorde/govern-keys.jpg" alt="ForgeHorde's Keys page: make a key for an agent by name, with scope checkboxes for chat, run-tools, read-outputs and admin, and a line explaining what each scope allows" loading="lazy">
         <figcaption>Keys: each agent gets only the scopes it needs, and the key itself never leaves the Keychain</figcaption>
       </figure>
 
-      <p>Agents that chain several tools can send ForgeHorde one JavaScript script instead of a call per step. The script runs in a sandbox with no network and no files, as the agent's own key, in its own lane of the queue, and it is never run twice. The clip at the top of this post was made that way: one script asked for the picture to be set moving, and its result is the video.</p>
-
-      <p>The same models are also served through an OpenAI-style endpoint, so existing coding tools can use them. On a throwaway branch, Aider driving Qwen3.5 9B fixed a function with two bugs, running the tests and retrying until they passed. Since 5 December, ForgeHorde's own Chat can act as well: with one box ticked, a local model looks up the docs, finds the right tool, reads its inputs and queues the run itself, with a character from People attached and their rules kept, and it is limited to three runs per message.</p>
+      <p>Agents that chain several tools can send ForgeHorde one JavaScript script instead of a call per step. The script runs in a sandbox with no network and no files, as the agent's own key, in its own lane of the queue, and it is never run twice. The same models are also served through an OpenAI-style endpoint, so existing coding tools can use them. On a throwaway branch, Aider driving Qwen3.5 9B fixed a function with two bugs, running the tests and retrying until they passed. Since 5 December, ForgeHorde's own Chat can act as well: with one box ticked, a local model looks up the docs, finds the right tool, reads its inputs and queues the run itself, with a character from People attached and their rules kept, and it is limited to three runs per message.</p>
 
       <h2>Licences as a feature</h2>
 
       <p>Open models are not all open in the same way, and a picture is only as usable as the model that drew it. Every model ForgeHorde has tried has a research record with the licence read from its source, and every result has a file beside it naming the tool, model, licence, inputs and job that made it.</p>
 
-      <p>When a design is exported, ForgeHorde traces every picture in it back to its model and warns about the non-commercial ones, and it tells two kinds apart: models whose terms still allow their pictures to be used commercially, and models whose terms need checking first (FLUX.2 Klein 9B among them). The art on the <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde site</a> was made only with models whose licences allow published, commercial use: FLUX.2 Klein 4B and Wan 2.2 under Apache 2.0 and BiRefNet under MIT. Each picture there was matched back to the job that made it.</p>
+      <p>Most of the District 42 pictures in this post were drawn by FLUX.2 Klein 9B, whose licence is non-commercial. ForgeHorde says so wherever they go: the comic's panels carry a "check" tag, and exporting the rainy street traced the photograph back to the Klein 9B job that made it and printed the warning in the editor. It also tells two kinds of model apart: those whose terms still allow their pictures to be used commercially, and those whose terms need checking first. So these pictures are studies for the game rather than art it can ship, and the studio knows which is which without my having to remember. The art on the <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde site</a>, by contrast, was made only with models whose licences allow published, commercial use: FLUX.2 Klein 4B and Wan 2.2 under Apache 2.0 and BiRefNet under MIT, each picture matched back to the job that made it.</p>
 
       <p>Outside code gets the same caution. Every cloned engine runs under a macOS sandbox profile first: no network, writes only inside its own folder, and no access to keys, SSH or cloud credentials.</p>
 
@@ -182,6 +294,8 @@
 
       <p><strong>The city itself.</strong> The buildings that do not match the new streets, the half-furnished interiors, the people who never walk indoors and the monorail that will not stop at its platform are all still where the District 42 post left them. Some of the tools for them now exist. The game has not had the hours.</p>
 
+      <p><strong>Uncle Lau, in the game.</strong> The puppet talks in ForgeHorde. Getting a rig like his into the game's own conversations, for every character with lines, is still to do.</p>
+
       <p><strong>A model that knows Moddable.</strong> Retrieval answers most of the questions. Fine-tuning waits until the evaluation shows a gap that looking things up cannot close.</p>
 
       <p><strong>Local agents closing real issues.</strong> Aider fixed one function on a throwaway branch. The long-term test is a local model working through the Moddable engine's own GitHub issues on throwaway branches, checked by the engine's own tests, and the first issue in ForgeHorde's tracker is left open on purpose as its test case.</p>
@@ -190,7 +304,7 @@
 
       <h2>Why open it up</h2>
 
-      <p>The District 42 post ended by saying the game was never the product: it was about improving my workflows and learning what local models can and cannot do on a laptop. ForgeHorde is that workflow, turned into something someone else can run. It makes characters, voices, pictures, music, film and 3D privately on your own machine, with no cloud service and no credits, and it keeps every result editable, licensed and traceable.</p>
+      <p>The District 42 post ended by saying the game was never the product: it was about improving my workflows and learning what local models can and cannot do on a laptop. ForgeHorde is that workflow, turned into something someone else can run. It makes characters, voices, pictures, music, film and 3D privately on your own machine, with no cloud service and no credits, and it keeps every result editable, licensed and traceable, by you and by the agents you let in.</p>
 
       <p>It is a <a href="https://moddable.games" target="_blank" rel="noopener">Moddable Games</a> open-source project, MIT licensed, and it starts like this on an Apple Silicon Mac:</p>
 
@@ -201,7 +315,7 @@ ollama pull qwen3.5:9b
 python3.12 -m venv .venv &amp;&amp; .venv/bin/pip install -r server/requirements.txt
 bin/forge</code></pre>
 
-      <p>The <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde site</a> walks through the studio screen by screen, in two languages: one for developers that names every model, and one for creators that never mentions AI at all. The <a href="https://github.com/Moddable-Games/forgehorde" target="_blank" rel="noopener">repository</a> has the roadmap, every model tried with its licence and verdict, and the open issues. District 42 is still <a href="https://neon.smalley.my" target="_blank" rel="noopener">playable in the browser</a>, and the Ripperdoc is still the only one who will talk back. For now.</p>
+      <p>The <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde site</a> walks through the studio screen by screen, in two languages: one for developers that names every model, and one for creators that never mentions AI at all. The <a href="https://github.com/Moddable-Games/forgehorde" target="_blank" rel="noopener">repository</a> has the roadmap, every model tried with its licence and verdict, and the open issues. District 42 is still <a href="https://neon.smalley.my" target="_blank" rel="noopener">playable in the browser</a>, and in the game the Ripperdoc is still the only one who will talk back. In ForgeHorde, Uncle Lau already does.</p>
 
       <div class="article-tags">
         <a class="pill" href="../../explore/?tag=AI/LLM">AI/LLM</a>
@@ -212,7 +326,8 @@ bin/forge</code></pre>
         <a class="pill" href="../../explore/?tag=Ollama">Ollama</a>
         <a class="pill" href="../../explore/?tag=MLX">MLX</a>
         <a class="pill" href="../../explore/?tag=FLUX.2 Klein">FLUX.2 Klein</a>
-        <a class="pill" href="../../explore/?tag=Wan 2.2">Wan 2.2</a>
+        <a class="pill" href="../../explore/?tag=ACE-Step">ACE-Step</a>
+        <a class="pill" href="../../explore/?tag=LMMS">LMMS</a>
         <a class="pill" href="../../explore/?tag=VoxCPM2">VoxCPM2</a>
         <a class="pill" href="../../explore/?tag=Whisper">Whisper</a>
         <a class="pill" href="../../explore/?tag=Qwen3.5">Qwen3.5</a>

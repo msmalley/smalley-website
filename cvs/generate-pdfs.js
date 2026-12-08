@@ -17,6 +17,9 @@ const cvs = [
   { file: 'cv_digital_money_product.html', pdf: 'Mark-Smalley-Digital-Money-Product.pdf', screenshot: 'cv_digital_money_product.png' },
   { file: 'cv_founder_eir.html', pdf: 'Mark-Smalley-Entrepreneur-in-Residence.pdf', screenshot: 'cv_founder_eir.png' },
   { file: 'cv_devrel_engineer.html', pdf: 'Mark-Smalley-DevRel-Engineer.pdf', screenshot: 'cv_devrel_engineer.png' },
+  { file: 'cv_engineering_manager_digital_assets.html', pdf: 'Mark-Smalley-Engineering-Manager-Digital-Assets.pdf', screenshot: 'cv_engineering_manager_digital_assets.png' },
+  { file: 'cv_lead_engineer_architect_dlt.html', pdf: 'Mark-Smalley-Lead-Engineer-Architect-DLT.pdf', screenshot: 'cv_lead_engineer_architect_dlt.png' },
+  { file: 'cv_director_dlt_tokenisation.html', pdf: 'Mark-Smalley-Director-DLT-Tokenisation.pdf', screenshot: 'cv_director_dlt_tokenisation.png' },
 ];
 
 // Pass names to rebuild only those CVs, e.g. `node generate-pdfs.js ai_product_manager`.

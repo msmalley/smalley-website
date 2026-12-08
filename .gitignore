@@ -37,6 +37,7 @@ cvs/html/cv_founder_eir.html
 cvs/html/cv_devrel_engineer.html
 cvs/html/cv_engineering_manager_digital_assets.html
 cvs/html/cv_lead_engineer_architect_dlt.html
+cvs/html/cv_director_dlt_tokenisation.html
 cvs/dist/Mark-Smalley-CV.pdf
 cvs/dist/Mark-Smalley-AI-Engineer.pdf
 cvs/dist/Mark-Smalley-Digital-Assets-Product.pdf
@@ -49,6 +50,7 @@ cvs/dist/Mark-Smalley-Entrepreneur-in-Residence.pdf
 cvs/dist/Mark-Smalley-DevRel-Engineer.pdf
 cvs/dist/Mark-Smalley-Engineering-Manager-Digital-Assets.pdf
 cvs/dist/Mark-Smalley-Lead-Engineer-Architect-DLT.pdf
+cvs/dist/Mark-Smalley-Director-DLT-Tokenisation.pdf
 cvs/dist/cv_generic.png
 cvs/dist/cv_ai_engineer.png
 cvs/dist/cv_digital_assets_product.png
@@ -61,6 +63,7 @@ cvs/dist/cv_founder_eir.png
 cvs/dist/cv_devrel_engineer.png
 cvs/dist/cv_engineering_manager_digital_assets.png
 cvs/dist/cv_lead_engineer_architect_dlt.png
+cvs/dist/cv_director_dlt_tokenisation.png
 cvs/ats/Mark-Smalley-CV.txt
 cvs/ats/Mark-Smalley-AI-Engineer.txt
 cvs/ats/Mark-Smalley-Digital-Assets-Product.txt
@@ -73,6 +76,7 @@ cvs/ats/Mark-Smalley-Entrepreneur-in-Residence.txt
 cvs/ats/Mark-Smalley-DevRel-Engineer.txt
 cvs/ats/Mark-Smalley-Engineering-Manager-Digital-Assets.txt
 cvs/ats/Mark-Smalley-Lead-Engineer-Architect-DLT.txt
+cvs/ats/Mark-Smalley-Director-DLT-Tokenisation.txt
 
 # Interview prep sheets (private, never committed)
 cvs/interview-prep.css

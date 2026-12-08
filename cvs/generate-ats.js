@@ -19,6 +19,9 @@ const cvs = [
   { file: 'cv_digital_money_product.html', out: 'Mark-Smalley-Digital-Money-Product.txt' },
   { file: 'cv_founder_eir.html', out: 'Mark-Smalley-Entrepreneur-in-Residence.txt' },
   { file: 'cv_devrel_engineer.html', out: 'Mark-Smalley-DevRel-Engineer.txt' },
+  { file: 'cv_engineering_manager_digital_assets.html', out: 'Mark-Smalley-Engineering-Manager-Digital-Assets.txt' },
+  { file: 'cv_lead_engineer_architect_dlt.html', out: 'Mark-Smalley-Lead-Engineer-Architect-DLT.txt' },
+  { file: 'cv_director_dlt_tokenisation.html', out: 'Mark-Smalley-Director-DLT-Tokenisation.txt' },
 ];
 
 // Pass names to rebuild only those CVs, e.g. `node generate-ats.js ai_product_manager`.

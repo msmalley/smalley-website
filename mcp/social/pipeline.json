@@ -1229,6 +1229,34 @@
         "impressions": 0,
         "likes": 0
       }
+    },
+    {
+      "id": "forgehorde-twitter",
+      "created": "2026-12-09",
+      "status": "draft",
+      "type": "article-launch",
+      "trigger": "New smalley.my article: Forged in District 42: How the Scripts Became a Studio",
+      "platforms": [
+        "twitter"
+      ],
+      "content": "42 tools, born out of District 42. #ForgeHorde is the open-source studio that grew from the #NeonKnights scripts, where my agents and I edit the same pictures, songs and films made by local models. Every frame and sound in this reel came from it: https://smalley.my/thoughts/forgehorde-after-district-42/",
+      "chars": 270,
+      "angle": "The 42-tools-from-District-42 coincidence; ForgeHorde as the studio grown from the Neon Knights scripts, people and agents editing the same work; the reel as proof",
+      "notes": "Mark chose option B over the history-first option A. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit). Mark reads the article again the morning of 2026-12-10 before posting."
+    },
+    {
+      "id": "forgehorde-linkedin",
+      "created": "2026-12-09",
+      "status": "draft",
+      "type": "article-launch",
+      "trigger": "New smalley.my article: Forged in District 42: How the Scripts Became a Studio",
+      "platforms": [
+        "linkedin"
+      ],
+      "content": "Last month I wrote about District 42, a cyberpunk city for Neon Knights built with scripts and local models on a single laptop. Since then, the scripts behind it have grown into ForgeHorde: an open-source studio of local models, now public on GitHub under the MIT licence as a Moddable Games project.\n\nThe models are not the most important part. The five editors are: sprites, audio, video, graphic design and 3D scenes, where every picture, song and film stays something my agents and I can both keep changing, rather than a finished file to keep or throw away. The reel below was planned, voiced, scored and cut entirely within it, whilst the comic, the talking characters and the city's landmarks all passed through the same editors.\n\nIt still needs polish and much better UX, but I already find it genuinely useful. My write-up takes District 42 through every editor: https://smalley.my/thoughts/forgehorde-after-district-42/",
+      "chars": 929,
+      "angle": "Sequel to the District 42 post; the five editors as 'the most important part'; the reel made entirely in ForgeHorde; honest about polish and UX",
+      "notes": "No hashtags; type 'Moddable Games' with the composer's @ so it tags the page. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit)."
     }
   ],
   "moddable_posts": [

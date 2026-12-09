@@ -1,5 +1,29 @@
 [
   {
+    "slug": "forgehorde-after-district-42",
+    "title": "Forged in District 42: How the Scripts Became a Studio",
+    "shortTitle": "Forged in District 42: The Scripts Became a Studio",
+    "date": "2026-12-09",
+    "readingTime": "17 min",
+    "tags": [
+      "AI/LLM",
+      "Open source",
+      "Moddable Games",
+      "Game design",
+      "MCP",
+      "Ollama",
+      "MLX",
+      "FLUX.2 Klein",
+      "ACE-Step",
+      "LMMS",
+      "VoxCPM2",
+      "Whisper",
+      "Qwen3.5",
+      "Kokoro"
+    ],
+    "excerpt": "Six days after the District 42 post, the scripts behind it became ForgeHorde: an open-source studio of local models with five editors where people and agents work on the same pictures, songs, films and characters. District 42, taken through all of them."
+  },
+  {
     "slug": "neon-knights-local-models",
     "title": "District 42: A Cyberpunk City Built by Scripts and Brought to Life on a Laptop",
     "shortTitle": "District 42: A Cyberpunk City Brought to Life on a Laptop",

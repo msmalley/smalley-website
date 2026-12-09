@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://smalley.my/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Forged in District 42: How the Scripts Became a Studio</title>
+    <link>https://smalley.my/thoughts/forgehorde-after-district-42/</link>
+    <guid>https://smalley.my/thoughts/forgehorde-after-district-42/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <category>Writing</category>
+    <description>Six days after the District 42 post, the scripts behind it became ForgeHorde: an open-source studio of local models with five editors where people and agents work on the same pictures, songs, films and characters. District 42, taken through all of them.</description>
+  </item>
+  <item>
     <title>District 42: A Cyberpunk City Built by Scripts and Brought to Life on a Laptop</title>
     <link>https://smalley.my/thoughts/neon-knights-local-models/</link>
     <guid>https://smalley.my/thoughts/neon-knights-local-models/</guid>
@@ -84,7 +92,7 @@
     <guid>https://smalley.my/portfolio/moddable/</guid>
     <pubDate>Wed, 01 Jan 2025 00:00:00 GMT</pubDate>
     <category>Portfolio</category>
-    <description>Open-source games studio built on a micro-kernel engine where a game is a configuration entry rather than code. {{stat:variants|313}} playable variants across {{stat:families|30}} families compose from shared movement primitives over six pluggable topologies. Includes the first board game MCP server ({{stat:tools|89}} AI-callable tools at tools.moddable.games) and a rulebook pipeline producing {{stat:pdfs|665}} PDFs. Autonomous agent pipeline (Researcher + Builder routines) manages multi-repo production. Native ESM, zero dependencies, zero build step.</description>
+    <description>Open-source games studio built on a micro-kernel engine where a game is a configuration entry rather than code. {{stat:variants|322}} playable variants across {{stat:families|31}} families compose from shared movement primitives over six pluggable topologies. Includes the first board game MCP server ({{stat:tools|94}} AI-callable tools at tools.moddable.games) and a rulebook pipeline producing {{stat:pdfs|667}} PDFs. Autonomous agent pipeline (Researcher + Builder routines) manages multi-repo production. Native ESM, zero dependencies, zero build step.</description>
   </item>
   <item>
     <title>Moddable Chess Engine</title>
@@ -92,7 +100,7 @@
     <guid>https://smalley.my/open-source/moddable-chess-engine/</guid>
     <pubDate>Wed, 01 Jan 2025 00:00:00 GMT</pubDate>
     <category>Open Source</category>
-    <description>Chess as a plugin family on the Moddable micro-kernel engine: {{stat:chessVariants|138}} variants share one set of movement primitives rather than carrying per-variant code. Native ESM, multi-depth AI with opening books, postMessage embed API, and a family-agnostic play SDK. Dungeon Chess runs entirely on the consumer APIs without engine forks.</description>
+    <description>Chess as a plugin family on the Moddable micro-kernel engine: {{stat:chessVariants|150}} variants share one set of movement primitives rather than carrying per-variant code. Native ESM, multi-depth AI with opening books, postMessage embed API, and a family-agnostic play SDK. Dungeon Chess runs entirely on the consumer APIs without engine forks.</description>
   </item>
   <item>
     <title>Moddable Hexmaps</title>
@@ -108,7 +116,7 @@
     <guid>https://smalley.my/open-source/pdf-pagination-engine/</guid>
     <pubDate>Wed, 01 Jan 2025 00:00:00 GMT</pubDate>
     <category>Open Source</category>
-    <description>Pagination system that measures rendered element heights, groups headings atomically, enforces page-fill minimums, and assembles multi-section documents. Powers {{stat:games|46}} games, producing {{stat:pdfs|665}} rulebook PDFs across {{stat:pages|9,765}} indexed pages. Pure DOM measurement, no wkhtmltopdf.</description>
+    <description>Pagination system that measures rendered element heights, groups headings atomically, enforces page-fill minimums, and assembles multi-section documents. Powers {{stat:games|46}} games, producing {{stat:pdfs|667}} rulebook PDFs across {{stat:pages|10,162}} indexed pages. Pure DOM measurement, no wkhtmltopdf.</description>
   </item>
   <item>
     <title>Ordit SDK</title>

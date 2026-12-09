@@ -28,11 +28,11 @@
 <section class="page-content">
   <div class="container">
     <div class="article-content">
-      <div class="article-date">December 2026 · 16 min read</div>
+      <div class="article-date">December 2026 · 17 min read</div>
 
       <figure>
-        <video src="../../img/thoughts/forgehorde/c11-film.mp4" poster="../../img/thoughts/forgehorde/c11-film.jpg" autoplay muted loop playsinline controls aria-label="A short film: a hooded figure on a District 42 rooftop under a red moon, the title District 42 fading in, rain falling and then snow, with captions reading Rain, and the neon wakes up, Then the snow, and Every layer, title and cut stays editable"></video>
-        <figcaption>A title-screen test for Neon Knights: one rooftop picture cut into depth layers and finished in ForgeHorde's Video editor with titles, weather, transitions and a soundtrack. Turn the sound on to hear it.</figcaption>
+        <video src="../../img/thoughts/forgehorde/sizzle-reel.mp4" poster="../../img/thoughts/forgehorde/sizzle-reel.jpg" controls playsinline preload="metadata" aria-label="ForgeHorde: Wake Up, District 42. A two-minute reel: the hooded Knight in a District 42 street, first in the game and then photographed, with rain added; the studio's pages for planning and people; places, cut-outs, depth, manga redraws, weather, a vending machine four ways and Uncle Lau redrawn and talking; the Audio, Design, Sprite and Video editors; then a sung chorus over the city's landmarks and an end card"></video>
+        <figcaption>ForgeHorde: Wake Up, District 42. Two minutes of District 42's streets, landmarks, people and soundtrack, every picture, voice and bar of music made in ForgeHorde on one 16 GB laptop and cut in its Video editor. Turn the sound on.</figcaption>
       </figure>
 
       <p>Last month I wrote about <a href="../../thoughts/neon-knights-local-models/">District 42</a>, the first district of a cyberpunk role-playing game built mostly by scripts, with its sound, voices and motion made by open models on a 16 GB MacBook. The post ended with a list of what was still missing, and it was longer than the list of what worked.</p>
@@ -155,7 +155,7 @@
 
       <h3>Video: the title screen idea, on a timeline</h3>
 
-      <p>The title screen in the first post was one still image brought to life by a depth model and about 200 lines of Python. That script is now the Parallax tool, with a second tool for weather, and the Video editor is where the results meet. The film at the top of this post is a test for a new title screen. It started as an empty rooftop over the city, drawn by Klein 9B (prompt C, seed 11, hence its name), with the hero added as a figure of their own. Parallax cut the picture into near, middle and far layers with Depth Anything V2 Small, and Klein filled in the canal hidden under the ledge so the layers could move apart without leaving a hole. In the editor each layer is a track of its own, beside the weather shots of rain and snow, three animated effects (a focus pull, neon bloom waking up and a colour shudder), two transitions, the titles and a 60-second synthwave track from ACE-Step.</p>
+      <p>The title screen in the first post was one still image brought to life by a depth model and about 200 lines of Python. That script is now the Parallax tool, with a second tool for weather, and the Video editor is where the results meet. One of its first films was a test for a new title screen. It started as an empty rooftop over the city, drawn by Klein 9B (prompt C, seed 11, hence its name), with the hero added as a figure of their own. Parallax cut the picture into near, middle and far layers with Depth Anything V2 Small, and Klein filled in the canal hidden under the ledge so the layers could move apart without leaving a hole. In the editor each layer is a track of its own, beside the weather shots of rain and snow, three animated effects (a focus pull, neon bloom waking up and a colour shudder), two transitions, the titles and a 60-second synthwave track from ACE-Step.</p>
 
       <figure>
         <img src="../../img/thoughts/forgehorde/edit-video.jpg" alt="ForgeHorde's Video editor with the Rooftop C11 film open: a preview of the hooded figure under a red moon captioned Rain, and the neon wakes up, and a timeline of tracks for titles, music, weather shots, animated effects, transitions and the scene's figure layer" loading="lazy">
@@ -163,6 +163,8 @@
       </figure>
 
       <p>An agent built that film as the editor's example, and I can retime a title or swap the snow for fog without touching anything else. That is the difference from the first post's title screen, which was correct the moment it was rendered and could only be changed by running the script again.</p>
+
+      <p>The reel at the top of this post is the larger test. It began as a plan in ForgeHorde's Scripts page and was assembled through the API by an agent, five drafts in all. Its eight tracks hold 93 pieces of type and narration, 42 comic panels, 17 transitions, 19 full-frame pictures and clips, 14 voice clips, the cut-outs and the soundtrack rendered from the Audio editor. Before a render is kept it checks itself: 3,600 frames for 120 seconds at 30 a second, sound wherever a clip should play, and its loudness measured. Its last half-minute shows the editors it was made in, the Video editor included, open on the reel itself.</p>
 
       <h3>Audio: the soundtrack, in pieces</h3>
 
@@ -174,6 +176,13 @@
       </figure>
 
       <p>Generated music gets the same treatment. Every District 42 track quotes the city's four-note motif, D-C-A-F, so ACE-Step was asked for a title theme built on it, in D minor at 90 beats a minute. It returned 30 seconds of audio in under three minutes. Demucs split that into drums, bass and the rest in seconds, and Basic Pitch turned each stem into notes: 185 drum hits, 57 bass notes and 460 for everything else. In the Audio editor the original recording is muted and the three parts play as notes on instruments, with each stem kept underneath to switch back to. A generated song stops being a file I keep or throw away and becomes a part I can rewrite bar by bar.</p>
+
+      <p>The reel's own soundtrack is one song in the Audio editor at 120 beats a minute: the ACE-Step score extended to two minutes, a chorus sung by ACE-Step to my lyrics, a rain bed from Stable Audio Open that comes and goes, a whoosh squeezed out of that rain, and a synth riser and snare roll written as notes into the chorus. ACE-Step made the 120 seconds of score in six and a half minutes. Neon, the voice in the Knight's head, is VoxCPM2 run through the editor's EQ, compressor, chorus, delay and reverb, and the music ducks under every spoken line.</p>
+
+      <figure>
+        <img src="../../img/thoughts/forgehorde/edit-audio-reel.jpg" alt="ForgeHorde's Audio editor with Wake Up, District 42 (reel soundtrack) open at 120 BPM: tracks for the extended ACE-Step score, drums, bass and other stems (muted), the chorus vocal and the Stable Audio Open rain bed, with ducking settings below" loading="lazy">
+        <figcaption>The reel's soundtrack in the Audio editor, as the reel itself shows it: the score, its drums, bass and other stems, the sung chorus and the rain bed</figcaption>
+      </figure>
 
       <h3>Sprite and Scene</h3>
 
@@ -273,6 +282,8 @@
       <p>The District 42 post ended by saying the game was never the product: it was about improving my workflows and learning what local models can and cannot do on a laptop. ForgeHorde is that workflow, turned into something someone else can run. It makes characters, voices, pictures, music, film and 3D privately on your own machine, with no cloud service and no credits, and it keeps every result editable, licensed and traceable, by you and by the agents you let in.</p>
 
       <p>The <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde site</a> walks through the studio screen by screen, in two languages: one for developers that names every model, and one for creators that never mentions AI at all. The <a href="https://github.com/Moddable-Games/forgehorde" target="_blank" rel="noopener">repository</a> has the roadmap, every model tried with its licence and verdict, and the open issues.</p>
+
+      <p>The reel at the top of this post ends on a card that says every frame and sound in it was made in ForgeHorde. A month ago that would have taken a hundred scripts and a terminal. Now it is one studio, where the picture, the song and the film stay open for the next change, whether I make it or an agent does. District 42 is still <a href="https://neon.smalley.my" target="_blank" rel="noopener">playable in the browser</a>, and the Knight has still never shown their face. They have only been asleep for a month, and the city kept working while they were out.</p>
 
       <div class="article-tags">
         <a class="pill" href="../../explore/?tag=AI/LLM">AI/LLM</a>

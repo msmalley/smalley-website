@@ -1275,7 +1275,11 @@
     {
       "id": "availability-head-of-engineering",
       "created": "2026-12-10",
-      "status": "draft",
+      "status": "posted",
+      "posted": "2026-12-10T10:14:03Z",
+      "posted_by": "mark",
+      "platform_id": "urn:li:ugcPost:7536734972498530305",
+      "url": "https://www.linkedin.com/posts/msmalley_opentowork-ugcPost-7536734972498530305-mxZ_/",
       "type": "availability",
       "trigger": "LinkedIn Open to Work switched on (next role: Head of Engineering, Engineering Manager or Lead Engineer; fintech, digital assets, applied AI)",
       "platforms": [
@@ -1284,7 +1288,7 @@
       "content": "I'm now open to Head of Engineering roles in fintech, digital assets or applied AI. I'm based in West Yorkshire and happy to work remotely or hybrid, including London a day or two a week.\n\nMost of my career has been spent leading teams that build blockchain and digital asset products, from regulator and bank pilots to custody and wallet infrastructure, most recently as Chief Blockchain Officer at Oviato. Since then I've been building in the open with Moddable Games, including ForgeHorde, an open-source studio where my agents and I work on the same pictures, songs and films through shared editors and APIs. It has changed how I think about engineering teams, where people and agents share the same work, and that's what I'd like to help build next.\n\nIf you're hiring, or know someone who is, I'd be grateful for an introduction or a share. My CV and recent work are at https://smalley.my",
       "chars": 893,
       "angle": "One role only (Head of Engineering); career in digital asset infrastructure, ForgeHorde as current proof of people-plus-agents engineering",
-      "notes": "No hashtags; tag 'Oviato' and 'Moddable Games' with the composer's @. Post a day or two after the ForgeHorde launch so the two don't compete. Recruiters-only Open to Work visibility; this post is the public signal."
+      "notes": "No hashtags; tag 'Oviato' and 'Moddable Games' with the composer's @. Post a day or two after the ForgeHorde launch so the two don't compete. Recruiters-only Open to Work visibility; this post is the public signal. Posted through LinkedIn's Open to Work share (URL slug 'opentowork'); the published text may differ from this draft."
     }
   ],
   "moddable_posts": [

@@ -566,7 +566,7 @@
       },
       "metrics_linkedin": {
         "impressions": 1905,
-        "likes": 7,
+        "likes": 0,
         "comments": 2,
         "shares": 1,
         "reactions": {
@@ -625,7 +625,7 @@
       },
       "deltas": {
         "impressions": 0,
-        "likes": 0
+        "likes": -7
       }
     },
     {
@@ -1226,7 +1226,7 @@
         "shares": 0
       },
       "deltas": {
-        "impressions": 1,
+        "impressions": 0,
         "likes": 0
       }
     },
@@ -1248,7 +1248,7 @@
       "angle": "The 42-tools-from-District-42 coincidence; ForgeHorde as the studio grown from the Neon Knights scripts, people and agents editing the same work; the reel as proof",
       "notes": "Mark chose option B over the history-first option A. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit). Mark reads the article again the morning of 2026-12-10 before posting.",
       "metrics_twitter": {
-        "impressions": 7,
+        "impressions": 11,
         "likes": 0,
         "comments": 0,
         "shares": 0

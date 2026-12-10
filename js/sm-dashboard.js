@@ -17,6 +17,7 @@
     if (data.moddable_social) renderModdableSocial(data.moddable_social);
     if (data.analytics) renderAnalytics(data.analytics);
     if (data.neon_events) renderNeonEvents(data.neon_events);
+    if (data.forgehorde) renderForgeHorde(data.forgehorde, data.analytics?.forgehorde, data.github);
     if (data.agents) renderAgents(data.agents);
     if (data.github) renderGitHub(data.github);
     if (data.cloudflare) renderCloudflare(data.cloudflare, data.analytics, data.analytics?.mcp_tools_usage);
@@ -95,6 +96,7 @@
       { id: 'section-social', label: 'Social' },
       { id: 'section-moddable-social', label: '@Moddable' },
       { id: 'section-analytics', label: 'Analytics' },
+      { id: 'section-forgehorde', label: 'ForgeHorde' },
       { id: 'section-agents', label: 'Agents' },
       { id: 'section-github', label: 'GitHub' },
       { id: 'section-cloudflare', label: 'Workers' },
@@ -892,8 +894,8 @@
   function renderAnalytics(analytics) {
     var el = document.getElementById('analytics-content');
     var grid = SM.el('div', { class: 'dashboard-grid-2' });
-    var sites = [['smalley_my', 'smalley.my'], ['moddable_games', 'moddable.games'], ['midnight_armada', 'midnightarmada.com'], ['neon_knights', 'neon.smalley.my']];
-    var SITE_DOMAINS = { smalley_my: 'smalley.my', moddable_games: 'moddable.games', midnight_armada: 'midnightarmada.com', neon_knights: 'neon.smalley.my' };
+    var sites = [['smalley_my', 'smalley.my'], ['moddable_games', 'moddable.games'], ['midnight_armada', 'midnightarmada.com'], ['neon_knights', 'neon.smalley.my'], ['forgehorde', 'forge.moddable.games']];
+    var SITE_DOMAINS = { smalley_my: 'smalley.my', moddable_games: 'moddable.games', midnight_armada: 'midnightarmada.com', neon_knights: 'neon.smalley.my', forgehorde: 'forge.moddable.games' };
 
     for (var s = 0; s < sites.length; s++) {
       var key = sites[s][0], label = sites[s][1];
@@ -1222,6 +1224,60 @@
     if (ne.countries && ne.countries.length) {
       panel.appendChild(table(['Country', 'Sessions'], ne.countries.map(function (c) { return [c.country || '?', c.sessions]; })));
     }
+  }
+
+  // ForgeHorde: the local studio's job records, plus its site (forge.moddable.games) and repo.
+  function renderForgeHorde(fh, site, github) {
+    var el = document.getElementById('forgehorde-content');
+    var grid = SM.el('div', { class: 'dashboard-grid-2' });
+
+    var periodRows = function (p) {
+      var successRate = p.jobs ? Math.round(p.done / p.jobs * 100) + '%' : '—';
+      return [
+        { label: 'Jobs', value: String(p.jobs) },
+        { label: 'Done / failed', value: p.done + ' / ' + p.failed + ' (' + successRate + ' done)' },
+        { label: 'Compute time', value: p.compute_min >= 60 ? (p.compute_min / 60).toFixed(1) + ' h' : p.compute_min + ' min' }
+      ];
+    };
+    grid.appendChild(statPanel('Studio — Last 7 Days', periodRows(fh.period_7d)));
+    grid.appendChild(statPanel('Studio — Last 30 Days', periodRows(fh.period_30d)));
+
+    var ed = fh.editors || {};
+    grid.appendChild(statPanel('Saved in the Editors', [
+      { label: 'Designs', value: String(ed.designs || 0) },
+      { label: 'Films', value: String(ed.films || 0) },
+      { label: 'Songs', value: String(ed.songs || 0) },
+      { label: 'Sprites', value: String(ed.sprites || 0) },
+      { label: '3D scenes', value: String(ed.scenes || 0) },
+      { label: 'Scripts', value: String(ed.scripts || 0) },
+      { label: 'Jobs all time', value: String(fh.all_time.jobs) }
+    ]));
+
+    var repo = (github?.repos || []).find(function (r) { return r.repo === 'forgehorde'; });
+    var siteRows = [];
+    if (site && !site.error) {
+      siteRows.push({ label: 'Site views (7d)', value: site.period_7d.page_views + ' (' + pctStr(site.change_pct?.page_views) + ')' });
+      siteRows.push({ label: 'Site users (7d)', value: String(site.period_7d.users) });
+      (site.events_30d || []).forEach(function (e) { siteRows.push({ label: e.event + ' (30d)', value: String(e.count) }); });
+    }
+    if (repo) {
+      siteRows.push({ label: 'GitHub stars', value: String(repo.stars) });
+      siteRows.push({ label: 'GitHub forks', value: String(repo.forks) });
+      siteRows.push({ label: 'Open issues', value: String(repo.open_issues) });
+    }
+    if (siteRows.length) grid.appendChild(statPanel('Site & Repo', siteRows));
+    el.appendChild(grid);
+
+    var charts = SM.el('div', { class: 'dashboard-grid-2', style: { marginTop: '24px' } });
+    var chartPanel = function (title, rows, accent) {
+      var panel = SM.el('div', { class: 'dashboard-panel' }, SM.el('div', { class: 'dashboard-panel-title' }, title));
+      if (!rows.length) { panel.appendChild(SM.el('p', {}, 'No jobs')); return panel; }
+      panel.appendChild(barChart(rows.map(function (r) { return { label: r.name, value: r.jobs, accent: accent }; }), rows[0].jobs));
+      return panel;
+    };
+    charts.appendChild(chartPanel('Tools Used (30d)', fh.period_30d.by_tool, 'violet'));
+    charts.appendChild(chartPanel('Who Ran Them (30d)', fh.period_30d.by_who, 'teal'));
+    el.appendChild(charts);
   }
 
   function renderAgents(agents) {

@@ -1233,7 +1233,11 @@
     {
       "id": "forgehorde-twitter",
       "created": "2026-12-09",
-      "status": "draft",
+      "status": "posted",
+      "posted": "2026-12-10T09:30:48Z",
+      "posted_by": "mark",
+      "platform_id": "2130958398569234518",
+      "url": "https://x.com/m_smalley/status/2130958398569234518",
       "type": "article-launch",
       "trigger": "New smalley.my article: Forged in District 42: How the Scripts Became a Studio",
       "platforms": [

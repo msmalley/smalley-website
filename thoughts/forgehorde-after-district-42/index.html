@@ -48,7 +48,7 @@
 
       <p>Since then the game has had only five commits, but the tools behind it have had 130. Six days after that post went up, the loose collection of scripts I had been running from a terminal became one console, and that console has since grown into <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde</a>: an open-source studio of open models that runs privately on one machine. Although it needs more polish and vastly improved UX, it's already something that I find useful for myself, so have made it public on <a href="https://github.com/Moddable-Games/forgehorde" target="_blank" rel="noopener">GitHub</a> under the MIT licence. It now has 42 tools, which feels about right for something that grew out of District 42.</p>
 
-      <p>Most of what is interesting about it is not the models. It is the five editors around them, where a picture, a song, a film or a character stays something that can still be changed, by me in a browser or by an agent through an API, on the same saved copy. This post takes District 42 through all five: the same street, landmarks, soundtrack and characters from the first post, in the states they reached once they could be edited rather than only generated.</p>
+      <p>Most of what's interesting about it is not the models. It's the five editors around them, where a picture, a song, a film or a character stays something that can still be changed, by me in a browser or by an agent through an API, on the same saved copy. This post takes District 42 through all five: the same street, landmarks, soundtrack and characters from the first post, in the states they reached once they could be edited rather than only generated.</p>
 
       <table>
         <thead>
@@ -70,7 +70,7 @@
 
       <p>Three problems kept coming back. Nothing knew what anything else was doing, so two heavy jobs could start together, and on 16 GB that nearly took the laptop down. Results landed in folders with no record of which model made them, from what, or under which licence. There was also no way for an agent to use any of it safely, which mattered most because I ultimately wanted to test the limits of local coding assistants.</p>
 
-      <p>However, the biggest reason of all was one that had annoyed me the most with creative frontier models in general. A script alone, like most models, hands back a finished file. If the rain is too heavy or the hero stands in the wrong place, you start again, and so does the agent working with you. What the game needed was somewhere a picture, a song or a film stays an object with layers, tracks and revisions, that I can open in a browser and an agent can open through the API, and that both of us can change without starting over.</p>
+      <p>However, the biggest reason of all was one that had annoyed me the most with creative frontier models in general. A script alone, like most models, hands back a finished file. If the rain is too heavy or the hero stands in the wrong place, you start again, and so does the agent working with you, which often led to drift and other things changing instead. What the game needed was somewhere a picture, a song or a film stays an object with layers, tracks and revisions, that I can open in a browser and an agent can open through the API, and that both of us can change without starting over.</p>
 
       <h2>Plan, Define, Ideate, Edit</h2>
 
@@ -80,7 +80,7 @@
         <li><strong>Plan</strong> — chat with local models through Ollama and Apple's MLX, and compare several on the same prompt</li>
         <li><strong>Define</strong> — People, Places and Scripts: a character or location keeps its rules, approved pictures and voice, and every drawing and voice tool reads them</li>
         <li><strong>Ideate</strong> — the 42 tools: pictures, pixel art, cut-outs, depth and layers, redraws, music, stems and notes, acted and cloned voices, talking heads, video and 3D</li>
-        <li><strong>Edit</strong> — the Sprites, Audio, Video, Graphic Design and 3D Scenes editors, with open plug-in formats for shader effects and browser synths</li>
+        <li><strong>Edit</strong> — the Sprites, Audio, Video, Graphic Design and 3D Scene editors, with open plug-in formats for shader effects and browser synths</li>
         <li><strong>Curate</strong> — a Gallery that works as an inbox: every result waits for a title, tags and a decision</li>
         <li><strong>Analyze</strong> — the job queue, evaluations on my own data and a coding bench</li>
         <li><strong>Govern</strong> — per-agent keys, the audit log, and the decisions agents are not allowed to make</li>
@@ -91,7 +91,7 @@
         <figcaption>People: the cast as records the tools read. The Knight is marked Face hidden, and every drawing tool keeps that rule.</figcaption>
       </figure>
 
-      <p>The People page is the part I would least want to lose. The game's hero is a hooded figure whose face, skin and gender are never shown. In District 42 that rule lived in my head and in the prompts I remembered to write it into. In ForgeHorde it is part of the character's record, and a run that would break it is refused before it reaches the queue: a gendered word for a character kept neutral, or a hidden face that neither the prompt nor its Avoid list guards.</p>
+      <p>The People page is the part I would least want to lose. The game's hero is a hooded figure whose face, skin and gender are never shown. In District 42 that rule lived in my head and in the prompts I remembered to write it into. In ForgeHorde it's part of the character's record, and a run that would break it is refused before it reaches the queue: a gendered word for a character kept neutral, or a hidden face that neither the prompt nor its Avoid list guards.</p>
 
       <h2>Five editors, one city</h2>
 
@@ -202,7 +202,7 @@
         <figcaption>The Sprite editor: drawing tools, layers, motion and pixel effects, with every frame along the bottom</figcaption>
       </figure>
 
-      <p>The Scene editor is the newest, for 3D: physically based materials, path-traced pictures, and Make realistic, which photographs a low-poly model from four sides, has Klein redraw each view, and projects the result back onto the model as its texture. District 42 has a lot of vending machines, so that is what it practised on.</p>
+      <p>The Scene editor is the newest, for 3D: physically based materials, path-traced pictures, and Make realistic, which photographs a low-poly model from four sides, has Klein redraw each view, and projects the result back onto the model as its texture. District 42 has a lot of vending machines, so that's where I started in preparation for providing specific scenes, angles and perspectives as references for other models.</p>
 
       <figure>
         <img src="../../img/thoughts/forgehorde/edit-scene.jpg" alt="ForgeHorde's Scene editor at revision 38: a red vending machine with drinks behind its glass, made realistic from a low-poly model, beside a sphere with a generated stone material on a studio floor" loading="lazy">
@@ -236,7 +236,7 @@
         <figcaption>One line, one voice, three faces. Turn the sound on to hear him.</figcaption>
       </figure>
 
-      <p><strong>The photo portrait</strong> was the first try: a 512-pixel photographic portrait from Klein, given to the Talking head tool, which animates a whole face from one picture at about 70 milliseconds a frame on the Mac's GPU. Apple's Neural Engine failed the model's own quality check, so it is not used. Six seconds of speech took 18 seconds. It moves convincingly and looks soft.</p>
+      <p><strong>The photo portrait</strong> was the first try: a 512-pixel photographic portrait from Klein, given to the Talking head tool, which animates a whole face from one picture at about 70 milliseconds a frame on the Mac's GPU. Six seconds of speech took 18 seconds. It moves convincingly and looks soft.</p>
 
       <p><strong>The photo faceset</strong> fixed the softness. Klein 9B drew Uncle Lau in twelve expressions at 1,024 pixels, about five and a half minutes each, from his game art, and the same tool on the neutral one looked far better. Higher-resolution sources win. The emotion setting barely changed the face, while choosing the matching expression from the faceset did much more.</p>
 
@@ -278,13 +278,13 @@
 
       <h2>What is still missing</h2>
 
-      <p>A month ago this list was about the game. Now it is about the studio as well.</p>
+      <p>A month ago this list was about the game. Now it's about the studio as well.</p>
 
       <p><strong>The city itself.</strong> The buildings that do not match the new streets, the half-furnished interiors, the people who never walk indoors and the monorail that will not stop at its platform are all still where the District 42 post left them. Some of the tools for them now exist. The game has not had the hours.</p>
 
       <p><strong>Uncle Lau, in the game.</strong> The puppet talks in ForgeHorde. Getting a rig like his into the game's own conversations, for every character with lines, is still to do.</p>
 
-      <p><strong>Beyond one laptop.</strong> ForgeHorde can already list a model on another machine beside the local ones. Serving the studio itself to more than one person is still on the roadmap.</p>
+      <p><strong>Beyond one laptop.</strong> ForgeHorde can already list a model on another machine beside the local ones. Serving the studio itself to more than one person is still on the roadmap and is where things start to get really exciting, as that also means I'd be able to move beyond the limitations of my flailing 16GB laptop and start exploring even more powerful local models.</p>
 
       <h2>Why open it up</h2>
 

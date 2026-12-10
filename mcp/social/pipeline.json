@@ -1251,7 +1251,11 @@
     {
       "id": "forgehorde-linkedin",
       "created": "2026-12-09",
-      "status": "draft",
+      "status": "posted",
+      "posted": "2026-12-10T09:40:54Z",
+      "posted_by": "mark",
+      "platform_id": "urn:li:ugcPost:7536726631114276864",
+      "url": "https://www.linkedin.com/posts/msmalley_last-month-i-wrote-about-district-42-a-cyberpunk-ugcPost-7536726631114276864-MrLC/",
       "type": "article-launch",
       "trigger": "New smalley.my article: Forged in District 42: How the Scripts Became a Studio",
       "platforms": [

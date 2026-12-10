@@ -1195,7 +1195,7 @@
         "quotes": 0
       },
       "metrics_twitter": {
-        "impressions": 289,
+        "impressions": 291,
         "likes": 1,
         "comments": 0,
         "shares": 1
@@ -1220,13 +1220,13 @@
       "method": "manual",
       "draft_content": "It has been fourteen years since I first used RPGJS, and its new Studio does not disappoint. The result is Neon Knights, a cyberpunk city of nine street maps, 144 rooms and 159 characters, and a fortnight spent exploring local models on a single laptop: Stable Audio Open and CLAP for the sound effects, Kokoro for the voices, Qwen3 for conversation, Depth Anything and SAM 2 for motion, and many more besides. Some earned their place, while others taught me more by failing. The write-up covers what each model was good for and where it broke, with music and voice samples you can play, and the city itself is waiting in the browser: https://smalley.my/thoughts/neon-knights-local-models/",
       "metrics_linkedin": {
-        "impressions": 87,
+        "impressions": 88,
         "likes": 0,
         "comments": 0,
         "shares": 0
       },
       "deltas": {
-        "impressions": 0,
+        "impressions": 1,
         "likes": 0
       }
     },
@@ -1246,7 +1246,13 @@
       "content": "42 tools, born out of District 42. #ForgeHorde is the open-source studio that grew from the #NeonKnights scripts, where my agents and I edit the same pictures, songs and films made by local models. Every frame and sound in this reel came from it: https://smalley.my/thoughts/forgehorde-after-district-42/",
       "chars": 270,
       "angle": "The 42-tools-from-District-42 coincidence; ForgeHorde as the studio grown from the Neon Knights scripts, people and agents editing the same work; the reel as proof",
-      "notes": "Mark chose option B over the history-first option A. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit). Mark reads the article again the morning of 2026-12-10 before posting."
+      "notes": "Mark chose option B over the history-first option A. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit). Mark reads the article again the morning of 2026-12-10 before posting.",
+      "metrics_twitter": {
+        "impressions": 7,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
     },
     {
       "id": "forgehorde-linkedin",

@@ -566,7 +566,7 @@
       },
       "metrics_linkedin": {
         "impressions": 1905,
-        "likes": 0,
+        "likes": 7,
         "comments": 2,
         "shares": 1,
         "reactions": {
@@ -613,7 +613,7 @@
           },
           {
             "author": "John Hiemstra",
-            "occupation": "Product engineer, agentic SDLC, user advocate.",
+            "occupation": "Product Engineer, Owner & Designer · Agentic solutions across product, content & systems",
             "type": "LIKE"
           },
           {
@@ -625,7 +625,7 @@
       },
       "deltas": {
         "impressions": 0,
-        "likes": -7
+        "likes": 0
       }
     },
     {
@@ -1248,10 +1248,10 @@
       "angle": "The 42-tools-from-District-42 coincidence; ForgeHorde as the studio grown from the Neon Knights scripts, people and agents editing the same work; the reel as proof",
       "notes": "Mark chose option B over the history-first option A. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit). Mark reads the article again the morning of 2026-12-10 before posting.",
       "metrics_twitter": {
-        "impressions": 11,
-        "likes": 0,
+        "impressions": 53,
+        "likes": 1,
         "comments": 0,
-        "shares": 0
+        "shares": 1
       }
     },
     {
@@ -1261,6 +1261,7 @@
       "posted": "2026-12-10T09:40:54Z",
       "posted_by": "mark",
       "platform_id": "urn:li:ugcPost:7536726631114276864",
+      "activity_urn": "urn:li:activity:7536726737720885248",
       "url": "https://www.linkedin.com/posts/msmalley_last-month-i-wrote-about-district-42-a-cyberpunk-ugcPost-7536726631114276864-MrLC/",
       "type": "article-launch",
       "trigger": "New smalley.my article: Forged in District 42: How the Scripts Became a Studio",
@@ -1279,6 +1280,7 @@
       "posted": "2026-12-10T10:14:03Z",
       "posted_by": "mark",
       "platform_id": "urn:li:ugcPost:7536734972498530305",
+      "activity_urn": "urn:li:activity:7536734974214021121",
       "url": "https://www.linkedin.com/posts/msmalley_opentowork-ugcPost-7536734972498530305-mxZ_/",
       "type": "availability",
       "trigger": "LinkedIn Open to Work switched on (next role: Head of Engineering, Engineering Manager or Lead Engineer; fintech, digital assets, applied AI)",

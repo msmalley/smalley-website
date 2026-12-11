@@ -191,7 +191,9 @@ function extractShareId(urnOrUrl) {
 export async function getPostInsights(postIdentifier) {
   const id = extractShareId(postIdentifier);
 
-  const shareUrn = `urn:li:share:${id}`;
+  // ugcPosts cannot be looked up by their own URN (500), only by their activity URN, which
+  // the pipeline keeps as activity_urn; an activity id is queried directly, not as a share.
+  const shareUrn = /activity[:-]\d+/.test(String(postIdentifier)) ? `urn:li:activity:${id}` : `urn:li:share:${id}`;
   const data = await voyagerRequest(
     `/feed/updatesV2?q=backendUrnOrNss&urnOrNss=${encodeURIComponent(shareUrn)}&commentsCount=20&likesCount=20`
   );
@@ -272,7 +274,9 @@ function parseResponse(data) {
 
   const activityCounts = included.find(i =>
     i.$type === 'com.linkedin.voyager.feed.shared.SocialActivityCounts' &&
-    i.urn?.startsWith('urn:li:activity:') &&
+    // Shares label their counts with the activity URN; ugcPosts (Open to Work shares, native
+    // video) label them with the ugcPost URN, even when looked up by activity.
+    (i.urn?.startsWith('urn:li:activity:') || i.urn?.startsWith('urn:li:ugcPost:')) &&
     !i.urn?.includes('comment')
   );
 
@@ -318,6 +322,7 @@ function parseResponse(data) {
     comments: activityCounts.numComments || 0,
     shares: activityCounts.numShares || 0,
     impressions: activityCounts.numImpressions || null,
+    views: activityCounts.numViews || undefined,
     reactions: Object.keys(reactions).length > 0 ? reactions : undefined,
     commentsList: commentsList.length > 0 ? commentsList : undefined,
     reactionsList: reactionsList.length > 0 ? reactionsList : undefined,

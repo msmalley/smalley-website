@@ -466,6 +466,7 @@
         "likes": 3,
         "comments": 1,
         "shares": 0,
+        "views": 854,
         "reactions": {
           "LIKE": 3
         },
@@ -569,6 +570,7 @@
         "likes": 7,
         "comments": 2,
         "shares": 1,
+        "views": 1905,
         "reactions": {
           "LIKE": 5,
           "PRAISE": 1,
@@ -763,6 +765,7 @@
         "likes": 4,
         "comments": 1,
         "shares": 0,
+        "views": 528,
         "reactions": {
           "LIKE": 3,
           "INTEREST": 1
@@ -1138,6 +1141,7 @@
         "likes": 2,
         "comments": 0,
         "shares": 0,
+        "views": 288,
         "reactions": {
           "LIKE": 2
         },
@@ -1271,7 +1275,24 @@
       "content": "Last month I wrote about District 42, a cyberpunk city for Neon Knights built with scripts and local models on a single laptop. Since then, the scripts behind it have grown into ForgeHorde: an open-source studio of local models, now public on GitHub under the MIT licence as a Moddable Games project.\n\nThe models are not the most important part. The five editors are: sprites, audio, video, graphic design and 3D scenes, where every picture, song and film stays something my agents and I can both keep changing, rather than a finished file to keep or throw away. The reel below was planned, voiced, scored and cut entirely within it, whilst the comic, the talking characters and the city's landmarks all passed through the same editors.\n\nIt still needs polish and much better UX, but I already find it genuinely useful. My write-up takes District 42 through every editor: https://smalley.my/thoughts/forgehorde-after-district-42/",
       "chars": 929,
       "angle": "Sequel to the District 42 post; the five editors as 'the most important part'; the reel made entirely in ForgeHorde; honest about polish and UX",
-      "notes": "No hashtags; type 'Moddable Games' with the composer's @ so it tags the page. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit)."
+      "notes": "No hashtags; type 'Moddable Games' with the composer's @ so it tags the page. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit).",
+      "metrics_linkedin": {
+        "impressions": 81,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "views": 24,
+        "reactions": {
+          "LIKE": 1
+        },
+        "reactionsList": [
+          {
+            "author": "Sharuzzaman Ahmat Raslan",
+            "occupation": "Aspiring CTO | Cloud and Open Source Specialist | 6x AWS Certified | Consultant | Trainer | Speaker | Coach | Sharing my knowledge where ever possible",
+            "type": "LIKE"
+          }
+        ]
+      }
     },
     {
       "id": "availability-head-of-engineering",
@@ -1290,7 +1311,101 @@
       "content": "I'm now open to Head of Engineering roles in fintech, digital assets or applied AI. I'm based in West Yorkshire and happy to work remotely or hybrid, including London a day or two a week.\n\nMost of my career has been spent leading teams that build blockchain and digital asset products, from regulator and bank pilots to custody and wallet infrastructure, most recently as Chief Blockchain Officer at Oviato. Since then I've been building in the open with Moddable Games, including ForgeHorde, an open-source studio where my agents and I work on the same pictures, songs and films through shared editors and APIs. It has changed how I think about engineering teams, where people and agents share the same work, and that's what I'd like to help build next.\n\nIf you're hiring, or know someone who is, I'd be grateful for an introduction or a share. My CV and recent work are at https://smalley.my",
       "chars": 893,
       "angle": "One role only (Head of Engineering); career in digital asset infrastructure, ForgeHorde as current proof of people-plus-agents engineering",
-      "notes": "No hashtags; tag 'Oviato' and 'Moddable Games' with the composer's @. Post a day or two after the ForgeHorde launch so the two don't compete. Recruiters-only Open to Work visibility; this post is the public signal. Posted through LinkedIn's Open to Work share (URL slug 'opentowork'); the published text may differ from this draft."
+      "notes": "No hashtags; tag 'Oviato' and 'Moddable Games' with the composer's @. Post a day or two after the ForgeHorde launch so the two don't compete. Recruiters-only Open to Work visibility; this post is the public signal. Posted through LinkedIn's Open to Work share (URL slug 'opentowork'); the published text may differ from this draft.",
+      "metrics_linkedin": {
+        "impressions": 911,
+        "likes": 17,
+        "comments": 0,
+        "shares": 2,
+        "views": 911,
+        "reactions": {
+          "LIKE": 15,
+          "PRAISE": 1,
+          "APPRECIATION": 1
+        },
+        "reactionsList": [
+          {
+            "author": "U-Zyn Chua",
+            "occupation": "Adjunct Lecturer @ NUS · Tech Entrepreneur · OSS Engineer · Singapore Smart Nation Fellow",
+            "type": "LIKE"
+          },
+          {
+            "author": "Tristan Gomez",
+            "occupation": "Chief Problem Solver | Senior Software Developer | Mentor | broad experience from startup MVPs to massive applications",
+            "type": "LIKE"
+          },
+          {
+            "author": "Daniel Cawrey",
+            "occupation": "Crypto + AI. BeInCrypto contributor. Former CoinDesk editor. “Mastering Blockchain” and “Understanding Crypto” books available on Amazon.",
+            "type": "LIKE"
+          },
+          {
+            "author": "Diemesleno Carvalho",
+            "occupation": "Entrepreneur | Linux | Python | Svelte | Bitcoin",
+            "type": "LIKE"
+          },
+          {
+            "author": "Hanson Toh",
+            "occupation": "Experienced leader, P&L manager and Mentor. Battle scars from McKinsey, Boost (Fintech), Google + others. Right-brain Salesman and BD Hustler, Left-brain Product Manager and Corp Strategist. 2x Startup Founder.",
+            "type": "LIKE"
+          },
+          {
+            "author": "Renyi Khor",
+            "occupation": "Building the Enterprise AI Sandbox · 5× technical co-founder · 1 exit.",
+            "type": "LIKE"
+          },
+          {
+            "author": "Ikmal Badrol",
+            "occupation": "Software Engineer | Fintech",
+            "type": "LIKE"
+          },
+          {
+            "author": "Muhaimin CS",
+            "occupation": "Freelance Web Developer | Front-End Development, API Development",
+            "type": "LIKE"
+          },
+          {
+            "author": "Robin Lee 李显龙",
+            "occupation": "“I’ve learned that people will forget what you said, people will forget what you did, but people will never forget how you made them feel.” ― Maya Angelou",
+            "type": "LIKE"
+          },
+          {
+            "author": "Daniel Walters",
+            "occupation": "CPTO at FileInvite",
+            "type": "LIKE"
+          },
+          {
+            "author": "Akhilesh  Chatly",
+            "occupation": "Founder of OOAK - ONE OF A KIND",
+            "type": "LIKE"
+          },
+          {
+            "author": "Sharuzzaman Ahmat Raslan",
+            "occupation": "Aspiring CTO | Cloud and Open Source Specialist | 6x AWS Certified | Consultant | Trainer | Speaker | Coach | Sharing my knowledge where ever possible",
+            "type": "LIKE"
+          },
+          {
+            "author": "Kian Kim Martin Khu",
+            "occupation": "Digital Platform & Transformation Executive | Fintech • Product • Technology Operations • AI & Data | Ex-OKX",
+            "type": "LIKE"
+          },
+          {
+            "author": "John Farrow",
+            "occupation": "Enterprise Lean Agile Business Transformation designer, leader & Coach - MBA, MSc, ICP-BAF, SPC5, CSM, KMP, L6S",
+            "type": "LIKE"
+          },
+          {
+            "author": "Nishant Ghodke",
+            "occupation": "Head of Delivery at Patronus AI",
+            "type": "LIKE"
+          },
+          {
+            "author": "Mohd Yuzri Adam",
+            "occupation": "Sovereign AI & Digital Transformation Advisor | Helping GovTech, Banking & Public Sector Malaysia Scale AI Governance, PMO & Delivery Excellence | 25+ Yrs | IT Consulting",
+            "type": "LIKE"
+          }
+        ]
+      }
     }
   ],
   "moddable_posts": [

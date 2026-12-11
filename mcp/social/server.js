@@ -735,7 +735,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           if (platforms.includes('linkedin')) {
             const pidStr = typeof post.platform_id === 'string' ? post.platform_id : '';
             const liUrn = pidStr.includes('urn:li:') ? pidStr : null;
-            const liId = liUrn || post.url?.match(/(urn:li:(?:share|activity):\d+)/)?.[1];
+            // ugcPosts are only found by their activity URN (kept as activity_urn)
+            const liId = post.activity_urn || liUrn || post.url?.match(/(urn:li:(?:share|activity):\d+)/)?.[1];
             if (liId) {
               try {
                 const li = await getPostInsights(liId);

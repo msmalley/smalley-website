@@ -75,14 +75,16 @@ const REJECT_TITLES = [
   // Sales / BD / marketing
   'business development', 'sales director', 'sales manager', 'account executive',
   'account manager', 'country manager', 'marketing lead', 'marketing manager',
-  'marketing strategy', 'growth manager',
+  'marketing strategy', 'growth manager', 'head of sales', 'director of marketing',
+  'head of marketing', 'chief growth', 'head of growth', 'communications',
+  'site development', 'program management',
   // Content / social / design
   'content creator', 'social media', 'social account manager', 'graphic design',
   'ui/ux designer', 'ux researcher', 'copywriter',
   // HR / legal / finance / ops
   'recruiter', 'talent acquisition', 'people technology',
   'legal counsel', 'legal lead', 'legal operations', 'corporate counsel', 'litigator', 'paralegal',
-  'accountant', 'bookkeeper', 'finance lead', 'finance manager', 'head of finance', 'finance director',
+  'accountant', 'bookkeeper', 'payroll', 'attorney', 'finance lead', 'finance manager', 'head of finance', 'finance director',
   'customer support', 'customer success',
   // Junior / intern
   'intern', 'junior developer', 'junior engineer', 'junior front-end',
@@ -109,6 +111,7 @@ const REJECT_TITLES = [
 const REJECT_PATTERNS = [
   /^(senior|staff|principal)\s+(data|frontend|smart contract|mobile)\s+engineer/i,
   /^(junior|graduate|associate)\s+.*(engineer|developer)/i,
+  /early career/i,
   /product owner/i,
   // Legal practice roles, not legal-tech product or engineering roles
   /\blegal\b(?!.*\b(product|engineer|developer|ai|tech))/i,
@@ -130,38 +133,35 @@ function isIrrelevantRole(title, company) {
   return false;
 }
 
-const US_LOCATIONS = [
-  'united states', ', us', ' us ', 'new york', 'san francisco', 'austin', 'dallas',
-  'tampa', 'jersey city', 'durham', 'indiana', 'california', 'boston', 'seattle',
-  'chicago', 'miami', 'denver', 'atlanta', 'phoenix', 'washington dc', 'los angeles',
-  'portland', ' tx ', ' ny ', ' ca ', ' fl ', ' co ', ' wa ', ' ma ', ' ga ', ' az ',
-  'north carolina', 'virginia', 'maryland', 'connecticut', 'pennsylvania'
-];
-
-// Mark is UK-based and will take UK or remote work, nothing else. A US-only
-// blocklist let Singapore, Manila, Taipei, Hong Kong, Sofia and Canada straight
-// through, so this allows UK and remote and rejects every other stated location.
+// Mark is UK-based and is focusing on UK roles. A remote listing only counts
+// when it is UK-remote or names nowhere at all: "Remote (San Francisco, CA)",
+// "Spain - Remote" and "NY / SF / Remote" are someone else's remote.
 const UK_LOCATIONS = [
   'united kingdom', 'great britain', 'england', 'scotland', 'wales',
   'northern ireland', 'london', 'edinburgh', 'glasgow', 'cardiff', 'belfast',
   'manchester', 'birmingham', 'leeds', 'bristol', 'liverpool', 'sheffield',
   'newcastle', 'nottingham', 'cambridge', 'oxford', 'brighton', 'reading',
-  'plymouth', 'york', 'leicester', 'coventry', 'southampton', 'aberdeen'
+  'plymouth', 'leicester', 'coventry', 'southampton', 'aberdeen', 'halifax',
+  'bradford', 'huddersfield', 'wakefield', 'yorkshire'
 ];
+
+function isUkPlace(loc) {
+  // A bare "uk" token, without matching "ukraine".
+  if (/\buk\b/.test(loc)) return true;
+  // "york" on its own, never "new york".
+  if (/(^|[^a-z])york\b/.test(loc) && !/new york/.test(loc)) return true;
+  return UK_LOCATIONS.some(uk => loc.includes(uk));
+}
 
 function isIrrelevantLocation(location) {
   // No stated location is not evidence of a bad one; keep it for review.
-  if (!location) return false;
-  const loc = location.toLowerCase().trim();
+  const loc = (location || '').toLowerCase().trim();
+  if (!loc) return false;
+  if (isUkPlace(loc)) return false;
 
-  // Remote in any form stays, including remote roles that name a US HQ.
-  if (loc.includes('remote') || loc.includes('worldwide') || loc.includes('global')) return false;
-
-  // A bare "uk" token, without matching "ukraine".
-  if (/\buk\b/.test(loc)) return false;
-  if (UK_LOCATIONS.some(uk => loc.includes(uk))) return false;
-
-  return true;
+  // Remote with nothing else named stays; remote tied to another place goes.
+  const rest = loc.replace(/\b(fully |100% )?remote\b|\bworldwide\b|\banywhere\b|[^a-z]+/g, '');
+  return rest.length > 0;
 }
 
 function ingest(searchResults) {
@@ -179,6 +179,13 @@ function ingest(searchResults) {
   for (const c of candidates) {
     if (isDuplicate(allKnown, c)) {
       skipped++;
+      continue;
+    }
+
+    // A listing with no employer named cannot be judged or applied to; the
+    // crypto.jobs feed sends these with only a title and an aggregator link.
+    if (!(c.company || '').trim()) {
+      filtered++;
       continue;
     }
 

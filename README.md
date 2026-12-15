@@ -48,6 +48,7 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 
 #### 2026-12-15
 - Dashboard: a Play rooms card in Traffic & Engagement for tools.moddable.games, with rooms opened, sign-ups, hosts, signed-in MCP apps and top game families from the accounts database, and /play views separated from the wider moddable.games traffic
+- Chess and hex map links (footer, Moddable portfolio, both open-source pages) open the engine's play page now that chess.moddable.games and hex.moddable.games redirect there
 
 #### 2026-12-09
 - New article: "Forged in District 42: How the Scripts Became a Studio", on ForgeHorde, the open-source local model studio that grew out of the Neon Knights scripts; takes District 42 through its five editors (one street from game map to photograph, rain and anime redraws, the corner landmarks at street level, a two-minute reel cut in the Video editor with its soundtrack from the Audio editor, the soundtrack as editable notes, one character talking three ways, and the pixel art and walk trials side by side)

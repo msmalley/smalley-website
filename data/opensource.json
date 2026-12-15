@@ -12,7 +12,7 @@
     ],
     "tech": ["JavaScript", "SVG", "Web Worker AI", "Consumer SDK", "MCP", "ESM"],
     "repo": "https://github.com/Moddable-Games/moddable-chess",
-    "demo": "https://chess.moddable.games",
+    "demo": "https://engine.moddable.games/play/?family=chess",
     "accent": "violet",
     "status": "production"
   },
@@ -29,7 +29,7 @@
     ],
     "tech": ["JavaScript", "Canvas", "SVG", "Consumer SDK", "MCP", "Seeded RNG"],
     "repo": "https://github.com/Moddable-Games/moddable-hexmaps",
-    "demo": "https://hex.moddable.games",
+    "demo": "https://engine.moddable.games/play/?game=nukes",
     "accent": "violet",
     "status": "production"
   },

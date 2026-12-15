@@ -1252,7 +1252,7 @@
       "angle": "The 42-tools-from-District-42 coincidence; ForgeHorde as the studio grown from the Neon Knights scripts, people and agents editing the same work; the reel as proof",
       "notes": "Mark chose option B over the history-first option A. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit). Mark reads the article again the morning of 2026-12-10 before posting.",
       "metrics_twitter": {
-        "impressions": 99,
+        "impressions": 101,
         "likes": 1,
         "comments": 0,
         "shares": 1
@@ -1277,7 +1277,7 @@
       "angle": "Sequel to the District 42 post; the five editors as 'the most important part'; the reel made entirely in ForgeHorde; honest about polish and UX",
       "notes": "No hashtags; type 'Moddable Games' with the composer's @ so it tags the page. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit).",
       "metrics_linkedin": {
-        "impressions": 95,
+        "impressions": 96,
         "likes": 1,
         "comments": 0,
         "shares": 0,
@@ -1294,7 +1294,7 @@
         ]
       },
       "deltas": {
-        "impressions": 0,
+        "impressions": 1,
         "likes": 0
       }
     },
@@ -1317,11 +1317,11 @@
       "angle": "One role only (Head of Engineering); career in digital asset infrastructure, ForgeHorde as current proof of people-plus-agents engineering",
       "notes": "No hashtags; tag 'Oviato' and 'Moddable Games' with the composer's @. Post a day or two after the ForgeHorde launch so the two don't compete. Recruiters-only Open to Work visibility; this post is the public signal. Posted through LinkedIn's Open to Work share (URL slug 'opentowork'); the published text may differ from this draft.",
       "metrics_linkedin": {
-        "impressions": 1266,
+        "impressions": 1271,
         "likes": 21,
         "comments": 0,
         "shares": 2,
-        "views": 1266,
+        "views": 1271,
         "reactions": {
           "LIKE": 19,
           "PRAISE": 1,
@@ -1431,7 +1431,7 @@
         ]
       },
       "deltas": {
-        "impressions": 0,
+        "impressions": 5,
         "likes": 0
       }
     }
@@ -1798,7 +1798,13 @@
       "posted": "2026-12-15T10:04:00Z",
       "posted_by": "mark",
       "platform_id": "2132778864317227365",
-      "url": "https://x.com/ModdableGames/status/2132778864317227365"
+      "url": "https://x.com/ModdableGames/status/2132778864317227365",
+      "metrics_twitter": {
+        "impressions": 3,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
     }
   ]
 }

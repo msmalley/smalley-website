@@ -15,7 +15,7 @@
     if (data.employment) renderEmployment(data.employment);
     if (data.social) renderSocial(data.social);
     if (data.moddable_social) renderModdableSocial(data.moddable_social);
-    if (data.analytics) renderAnalytics(data.analytics);
+    if (data.analytics) renderAnalytics(data.analytics, data.play_rooms);
     if (data.neon_events) renderNeonEvents(data.neon_events);
     if (data.forgehorde) renderForgeHorde(data.forgehorde, data.analytics?.forgehorde, data.github);
     if (data.agents) renderAgents(data.agents);
@@ -891,7 +891,30 @@
     }
   }
 
-  function renderAnalytics(analytics) {
+  // Game rooms on tools.moddable.games: rooms and sign-ups from the accounts
+  // database, /play views from GA4 (counted inside the moddable.games card too).
+  function playRoomsPanel(pr) {
+    var roomChange = pr.rooms_prev_7d > 0 ? (pr.rooms_7d - pr.rooms_prev_7d) / pr.rooms_prev_7d : (pr.rooms_7d > 0 ? 1 : 0);
+    var rows = [
+      { label: 'Rooms opened', value: pr.rooms_7d + ' (' + pctStr(roomChange) + ') · ' + pr.rooms + ' all time' },
+      { label: 'New sign-ups', value: pr.users_7d + ' · ' + pr.users + ' accounts' }
+    ];
+    if (pr.play && !pr.play.error) {
+      var p7 = pr.play.period_7d, pp = pr.play.prev_7d;
+      var viewChange = pp.page_views > 0 ? (p7.page_views - pp.page_views) / pp.page_views : (p7.page_views > 0 ? 1 : 0);
+      rows.push({ label: '/play page views', value: p7.page_views + ' (' + pctStr(viewChange) + ') · ' + p7.users + (p7.users === 1 ? ' user' : ' users') });
+    } else if (pr.play && pr.play.error) {
+      rows.push({ label: '/play page views', value: 'GA4: ' + pr.play.error });
+    }
+    rows.push({ label: 'Hosts (30d)', value: String(pr.hosts_30d) });
+    rows.push({ label: 'MCP apps signed in', value: String(pr.mcp_clients) });
+    if (pr.families_30d && pr.families_30d.length) {
+      rows.push({ label: 'Top families (30d)', value: pr.families_30d.map(function(f) { return f.family + ' ' + f.rooms; }).join(', ') });
+    }
+    return statPanel('Play rooms — tools.moddable.games (7d)', rows);
+  }
+
+  function renderAnalytics(analytics, playRooms) {
     var el = document.getElementById('analytics-content');
     var grid = SM.el('div', { class: 'dashboard-grid-2' });
     var sites = [['smalley_my', 'smalley.my'], ['moddable_games', 'moddable.games'], ['midnight_armada', 'midnightarmada.com'], ['neon_knights', 'neon.smalley.my'], ['forgehorde', 'forge.moddable.games']];
@@ -911,6 +934,7 @@
       ];
       grid.appendChild(statPanel(label + ' — Last 7 Days', rows));
     }
+    if (playRooms) grid.appendChild(playRoomsPanel(playRooms));
     el.appendChild(grid);
 
     var detailGrid = SM.el('div', { class: 'dashboard-grid-2', style: { marginTop: '24px' } });

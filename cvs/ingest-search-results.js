@@ -120,7 +120,14 @@ const REJECT_PATTERNS = [
   /\baws\b/i,
   // Compliance, financial crime and counsel roles of any seniority. Only
   // engineering roles that build compliance systems get through.
-  /^(?!.*\b(engineer|developer|architect)\b).*(complian|\bmlro\b|financial crime|\bcounsel\b)/i
+  /^(?!.*\b(engineer|developer|architect)\b).*(complian|\bmlro\b|financial crime|\bcounsel\b)/i,
+  // Physical and civil engineering: a regional search ("Engineering Manager,
+  // Leeds") returns plant, rail and building roles alongside software ones
+  /\b(maintenance|shift manager|maritime|flood|nuclear|rail|smart buildings|automation engineering|mechanical|electrical|civil|structural)\b/i,
+  // Single-vendor platform specialisms outside the stack
+  /\b(salesforce|gis|databricks|servicenow|dynamics 365|sap)\b/i,
+  // Internal IT management rather than software or product engineering
+  /^head of (information technology|it)\b/i
 ];
 
 function isIrrelevantRole(title, company) {

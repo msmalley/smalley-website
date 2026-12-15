@@ -683,7 +683,7 @@
       "url": "https://www.linkedin.com/feed/update/urn:li:fsd_share:urn:li:share:7496532242333204480/",
       "method": "voyager",
       "metrics_linkedin": {
-        "impressions": 332,
+        "impressions": 334,
         "likes": 7,
         "comments": 1,
         "shares": 0,
@@ -1252,7 +1252,7 @@
       "angle": "The 42-tools-from-District-42 coincidence; ForgeHorde as the studio grown from the Neon Knights scripts, people and agents editing the same work; the reel as proof",
       "notes": "Mark chose option B over the history-first option A. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit). Mark reads the article again the morning of 2026-12-10 before posting.",
       "metrics_twitter": {
-        "impressions": 53,
+        "impressions": 99,
         "likes": 1,
         "comments": 0,
         "shares": 1
@@ -1277,11 +1277,11 @@
       "angle": "Sequel to the District 42 post; the five editors as 'the most important part'; the reel made entirely in ForgeHorde; honest about polish and UX",
       "notes": "No hashtags; type 'Moddable Games' with the composer's @ so it tags the page. Upload the 1080p reel natively: forge job 20261209-161320-ae342b (forgehorde-wake-up-district-42-sizzle-re.mp4, 2:00, under X's 2:20 limit).",
       "metrics_linkedin": {
-        "impressions": 81,
+        "impressions": 95,
         "likes": 1,
         "comments": 0,
         "shares": 0,
-        "views": 24,
+        "views": 27,
         "reactions": {
           "LIKE": 1
         },
@@ -1292,6 +1292,10 @@
             "type": "LIKE"
           }
         ]
+      },
+      "deltas": {
+        "impressions": 0,
+        "likes": 0
       }
     },
     {
@@ -1313,13 +1317,13 @@
       "angle": "One role only (Head of Engineering); career in digital asset infrastructure, ForgeHorde as current proof of people-plus-agents engineering",
       "notes": "No hashtags; tag 'Oviato' and 'Moddable Games' with the composer's @. Post a day or two after the ForgeHorde launch so the two don't compete. Recruiters-only Open to Work visibility; this post is the public signal. Posted through LinkedIn's Open to Work share (URL slug 'opentowork'); the published text may differ from this draft.",
       "metrics_linkedin": {
-        "impressions": 911,
-        "likes": 17,
+        "impressions": 1266,
+        "likes": 21,
         "comments": 0,
         "shares": 2,
-        "views": 911,
+        "views": 1266,
         "reactions": {
-          "LIKE": 15,
+          "LIKE": 19,
           "PRAISE": 1,
           "APPRECIATION": 1
         },
@@ -1355,6 +1359,11 @@
             "type": "LIKE"
           },
           {
+            "author": "Suhanna Husein",
+            "occupation": "Delivering Institutional-Grade Infrastructure Solutions for Digital Assets. (Hiring)",
+            "type": "LIKE"
+          },
+          {
             "author": "Ikmal Badrol",
             "occupation": "Software Engineer | Fintech",
             "type": "LIKE"
@@ -1370,8 +1379,18 @@
             "type": "LIKE"
           },
           {
+            "author": "Zee Teng",
+            "occupation": "Commercialisation and Delivery @ Global AI Village | Supporting Technical and Client Management",
+            "type": "LIKE"
+          },
+          {
             "author": "Daniel Walters",
             "occupation": "CPTO at FileInvite",
+            "type": "LIKE"
+          },
+          {
+            "author": "Mohd Izuddin Helmi Adnan",
+            "occupation": "Building apps for fun.",
             "type": "LIKE"
           },
           {
@@ -1382,6 +1401,11 @@
           {
             "author": "Sharuzzaman Ahmat Raslan",
             "occupation": "Aspiring CTO | Cloud and Open Source Specialist | 6x AWS Certified | Consultant | Trainer | Speaker | Coach | Sharing my knowledge where ever possible",
+            "type": "LIKE"
+          },
+          {
+            "author": "Uswa Khalid",
+            "occupation": "Growth Executive @shufti",
             "type": "LIKE"
           },
           {
@@ -1405,6 +1429,10 @@
             "type": "LIKE"
           }
         ]
+      },
+      "deltas": {
+        "impressions": 0,
+        "likes": 0
       }
     }
   ],
@@ -1753,6 +1781,20 @@
         "comments": 0,
         "shares": 0
       }
+    },
+    {
+      "id": "roundup-2026-12-15",
+      "type": "moddable-weekly",
+      "created": "2026-12-15",
+      "status": "ready",
+      "trigger": "engine roundup — 370 commits since 2026-09-10; game rooms, 1906 Landlord’s Game, combat plugin, Code Mode",
+      "platforms": [
+        "twitter"
+      ],
+      "account": "moddable",
+      "content": "370 commits since our last post.\n\n→ Game rooms: 322 timed variants online\n→ Embed multiplayer tables on any site\n→ The Landlord’s Game: 5 versions, 1906 to 1932\n→ L’Attaque: hidden pieces, AI sees only its side\n→ 94 MCP tools, now with Code Mode\n\nhttps://tools.moddable.games/play",
+      "chars": 275,
+      "notes": "Mark posting himself; record tweet id once live"
     }
   ]
 }

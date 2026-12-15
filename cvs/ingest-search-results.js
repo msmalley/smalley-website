@@ -65,11 +65,13 @@ const REJECT_COMPANIES = [
   'tether', 'tether operations limited',
   // Declined sources
   'jack & jill', 'jack and jill',
+  // Haystack and its Haysto brand: avoided in general (2026-12-15)
+  'haysto',
 ];
 
 // Exact-name blocks, for names too short to substring-match safely ("dex" is
 // inside "Index" and "Dexcom").
-const REJECT_COMPANIES_EXACT = ['dex', 'actai'];
+const REJECT_COMPANIES_EXACT = ['dex', 'actai', 'haystack'];
 
 const REJECT_TITLES = [
   // Sales / BD / marketing

@@ -50,7 +50,8 @@
       puzzles:      dig(s, 'engine', 'puzzles'),
       tests:        dig(s, 'engine', 'tests'),
       testSuites:   dig(s, 'engine', 'testSuites'),
-      ruleVariants: dig(s, 'rules', 'content', 'variants'),
+      // The rules site's headline count: rule variants plus component games.
+      ruleVariants: dig(s, 'rules', 'content', 'variantsAndGames') ?? dig(s, 'rules', 'content', 'variants'),
       rulePages:    dig(s, 'rules', 'content', 'totalRulePages'),
       pdfs:         dig(s, 'rules', 'pdfs', 'total'),
       pages:        dig(s, 'rules', 'pdfs', 'totalPages'),

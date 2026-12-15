@@ -12,7 +12,7 @@
     ],
     "tech": ["JavaScript", "SVG", "Web Worker AI", "Consumer SDK", "MCP", "ESM"],
     "repo": "https://github.com/Moddable-Games/moddable-chess",
-    "demo": "https://engine.moddable.games/play/?family=chess",
+    "demo": "https://moddable.games/play/?family=chess",
     "accent": "violet",
     "status": "production"
   },

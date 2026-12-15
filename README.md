@@ -47,6 +47,8 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 ## Changelog
 
 #### 2026-12-15
+- Chess and variant play links open the new play page on moddable.games; hex map links stay on the engine
+- Rule variant count reads the rules site's headline figure (variants plus component games, 336), so it matches rules.moddable.games
 - Dashboard: a Play rooms card in Traffic & Engagement for tools.moddable.games, with rooms opened, sign-ups, hosts, signed-in MCP apps and top game families from the accounts database, and /play views separated from the wider moddable.games traffic
 - Chess and hex map links (footer, Moddable portfolio, both open-source pages) open the engine's play page now that chess.moddable.games and hex.moddable.games redirect there
 

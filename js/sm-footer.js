@@ -18,7 +18,7 @@
       SM.el('div', { class: 'sm-footer-col' },
         SM.el('div', { class: 'sm-footer-label' }, 'Projects'),
         SM.el('a', { href: 'https://moddable.games', target: '_blank', rel: 'noopener' }, 'Games'),
-        SM.el('a', { href: 'https://engine.moddable.games/play/?family=chess', target: '_blank', rel: 'noopener' }, 'Chess'),
+        SM.el('a', { href: 'https://moddable.games/play/?family=chess', target: '_blank', rel: 'noopener' }, 'Chess'),
         SM.el('a', { href: 'https://engine.moddable.games/play/?game=nukes', target: '_blank', rel: 'noopener' }, 'Maps')
       ),
       SM.el('div', { class: 'sm-footer-col' },

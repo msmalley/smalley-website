@@ -1786,15 +1786,19 @@
       "id": "roundup-2026-12-15",
       "type": "moddable-weekly",
       "created": "2026-12-15",
-      "status": "ready",
+      "status": "posted",
       "trigger": "engine roundup — 370 commits since 2026-09-10; game rooms, 1906 Landlord’s Game, combat plugin, Code Mode",
       "platforms": [
         "twitter"
       ],
       "account": "moddable",
-      "content": "370 commits since our last post.\n\n→ Game rooms: 322 timed variants online\n→ Embed multiplayer tables on any site\n→ The Landlord’s Game: 5 versions, 1906 to 1932\n→ L’Attaque: hidden pieces, AI sees only its side\n→ 94 MCP tools, now with Code Mode\n\nhttps://tools.moddable.games/play",
-      "chars": 275,
-      "notes": "Mark posting himself; record tweet id once live"
+      "content": "370 commits since our last update.\n\n→ Game rooms: 322 timed variants online\n→ Embed multiplayer tables on any site\n→ The Landlord’s Game: 5 versions, 1906 to 1932\n→ L’Attaque: hidden pieces, AI sees only its side\n→ 94 MCP tools, now with Code Mode\n\nhttps://tools.moddable.games/play",
+      "chars": 277,
+      "notes": "Posted by Mark. Card first showed the old developer API image; per-page share cards went live the same morning (tools 0.2.6), but X may keep the old card on this post",
+      "posted": "2026-12-15T10:04:00Z",
+      "posted_by": "mark",
+      "platform_id": "2132778864317227365",
+      "url": "https://x.com/ModdableGames/status/2132778864317227365"
     }
   ]
 }

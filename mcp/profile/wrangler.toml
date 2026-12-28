@@ -17,4 +17,4 @@ PROFILE_URL = "https://smalley.my/cv.json"
 # and put the id it prints here.
 [[kv_namespaces]]
 binding = "LOG"
-id = "local-dev-only"
+id = "fa9e47079f0b4db6b80df2450701e556"

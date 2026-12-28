@@ -100,3 +100,6 @@ cvs/dist/cover-*.html
 cvs/dist/cover-*.pdf
 
 cvs/dist/Mark-Smalley-CV-2026.pdf
+
+# Employer watchlist for the direct job board checker (names job-search targets)
+mcp/social/watchlist.json

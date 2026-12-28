@@ -46,6 +46,15 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 
 ## Changelog
 
+#### 2026-12-28
+- CVs and homepage read as West Yorkshire based (Leeds, Manchester, hybrid London or UK remote) instead of UK, Europe and remote globally; the homepage now seeks Head of Engineering or CTO roles in fintech, digital assets and applied AI
+- CTO CV leads with custody and key management: Project Castor delivery, custody architecture for a licensed digital asset custodian, multi-signature, MPC and threshold signing, and Ovi ID across Bitcoin, EVM and Solana; RegTech CV now says Castor was delivered rather than advised on
+- CV and homepage figures match the live engine and rules site: 331 variants across 35 families, 9,462 tests, 58 games, 1,423 PDFs
+- Job search reads more sources: employer boards on Greenhouse, Lever, Ashby, Workable and Teamtailor from a watchlist, the monthly Hacker News hiring thread, and the Reed.co.uk API with title, sales and industrial-role filtering
+- Job title matching treats CTO, VP and EM as their spelled-out forms
+- Social and email connections force IPv4 without connection racing, which timed out behind a VPN with a distant exit
+- Job ingest no longer mistakes numeric board ids for LinkedIn ids, and re-scoring only ever touches open leads
+
 #### 2026-12-15
 - Chess and variant play links open the new play page on moddable.games; hex map links stay on the engine
 - Rule variant count reads the rules site's headline figure (variants plus component games, 336), so it matches rules.moddable.games

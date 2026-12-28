@@ -234,7 +234,11 @@ function ingest(searchResults) {
       source_url: (c.url || '').replace(/^(https?:\/\/)uk\.linkedin\.com/, '$1www.linkedin.com')
         || (c.job_id ? `https://www.linkedin.com/jobs/view/${c.job_id}/` : ''),
       source: c.source || 'unknown',
-      linkedin_job_id: c.job_id || ((c.url || '').match(/(\d{10,})/) || [])[1] || null,
+      // Only LinkedIn listings carry a LinkedIn id. Greenhouse and Reed ids are numeric
+      // too, and treating them as LinkedIn ids sends the description fetch to the wrong job.
+      linkedin_job_id: isLinkedInListing(c)
+        ? c.job_id || ((c.url || '').match(/(\d{10,})/) || [])[1] || null
+        : null,
       cover_letter: null,
       notes: `Auto-discovered ${new Date().toISOString().split('T')[0]}. Posted: ${c.posted || 'unknown'}.`
     };
@@ -248,6 +252,11 @@ function ingest(searchResults) {
   classifyAll(true);
 
   return { added, skipped, filtered, total: existing.length, newIds: newIds };
+}
+
+function isLinkedInListing(candidate) {
+  if (/linkedin\.com/i.test(candidate.url || '')) return true;
+  return !candidate.url && /^linkedin/i.test(candidate.source || '');
 }
 
 async function fetchAndScore(newIds) {
@@ -330,8 +339,10 @@ async function validateAndRefetch() {
   }
 
   const data = loadJobs();
+  // Only open leads: re-scoring resets status, which must never touch an applied or held job.
+  const OPEN = ['needs_jd', 'new', 'discovered', 'low_match'];
   const underScored = data.jobs.filter(j =>
-    j.requirements_found != null && j.requirements_found < MIN_REQUIREMENTS && j.linkedin_job_id
+    OPEN.includes(j.status) && j.requirements_found != null && j.requirements_found < MIN_REQUIREMENTS && j.linkedin_job_id
   );
 
   if (!underScored.length) {

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import './network.js';
 import './env.js';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -14,6 +15,9 @@ import { searchLinkedInJobs, fetchLinkedInJobDescription } from './providers/lin
 import { searchCryptoJobs } from './providers/job-boards.js';
 import { searchWeb3Career } from './providers/web3-career.js';
 import { searchIndeed, fetchIndeedJobDescription } from './providers/indeed.js';
+import { searchAtsBoards } from './providers/ats-boards.js';
+import { searchHnHiring } from './providers/hn-hiring.js';
+import { searchReed, fetchReedJob } from './providers/reed.js';
 import { listInbox, searchMessages, readMessage, archiveMessages, trashMessages, replyToMessage, sendEmail } from './providers/email.js';
 import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -97,13 +101,13 @@ const TOOLS = [
   },
   {
     name: 'social_search_jobs',
-    description: 'Search job listings across multiple sources: LinkedIn (public guest API), crypto.jobs (RSS), web3.career (API), Indeed UK. Returns job titles, companies, locations, and links.',
+    description: 'Search job listings across multiple sources: LinkedIn (public guest API), crypto.jobs (RSS), web3.career (API), Indeed UK, Reed.co.uk (API), direct employer boards from the watchlist (Greenhouse, Lever, Ashby, Workable, Teamtailor) and the monthly Hacker News "Who is hiring?" thread. Returns job titles, companies, locations, and links.',
     inputSchema: {
       type: 'object',
       properties: {
         keywords: {
           type: 'string',
-          description: 'Job search keywords (e.g. "CTO blockchain", "DevRel crypto")'
+          description: 'Job search keywords (e.g. "CTO blockchain", "DevRel crypto"). For employer boards and Hacker News, terms match as whole words and commas keep phrases together: "cto, head of engineering, stablecoin".'
         },
         location: {
           type: 'string',
@@ -116,8 +120,8 @@ const TOOLS = [
         },
         source: {
           type: 'string',
-          enum: ['linkedin', 'crypto.jobs', 'web3.career', 'indeed', 'all'],
-          description: 'Which source to search. Default: all (searches LinkedIn guest API + crypto.jobs RSS + web3.career API + Indeed UK)'
+          enum: ['linkedin', 'crypto.jobs', 'web3.career', 'indeed', 'reed', 'employers', 'hn', 'all'],
+          description: 'Which source to search. Default: all. "employers" checks every board in watchlist.json; "hn" reads the latest Who is hiring thread; "reed" needs the reed-api-key Keychain entry; its results are filtered to titles holding a searched phrase, minus sales and factory roles.'
         },
         workplace: {
           type: 'string',
@@ -200,8 +204,8 @@ const TOOLS = [
         },
         source: {
           type: 'string',
-          enum: ['linkedin', 'indeed'],
-          description: 'Which source the job ID is from. Default: auto-detect (numeric = LinkedIn, hex = Indeed)'
+          enum: ['linkedin', 'indeed', 'reed'],
+          description: 'Which source the job ID is from. Default: auto-detect (numeric = LinkedIn, hex = Indeed). Reed IDs are also numeric, so pass source "reed" for them.'
         }
       },
       required: ['job_id']
@@ -574,6 +578,41 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           }
         }
 
+        if (source === 'reed' || source === 'all') {
+          try {
+            const days = { '24h': 1, '7d': 7, '30d': 30 }[args.posted_within];
+            const reed = await searchReed(args.keywords, {
+              location: args.location && !/^(uk|united kingdom|remote)$/i.test(args.location) ? args.location : '',
+              postedWithinDays: days
+            });
+            const droppedNote = Object.entries(reed.dropped).map(([why, n]) => `${n} ${why}`).join(', ');
+            results.sources.push(`reed_api${droppedNote ? ` (filtered out: ${droppedNote})` : ''}`);
+            results.jobs.push(...reed.jobs);
+          } catch (e) {
+            results.sources.push(`reed_api (error: ${e.message})`);
+          }
+        }
+
+        if (source === 'employers' || source === 'all') {
+          try {
+            const boards = await searchAtsBoards(args.keywords);
+            results.sources.push(`employer_boards (${boards.companies_checked} checked${boards.failures.length ? `, ${boards.failures.length} failed` : ''})`);
+            results.jobs.push(...boards.jobs);
+          } catch (e) {
+            results.sources.push(`employer_boards (error: ${e.message})`);
+          }
+        }
+
+        if (source === 'hn' || source === 'all') {
+          try {
+            const hn = await searchHnHiring(args.keywords);
+            results.sources.push(`hn_whoishiring (${hn.thread || 'no thread'})`);
+            results.jobs.push(...hn.jobs.map(({ description, ...job }) => ({ ...job, snippet: description.slice(0, 400) })));
+          } catch (e) {
+            results.sources.push(`hn_whoishiring (error: ${e.message})`);
+          }
+        }
+
         results.total = results.jobs.length;
         result = results;
         break;
@@ -603,7 +642,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
       case 'social_job_detail': {
         const jobSource = args.source || (/^[a-f0-9]+$/i.test(args.job_id) && !/^\d+$/.test(args.job_id) ? 'indeed' : 'linkedin');
-        if (jobSource === 'indeed') {
+        if (jobSource === 'reed') {
+          result = await fetchReedJob(args.job_id);
+        } else if (jobSource === 'indeed') {
           result = await fetchIndeedJobDescription(args.job_id);
         } else {
           result = await fetchLinkedInJobDescription(args.job_id);

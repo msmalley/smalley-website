@@ -3,9 +3,9 @@
   "headline": "Engineering Leader · Protocol Architect · AI-Native Builder",
   "availability": {
     "status": "available",
-    "text": "Open to CTO, RegTech, and DevRel roles",
-    "regions": ["UK", "Europe", "Remote globally"],
-    "based": "United Kingdom (since 2025)"
+    "text": "Open to Head of Engineering, CTO, RegTech, and DevRel roles",
+    "regions": ["West Yorkshire", "Leeds", "Manchester", "London (hybrid)", "UK remote"],
+    "based": "Halifax, West Yorkshire (since 2025)"
   },
   "contact": {
     "email": "mark@smalley.my",
@@ -18,7 +18,7 @@
   "target_audiences": {
     "cto": {
       "title": "CTO / Head of Engineering",
-      "targets": "Pre-seed to Series B crypto/web3 companies",
+      "targets": "Fintech, digital asset and applied AI companies",
       "signals": ["team scale", "shipped products", "fundraising impact", "protocol depth", "startup operator"]
     },
     "regtech": {
@@ -65,7 +65,7 @@
       "location": "United Kingdom",
       "dates": "2025 – present",
       "active": true,
-      "summary": "AI-augmented engineering methodology applied to framework-level architecture. Complete open-source product ecosystem at solo-founder velocity.",
+      "summary": "AI-augmented engineering methodology applied to framework-level architecture. Complete open-source product ecosystem built as a solo founder.",
       "proof_points": [
         "Micro-kernel architecture: a game is a configuration entry, not code — {{stat:variants|322}} playable variants across {{stat:families|31}} families",
         "Built second product (Dungeon Chess) entirely on framework's consumer APIs — zero engine forks",

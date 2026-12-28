@@ -2,13 +2,13 @@ Mark Smalley
 
 Digital Assets · Regulatory Strategy · Blockchain Infrastructure
 
-Seeking senior roles at RegTech, FinTech, or legal/advisory firms · UK/Europe & remote
+Seeking senior roles at RegTech, FinTech, or legal/advisory firms · West Yorkshire: Leeds, Manchester, hybrid London or UK remote
 
 mark@smalley.my · +44 (0) 7526 860 262 · smalley.my · Nationality: British · linkedin.com/in/msmalley
 
 === Executive Summary ===
 
-15 years building compliance-grade blockchain infrastructure while simultaneously shaping the regulatory frameworks that govern it. First company in SC Malaysia's digital asset sandbox; co-founded what is now Malaysia's largest Digital Asset Custodian by AUM; delivered to DBS Bank and Baker Hostetler. UK-based since 2025, seeking senior RegTech/FinTech roles where regulatory fluency and production engineering intersect.
+15 years building compliance-grade blockchain infrastructure while simultaneously shaping the regulatory frameworks that govern it. First company in SC Malaysia's digital asset sandbox; co-founded what is now Malaysia's largest Digital Asset Custodian by AUM; delivered to DBS Bank and Baker Hostetler. Based in West Yorkshire since 2025, seeking senior RegTech/FinTech roles where regulatory fluency and production engineering intersect.
 
 === Regulatory & Advisory Credentials ===
 
@@ -16,7 +16,7 @@ mark@smalley.my · +44 (0) 7526 860 262 · smalley.my · Nationality: British ·
 
 • Active contributor to Malaysia's national Digital Asset regulatory roadmap — engaged directly with SC and Bank Negara Malaysia stakeholders on Anti-Money Laundering (AML) and Know Your Customer (KYC) frameworks
 
-• Advised on Project Castor — the Securities Commission's blockchain / Distributed Ledger Technology (DLT) blueprint that established Digital Asset Custodian requirements in Malaysian capital markets
+• Delivered Project Castor — the Securities Commission's blockchain / Distributed Ledger Technology (DLT) blueprint that established Digital Asset Custodian requirements in Malaysian capital markets
 
 • Co-founded and funded CoKeeps — now Malaysia's largest Digital Asset Custodian by AUM — providing two years of product development capital and three years of operational funding through R1
 
@@ -50,7 +50,7 @@ Founded and led Malaysia's foremost blockchain infrastructure and regulatory adv
 
 • Founded the Blockchain Embassy of Asia — Malaysia's first registered blockchain consortium with members from Maybank, RHB, Capital Bay, and ATA Plus
 
-• Advised on Project Castor (2018) — the SC Malaysia blockchain blueprint that introduced Digital Asset Custodian regulation into capital markets. Technical implementation progressed from Dogecoin (distributed key-value storage) to Ethereum (ERC-20/721 token standards with programmable compliance)
+• Delivered Project Castor (2018), with Neuroware as technology partner — the SC Malaysia blockchain blueprint that introduced Digital Asset Custodian regulation into capital markets. Technical implementation progressed from Dogecoin (distributed key-value storage) to Ethereum (ERC-20/721 token standards with programmable compliance)
 
 • Built and maintained long-term relationships with Securities Commission Malaysia, central bank stakeholders, and regional FinTech bodies
 
@@ -102,7 +102,7 @@ Technical studio applying AI-augmented engineering to algorithmic decision syste
 
 • Built and open-sourced ForgeHorde, an AI model platform with governance designed in: per-agent keys scoped to the least access needed (only hashes stored), an audit log of every call, decisions reserved for a human reviewer, third-party code sandboxed with no network, and a licence check that traces every exported asset to the model that made it and flags non-commercial terms
 
-• Built extensible plugin architecture and SDK platform with LLM-driven workflows, maintaining solo-founder velocity across 10+ concurrent repositories. Deployed autonomous agent orchestration (Researcher + Builder routines) managing a multi-repo production pipeline via label-triggered coordination on cloud infrastructure
+• Built extensible plugin architecture and SDK platform with LLM-driven workflows, maintaining delivery across 10+ concurrent repositories as a solo founder. Deployed autonomous agent orchestration (Researcher + Builder routines) managing a multi-repo production pipeline via label-triggered coordination on cloud infrastructure
 
 === Domain Expertise ===
 

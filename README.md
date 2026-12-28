@@ -58,6 +58,7 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 - The public profile data no longer carries a phone number or referees' contact details
 - Public MCP server (mcp.smalley.my, not yet deployed): profile, experience search, job description matching against the public CVs, and an intro queue that is read by hand; discoverable through an MCP server card and `/.well-known/ai-catalog.json`
 - The job matcher's scoring core no longer touches the file system, so the CLI and the MCP server run identical code
+- Job matching reads requirements more accurately: company prose, recruiter voice, salary lines and duplicated ad text no longer count as requirements, and sentences run together without a space are split
 - Job ingest and enrichment flag roles that need SC or DV security clearance (five years of UK residency) and keep them off the actionable list; rejections gain an `eligibility` category
 
 #### 2026-12-15

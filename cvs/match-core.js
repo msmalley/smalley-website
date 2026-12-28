@@ -25,7 +25,7 @@ function normalizeJobText(text) {
     .replace(/([a-z])([A-Z])/g, '$1\n$2')
     .replace(/(Requirements|Qualifications|What you|Must have|Nice to have|Responsibilities|About the role|About you|Skills|Experience|What we('re| are) looking for|You will|You('ll| will) bring|Essential|Desirable)/gi, '\n$1')
     .replace(/(Benefits|Perks|We offer|How to apply|About us|Why join|Salary|Compensation|What we offer|Our culture|Equal opportunity|Diversity)/gi, '\n$1')
-    .replace(/([.!?])\s+([A-Z])/g, '$1\n$2')
+    .replace(/([.!?])\s*([A-Z])/g, '$1\n$2')
     .replace(/[•●○◦▪▸►]/g, '\n- ')
     .replace(/\s{2,}/g, '\n')
     .replace(/(\d+)\+?\s*years/gi, '\n$&')
@@ -34,29 +34,45 @@ function normalizeJobText(text) {
   return normalized.split('\n').map(l => l.trim()).filter(Boolean);
 }
 
+// Lines in the company's or recruiter's voice, and logistics such as salary
+// and location, describe the job or the employer, never something the
+// candidate must have.
+function isCompanyVoice(line) {
+  return /^(we|we're|we’re|our|us|they|they're|they’re|the company|our client|the client|if you)\b/i.test(line)
+    || /^(salary|location|package|benefits|closing date)\b/i.test(line)
+    || /equal (employment )?opportunit|reasonable accommodation|regardless of|without regard to/i.test(line);
+}
+
 function extractRequirements(jobDescription) {
   const lines = normalizeJobText(jobDescription);
   const requirements = [];
   let inRequirements = false;
 
-  const startHeaders = ['requirement', 'what you', 'must have', 'qualif', 'experience needed',
+  const startHeaders = ['requirement', 'what you', 'must have', 'qualif', 'experience needed', 'responsibilit', 'the role',
     'skills', 'looking for', 'ideal candidate', 'nice to have', 'desired', 'what we need',
     'about you', 'you will need', 'you should have', 'key skills'];
   const endHeaders = ['benefit', 'we offer', 'perks', 'about us', 'how to apply',
     'why join', 'what we provide', 'our culture', 'salary', 'compensation',
-    'what we offer', 'join us'];
+    'what we offer', 'join us', 'who we are', 'what we value', 'our values',
+    'our mission', 'about the company', 'equal opportunit', 'diversity'];
+
+  // Headings are short. A sentence that merely contains "looking for" ("We
+  // are looking for individuals who thrive...") is company prose, not the
+  // start of a requirements list.
+  const isHeading = line => line.length <= 60;
 
   for (const line of lines) {
     const lower = line.toLowerCase();
 
-    if (startHeaders.some(h => lower.includes(h))) {
+    if (isHeading(line) && startHeaders.some(h => lower.includes(h))) {
       inRequirements = true;
       continue;
     }
-    if (inRequirements && endHeaders.some(h => lower.includes(h))) {
+    if (inRequirements && isHeading(line) && endHeaders.some(h => lower.includes(h))) {
       inRequirements = false;
       continue;
     }
+    if (inRequirements && isCompanyVoice(line)) continue;
     if (inRequirements && (line.startsWith('-') || line.startsWith('•') || line.startsWith('*') || /^\d+[\.\)]/.test(line))) {
       const cleaned = line.replace(/^[-•*\d.)\s]+/, '').trim();
       if (cleaned.length > 10) requirements.push(cleaned);
@@ -64,6 +80,11 @@ function extractRequirements(jobDescription) {
       requirements.push(line);
     }
   }
+
+  // Scraped pages often repeat the whole ad; count each requirement once.
+  const unique = [...new Set(requirements)];
+  requirements.length = 0;
+  requirements.push(...unique);
 
   if (requirements.length === 0) {
     for (const line of lines) {

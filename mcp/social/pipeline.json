@@ -1805,6 +1805,20 @@
         "comments": 0,
         "shares": 0
       }
+    },
+    {
+      "id": "rpg-hubs-2026-12-28",
+      "type": "moddable-release",
+      "created": "2026-12-28",
+      "status": "draft",
+      "trigger": "rules: Masks, BFRD 1.2 and SRD 5.2.1 hubs live (rules #330)",
+      "platforms": [
+        "twitter"
+      ],
+      "account": "moddable",
+      "content": "Three open RPG rulebooks, free to read in full:\n\n→ SRD 5.2.1: the 2024 fifth edition rules, 339 spells, 330 monsters\n→ Black Flag Reference Document 1.2\n→ Masks: A New Generation, all ten playbooks\n\nSpells, monsters and items as JSON too.\n\nhttps://rules.moddable.games/srd-52/",
+      "chars": 276,
+      "notes": "Never name the game behind the SRD: its licence grants no trademark. Counts from games/srd-52/data"
     }
   ]
 }

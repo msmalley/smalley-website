@@ -1,3 +1,5 @@
+import { createRequire } from 'module';
+const { syncDashboard } = createRequire(import.meta.url)('./dashboard-sync.js');
 import { searchLinkedInJobs, fetchLinkedInJobDescription } from '../mcp/social/providers/linkedin-jobs.js';
 import { searchCryptoJobs } from '../mcp/social/providers/job-boards.js';
 import { readFileSync, writeFileSync } from 'fs';
@@ -11,6 +13,7 @@ function loadJobs() {
 
 function saveJobs(data) {
   writeFileSync(jobsPath, JSON.stringify(data, null, 2) + '\n');
+  syncDashboard();
 }
 
 function dedupKey(job) {

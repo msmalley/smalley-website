@@ -1,3 +1,5 @@
+import { createRequire } from 'module';
+const { syncDashboard } = createRequire(import.meta.url)('./dashboard-sync.js');
 import { fetchLinkedInJobDescription } from '../mcp/social/providers/linkedin-jobs.js';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { resolve } from 'path';
@@ -13,6 +15,7 @@ function loadJobs() {
 
 function saveJobs(data) {
   writeFileSync(jobsPath, JSON.stringify(data, null, 2) + '\n');
+  syncDashboard();
 }
 
 function generateId(company, role) {

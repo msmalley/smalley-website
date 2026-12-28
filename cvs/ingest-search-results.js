@@ -3,6 +3,7 @@ const path = require('path');
 const { classifyAll, fetchAndEnrich, requiresClearance } = require('./enrich-jobs.js');
 const { matchJob } = require('./match-job.js');
 const { sweepTerminal } = require('./job-archive.js');
+const { syncDashboard } = require('./dashboard-sync.js');
 
 const jobsPath = path.resolve(__dirname, 'jobs.json');
 
@@ -13,6 +14,7 @@ function loadJobs() {
 function saveJobs(data) {
   sweepTerminal(data);
   fs.writeFileSync(jobsPath, JSON.stringify(data, null, 2) + '\n');
+  syncDashboard();
 }
 
 function generateId(company, role) {

@@ -47,6 +47,7 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 ## Changelog
 
 #### 2026-12-28
+- Dashboard stays in step with the job pipeline: every script that changes the job list refreshes the dashboard's jobs data on exit, the header shows when jobs were last synced, ads too short to score get their own "Read these yourself" panel, and employer-board leads are labelled by channel
 - Job pipeline: employer-board, Reed and Hacker News jobs are now scored from the boards' own descriptions and appear on the actionable list; short ads are scored at low confidence instead of waiting for a fuller description; a listing repeated within one search batch is no longer added twice
 - Job matcher: section headings, company-stage lines and reworded duplicates no longer count as requirements
 - Moddable traffic claims corrected: the layer-cake article and CVs now give the dated July spike and December's steady figure instead of a weekly million, with a visible correction note on the article

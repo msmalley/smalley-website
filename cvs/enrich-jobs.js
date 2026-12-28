@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const { sweepTerminal } = require('./job-archive.js');
+const { syncDashboard } = require('./dashboard-sync.js');
 const jobsPath = path.resolve(__dirname, 'jobs.json');
 
 function loadJobs() {
@@ -11,6 +12,7 @@ function loadJobs() {
 function saveJobs(data) {
   sweepTerminal(data);
   fs.writeFileSync(jobsPath, JSON.stringify(data, null, 2) + '\n');
+  syncDashboard();
 }
 
 const EMAIL_REGEX = /[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/g;

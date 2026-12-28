@@ -3,6 +3,7 @@ const path = require('path');
 const { matchJob } = require('./match-job.js');
 const { generate } = require('./generate-cover.js');
 const { ARCHIVE_STATUSES } = require('./job-archive.js');
+const { syncDashboard } = require('./dashboard-sync.js');
 
 const jobsPath = path.resolve(__dirname, 'jobs.json');
 const archivePath = path.resolve(__dirname, 'jobs-archive.json');
@@ -23,6 +24,7 @@ function saveArchive(archive) {
 
 function saveJobs(data) {
   fs.writeFileSync(jobsPath, JSON.stringify(data, null, 2) + '\n');
+  syncDashboard();
 }
 
 function generateId(company, role) {

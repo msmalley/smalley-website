@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { matchJob } = require('./match-job.js');
+const { syncDashboard } = require('./dashboard-sync.js');
 
 const jobsPath = path.resolve(__dirname, 'jobs.json');
 
@@ -10,6 +11,7 @@ function loadJobs() {
 
 function saveJobs(data) {
   fs.writeFileSync(jobsPath, JSON.stringify(data, null, 2) + '\n');
+  syncDashboard();
 }
 
 async function followRedirect(url) {
@@ -97,6 +99,7 @@ async function backfill() {
 
   if (Array.isArray(data)) {
     fs.writeFileSync(jobsPath, JSON.stringify(jobs, null, 2) + '\n');
+    syncDashboard();
   } else {
     saveJobs(data);
   }

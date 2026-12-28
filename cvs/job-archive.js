@@ -6,6 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { syncDashboard } = require('./dashboard-sync.js');
 
 const archivePath = path.resolve(__dirname, 'jobs-archive.json');
 
@@ -56,6 +57,7 @@ if (require.main === module) {
   const data = JSON.parse(fs.readFileSync(jobsPath, 'utf-8'));
   const moved = sweepTerminal(data);
   fs.writeFileSync(jobsPath, JSON.stringify(data, null, 2) + '\n');
+  syncDashboard();
   for (const j of moved) console.log(`Archived ${j.role} @ ${j.company} (${j.status})`);
   console.log(`\n${moved.length} moved to jobs-archive.json, ${data.jobs.length} remain in jobs.json`);
 }

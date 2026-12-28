@@ -513,6 +513,15 @@
   background: var(--sm-surface);
 }
 
+.lead-badge-thin {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--sm-deep, #0B0F1A);
+  background: var(--sm-gold-glow);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
 .lead-card-link {
   text-decoration: none;
   transition: border-color 0.2s, transform 0.1s;
@@ -604,3 +613,9 @@
 .neon-play .metrics-table td:not(:last-child) {
   text-align: left;
 }
+
+/* Leads whose ads were too short to score */
+.dashboard-panel.read-yourself { margin-top: 24px; border-left: 3px solid var(--sm-gold-glow); }
+.read-yourself-note { font-size: 13px; color: var(--sm-muted); margin: 0 0 10px; }
+.read-yourself-item { display: block; padding: 6px 0; font-size: 14px; color: var(--sm-text); border-top: 1px solid var(--sm-border); text-decoration: none; }
+a.read-yourself-item:hover { color: var(--sm-gold-glow); }

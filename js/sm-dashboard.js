@@ -66,10 +66,16 @@
     container.parentNode.insertBefore(alertsEl, container.nextSibling);
   }
 
+  function ageLabel(iso) {
+    var age = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    return age < 60 ? age + ' min ago' : Math.round(age / 60) + 'h ago';
+  }
+
   function renderMeta(meta) {
-    var age = Math.round((Date.now() - new Date(meta.generated_at).getTime()) / 60000);
-    var label = age < 60 ? age + ' min ago' : Math.round(age / 60) + 'h ago';
-    document.getElementById('dashboard-meta').textContent = 'Snapshot: ' + label + ' · Sources: ' + meta.sources_ok.length + '/' + (meta.sources_ok.length + meta.sources_failed.length);
+    // Jobs are synced by the pipeline scripts on every write, so they are
+    // usually newer than the full snapshot.
+    var jobs = meta.jobs_synced_at && meta.jobs_synced_at > meta.generated_at ? ' · Jobs: ' + ageLabel(meta.jobs_synced_at) : '';
+    document.getElementById('dashboard-meta').textContent = 'Snapshot: ' + ageLabel(meta.generated_at) + jobs + ' · Sources: ' + meta.sources_ok.length + '/' + (meta.sources_ok.length + meta.sources_failed.length);
   }
 
   function renderIndicators(indicators) {
@@ -325,6 +331,23 @@
     grid.appendChild(scorePanel);
     el.appendChild(grid);
 
+    // Ads too short to score sink to the bottom of a score-sorted list, yet
+    // some are real leads. List them on their own so they get read.
+    var unscorable = (emp.top_leads || []).filter(function(l) { return l.status === 'needs_jd'; });
+    if (unscorable.length) {
+      var readPanel = SM.el('div', { class: 'dashboard-panel read-yourself' },
+        SM.el('div', { class: 'dashboard-panel-title' }, 'Read these yourself'),
+        SM.el('p', { class: 'read-yourself-note' }, 'Ads too short to score. The matcher cannot judge them, so a person has to.')
+      );
+      unscorable.forEach(function(l) {
+        var label = l.role + ' · ' + l.company + (l.location ? ' · ' + l.location : '');
+        readPanel.appendChild(l.url
+          ? SM.el('a', { class: 'read-yourself-item', href: l.url, target: '_blank', rel: 'noopener' }, label)
+          : SM.el('div', { class: 'read-yourself-item' }, label));
+      });
+      el.appendChild(readPanel);
+    }
+
     if (emp.top_leads && emp.top_leads.length) {
       var leadsPanel = SM.el('div', { class: 'dashboard-panel', style: { marginTop: '24px' } });
       var leadsHeader = SM.el('div', { style: { marginBottom: '14px' } });
@@ -529,7 +552,10 @@
           var cardAttrs = { class: 'lead-card' };
 
           var scoreEls = SM.el('div', { style: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' } });
-          if (lead.scores) {
+          if (lead.status === 'needs_jd') {
+            // The ad was too short to score; a number here would mislead.
+            scoreEls.appendChild(SM.el('div', { class: 'lead-score', title: 'Ad too short to score: read it' }, '?'));
+          } else if (lead.scores) {
             var cvs = [
               { key: 'cto', label: 'CTO', color: 'var(--sm-teal-glow)' },
               { key: 'regtech', label: 'REG', color: 'var(--sm-gold-glow)' },
@@ -574,7 +600,9 @@
           var channelColor = 'var(--sm-muted)';
           if (lead.channel_method === 'linkedin_apply') { channelLabel = 'LI Apply'; channelColor = '#0a66c2'; }
           else if (lead.channel_method === 'direct_url') { channelLabel = 'Direct'; channelColor = 'var(--sm-teal-glow)'; }
-          else if (lead.channel_method === 'email') { channelLabel = 'Email'; channelColor = 'var(--sm-violet-glow)'; }
+          else if (lead.channel_method === 'email' || lead.channel_method === 'email_direct') { channelLabel = 'Email'; channelColor = 'var(--sm-violet-glow)'; }
+          else if (lead.channel_method === 'company_direct') { channelLabel = 'Employer'; channelColor = 'var(--sm-teal-glow)'; }
+          else if (lead.channel_method === 'easy_apply') { channelLabel = 'Easy Apply'; channelColor = '#0a66c2'; }
           else { channelLabel = 'Unknown'; }
 
           var locStr = lead.location ? lead.location : '';
@@ -595,6 +623,9 @@
           if (lead.confidence && lead.confidence !== 'high') {
             var confColor = lead.confidence === 'low' ? 'var(--sm-gold-glow)' : 'var(--sm-muted)';
             badges.appendChild(SM.el('span', { style: { fontFamily: 'var(--f-mono)', fontSize: '9px', fontWeight: '600', color: confColor, background: 'rgba(255,255,255,0.05)', padding: '1px 5px', borderRadius: '3px' } }, lead.confidence.toUpperCase()));
+          }
+          if (lead.thin_jd) {
+            badges.appendChild(SM.el('span', { class: 'lead-badge-thin', title: 'Short ad: the score rests on very few requirements' }, 'THIN AD: READ IT'));
           }
           infoEl.appendChild(badges);
 

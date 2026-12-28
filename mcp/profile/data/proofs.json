@@ -25,7 +25,7 @@
       "source": "cv"
     },
     {
-      "text": "Built and deployed the first board game MCP server ( tools.moddable.games ): 94 AI-callable tools, Cloudflare Worker with Durable Object sessions, MCP + REST + OpenAPI + llms.txt, serving 250K+ requests per week from external AI agents",
+      "text": "Built and deployed the first board game MCP server ( tools.moddable.games ): 94 AI-callable tools, Cloudflare Worker with Durable Object sessions, MCP + REST + OpenAPI + llms.txt, serving around 30,000 requests a week",
       "source": "cv"
     },
     {
@@ -433,7 +433,7 @@
       "source": "cv"
     },
     {
-      "text": "MCP Tools Server ( tools.moddable.games ) — first board game engine MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt on a Cloudflare Worker, serving 250K+ requests per week from external AI agents",
+      "text": "MCP Tools Server ( tools.moddable.games ) — first board game engine MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt on a Cloudflare Worker, serving around 30,000 requests a week",
       "source": "cv"
     },
     {
@@ -489,7 +489,7 @@
       "source": "cv"
     },
     {
-      "text": "Deployed tools.moddable.games — first board game MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt, serving 250K+ requests per week from external AI agents. One-command connection from any MCP client",
+      "text": "Deployed tools.moddable.games — first board game MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt, serving around 30,000 requests a week. One-command connection from any MCP client",
       "source": "cv"
     },
     {

@@ -36,7 +36,7 @@
     <guid>https://smalley.my/thoughts/the-moddable-layer-cake/</guid>
     <pubDate>Fri, 07 Aug 2026 00:00:00 GMT</pubDate>
     <category>Writing</category>
-    <description>How we decomposed a JS monolith into four layers where data flows downhill. Rules define games. Engine resolves them. Tools monetises them. Web renders them. Over 1 million MCP requests per week prove the architecture works.</description>
+    <description>How we decomposed a JS monolith into four layers where data flows downhill. Rules define games. Engine resolves them. Tools monetises them. Web renders them. Each layer can be replaced without touching the others.</description>
   </item>
   <item>
     <title>Building the Machine That Builds Your Career</title>

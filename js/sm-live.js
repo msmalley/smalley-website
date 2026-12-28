@@ -76,6 +76,14 @@
     };
   }
 
+  // Build scripts (build/gen-agent-files.js) resolve the same tokens at
+  // generation time, so they share this key map instead of keeping a copy.
+  // Under Node the module stops here, before any browser-only code runs.
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { API_URL: API_URL, TOKEN: TOKEN, normalise: normalise };
+    return;
+  }
+
   /**
    * Replace {{stat:key|fallback}} tokens with bindable spans. Runs before any
    * network call so the fallback paints immediately, and the span is what the

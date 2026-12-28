@@ -37,4 +37,7 @@ done
 # Regenerate feed.xml and sitemap.xml from data files
 node build/gen-feeds.js
 
+# Regenerate cv.json, llms.txt and the homepage Person data from data files
+node build/gen-agent-files.js
+
 echo "Bumped $CURRENT → $NEW ($TYPE)"

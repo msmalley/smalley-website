@@ -9,7 +9,6 @@
   },
   "contact": {
     "email": "mark@smalley.my",
-    "phone": "+44 (0) 7526 860 262",
     "github": "msmalley",
     "linkedin": "msmalley",
     "twitter": "m_smalley",
@@ -77,7 +76,7 @@
       ],
       "tech": ["JavaScript", "ESM", "Cloudflare Workers", "MCP", "Web Workers", "AI agents", "REST API", "OpenAPI"],
       "team_size": 1,
-      "outcome": "Two production game engines, 70+ chess variants, 16 MCP tools, full documentation site"
+      "outcome": "Micro-kernel engine with {{stat:variants|339}} playable variants, an MCP server with {{stat:tools|94}} tools, and a rules publishing pipeline"
     },
     {
       "id": "cakedefi",
@@ -201,22 +200,6 @@
     "Silver Duke of Edinburgh Award",
     "A-Level English — Open Uni, 1998–99",
     "GCSEs / O-Levels — 6 Bs & 1 A, 1990–95"
-  ],
-  "references": [
-    {
-      "name": "Shafiu Hussain",
-      "role": "CEO, Oviato",
-      "contact": "shaf@oviato.com",
-      "relationship": "Co-founded Oviato, direct collaborator on pivot and fundraise",
-      "best_for": ["cto", "devrel"]
-    },
-    {
-      "name": "U-Zyn Chua",
-      "role": "Founder & CTO, Cake Group (Singapore)",
-      "contact": "chua@uzyn.com",
-      "relationship": "Hired Mark at CakeDefi, oversaw Moonshot team formation",
-      "best_for": ["cto"]
-    }
   ],
   "metrics": {
     "slideshare_views": "59,000+",

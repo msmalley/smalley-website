@@ -1,0 +1,52 @@
+# Mark Smalley
+
+> Engineering Leader · Protocol Architect · AI-Native Builder. Open to Head of Engineering, CTO, RegTech, and DevRel roles. Based in Halifax, West Yorkshire (since 2025).
+
+Contact: mark@smalley.my. Profiles: https://github.com/msmalley, https://www.linkedin.com/in/msmalley/, https://x.com/m_smalley.
+
+## Profile
+- [Structured CV (JSON)](https://smalley.my/cv.json): roles, skills, protocols and achievements in one document
+- [CVs](https://smalley.my/cvs/): CTO, RegTech and DevRel versions with PDF downloads
+- [Workflow](https://smalley.my/workflow/): how the work gets built, agents included
+- [RegTech](https://smalley.my/regtech/): regulatory technology background
+
+## Writing
+- [Forged in District 42: How the Scripts Became a Studio](https://smalley.my/thoughts/forgehorde-after-district-42/): Six days after the District 42 post, the scripts behind it became ForgeHorde: an open-source studio of local models with five editors where people and agents work on the same pictures, songs, films and characters. District 42, taken through all of them.
+- [District 42: A Cyberpunk City Built by Scripts and Brought to Life on a Laptop](https://smalley.my/thoughts/neon-knights-local-models/): Neon Knights is a cyberpunk RPG built in RPGJS Studio: nine street maps, 144 rooms, 159 voiced characters and five kinds of weather. Most of it was written by scripts, and its sound, voices and conversations come from open models run on a 16 GB laptop.
+- [What AI Agents Taught Me About Building on Midnight](https://smalley.my/thoughts/building-on-midnight-with-ai-agents/): A privacy contract written, deployed and claimed on Midnight's preview network by an AI agent in 84 minutes, a crew of three agents living in Midnight City, then real wallets, a private treasury and every Midnight token type for those agents, and where it leads: Midnight Armada.
+- [The Moddable Layer Cake](https://smalley.my/thoughts/the-moddable-layer-cake/): How we decomposed a JS monolith into four layers where data flows downhill. Rules define games. Engine resolves them. Tools monetises them. Web renders them. Over 1 million MCP requests per week prove the architecture works.
+- [Building the Machine That Builds Your Career](https://smalley.my/thoughts/building-the-machine-that-builds-your-career/): What happens when getting a job requires building a system that helps people get jobs. A real-time engineering journal from inside the paradox.
+- [16 Days, One Ecosystem](https://smalley.my/thoughts/16-days-one-ecosystem/): Two engines, six games, 16 MCP tools, and a documentation pipeline. How architecture decisions made it possible to ship an entire open-source ecosystem in 16 days.
+- [Four Protocols, Nine Years, One Design Philosophy](https://smalley.my/thoughts/protocol-design-lessons/): From Everstore's 38-byte database to Oviato's passkey wallets — what I learned designing protocols that other people actually adopt.
+- [What Regulators Actually Need from Blockchain Teams](https://smalley.my/thoughts/what-regulators-need/): After advising Malaysia's Securities Commission for 2 years and spending 5 years getting CoKeeps approved, here's what regulators care about — and it's not what most blockchain teams think.
+- [The Case for Vanilla JS in 2026](https://smalley.my/thoughts/the-case-for-vanilla-js/): Six production sites, a 70-variant chess engine with tiered plugin architecture, 169 JS modules — zero frameworks, zero build steps. The constraint isn't a limitation. It's the architecture.
+- [The Cardinal Sins of Bitcoin Ordinals](https://smalley.my/thoughts/cardinal-sins-of-bitcoin-ordinals/): Did you know that although your wallet might say that you only have 0.00000001 Bitcoin, depending upon where that Bitcoin came from and what's attached, it could actually be worth millions of dollars?
+
+## Portfolio
+- [Ordzaar](https://smalley.my/portfolio/ordzaar/): Built the first prototype as sole developer. Fully decentralised, on-chain marketplace with no traditional database. Became CakeDefi's fifth business vertical, spun out independently, raised US$500K, and was subsequently acquired.
+- [CoKeeps](https://smalley.my/portfolio/cokeeps/): Co-founded and funded through R1. Five years from concept to regulatory approval. Designed compliance architecture, KYC/AML pipelines, and custody infrastructure. Now the largest Digital Asset Custodian in Malaysia by AUM.
+- [Oviato](https://smalley.my/portfolio/oviato/): Co-founded and led the technical pivot from consumer app to passkey-native wallet infrastructure. Built on a weekend hackathon prototype. The pivot secured DraperVC investment.
+- [Neuroware](https://smalley.my/portfolio/neuroware/): 500 Startups Batch 9, launched at TechCrunch Disrupt London. Open-source blockchain wallet and SDK infrastructure handling 1M+ API requests. The only Malaysian company in Deloitte's Top 50 Global RegTech.
+- [R1](https://smalley.my/portfolio/r1/): Holding and operating company behind Neuroware, CoKeeps, Blockchain Embassy, and more. First company in the SC Malaysia regulatory sandbox. Enterprise clients include DBS Bank and Baker Hostetler.
+- [Moddable Games](https://smalley.my/portfolio/moddable/): Open-source games studio built on a micro-kernel engine where a game is a configuration entry rather than code. 339 playable variants across 36 families compose from shared movement primitives over six pluggable topologies. Includes the first board game MCP server (94 AI-callable tools at tools.moddable.games) and a rulebook pipeline producing 1,430 PDFs. Autonomous agent pipeline (Researcher + Builder routines) manages multi-repo production. Native ESM, zero dependencies, zero build step.
+- [SADO Protocol](https://smalley.my/portfolio/sado-protocol/): Co-authored decentralised trading protocol for Bitcoin Ordinals. Open-source SDK adopted by Ordzaar and third-party exchanges.
+- [Project Castor](https://smalley.my/portfolio/project-castor/): Two-year blockchain advisory with Malaysia's Securities Commission, leading to the Digital Asset Custodian regulatory framework.
+- [Project Eden](https://smalley.my/portfolio/project-eden/): Weekend hackathon prototype proving passkey-native crypto wallets without passwords or seed phrases. Evolved into Oviato.
+- [BloqVerse](https://smalley.my/portfolio/bloqverse/): On-chain multiplayer game platform built on 30+ interconnected Ethereum smart contracts. Emerged from research at the Blockchain Embassy.
+
+## Open source
+- [Moddable Chess Engine](https://smalley.my/open-source/moddable-chess-engine/): Chess as a plugin family on the Moddable micro-kernel engine: 152 variants share one set of movement primitives rather than carrying per-variant code. Native ESM, multi-depth AI with opening books, postMessage embed API, and a family-agnostic play SDK. Dungeon Chess runs entirely on the consumer APIs without engine forks.
+- [Moddable Hexmaps](https://smalley.my/open-source/moddable-hexmaps/): Hex as a first-class topology on the Moddable engine, with seeded procedural generation, Consumer SDK (createMapController), 4 render styles, PNG/PDF/SVG export, MCP tools, hex metadata, and a URL parameter API.
+- [PDF Pagination Engine](https://smalley.my/open-source/pdf-pagination-engine/): Pagination system that measures rendered element heights, groups headings atomically, enforces page-fill minimums, and assembles multi-section documents. Powers 59 games, producing 1,430 rulebook PDFs across 48,367 indexed pages. Pure DOM measurement, no wkhtmltopdf.
+- [Ordit SDK](https://smalley.my/open-source/ordit-sdk/): Indexer, parser, and API toolkit for Bitcoin Ordinals and Inscriptions. Multiple repos under the sadoprotocol organisation powering Ordzaar and third-party marketplaces.
+- [Everstore Protocol](https://smalley.my/open-source/everstore/): Complete relational database engine mapped onto BIP32 key derivation. CRUD, indexed lookups, three encryption tiers, immutable audit trails. All on-chain, published 2016 before EVM existed.
+- [DN-Key Protocol](https://smalley.my/open-source/dn-key-protocol/): Key management standard using DNS TXT records to broadcast public keys. Adopted by ATA Plus ECF (2016), cited in SC Malaysia's capital markets blueprint (2018), reused in Oviato's chain-agnostic identity layer (2025).
+- [Blockchain Embassy of Asia](https://smalley.my/open-source/blockchain-embassy/): ASEAN's first public blockchain consortium. Operated a private proof-of-authority EVM network with members from Maybank, RHB, Capital Bay, and ATA Plus.
+
+## Optional
+- [The Cost of Cash](https://smalley.my/speaking/the-cost-of-cash/): Demystifying Bitcoin and decentralised money for a mainstream audience. First formal public presentation at Sarawak's inaugural TEDx event, attended by government dignitaries.
+- [Introducing Bitcoin: The Mostly Visual Guide](https://smalley.my/speaking/webcamp-kl/): One of the earliest Bitcoin developer presentations in Southeast Asia. Multiple recorded sessions at WebCamp KL meetups.
+- [Gold, Bitcoin, and Digital Sunnah Instruments](https://smalley.my/speaking/conferences/): Blockchain applications in Islamic Finance — addressing institutional audiences on digital asset frameworks.
+- [Introduction to Blockchains / Unblocking the Mystery](https://smalley.my/speaking/bfm-radio/): Two live radio appearances on Malaysia's English business radio explaining blockchain to mainstream business audiences.
+- [Blockchain Infrastructure for Developers](https://smalley.my/speaking/blockchain-for-developers/): Developer and institutional audiences on blockchain infrastructure. Recorded talk demonstrating the BlockStrap SDK.
+- [RSS feed](https://smalley.my/feed.xml)

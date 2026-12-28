@@ -1,0 +1,20 @@
+# Public, read-only MCP server for smalley.my: profile, experience search,
+# job matching and an intro queue that a person reviews.
+name = "smalley-profile-mcp"
+main = "src/index.js"
+compatibility_date = "2026-06-16"
+workers_dev = false
+
+[[routes]]
+pattern = "mcp.smalley.my"
+custom_domain = true
+
+[vars]
+PROFILE_URL = "https://smalley.my/cv.json"
+
+# Call log and intro queue. Create the namespace before the first deploy:
+#   wrangler kv namespace create PROFILE_LOG --config <absolute path to this file>
+# and put the id it prints here.
+[[kv_namespaces]]
+binding = "LOG"
+id = "local-dev-only"

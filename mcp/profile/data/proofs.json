@@ -1,0 +1,636 @@
+{
+  "cto": [
+    {
+      "text": "Secured DraperVC investment by producing passkey/WebAuthN prototypes that formed the core of the investor pitch and technical due diligence",
+      "source": "cv"
+    },
+    {
+      "text": "Designed and built internal cryptographic framework underpinning the passkey wallet architecture",
+      "source": "cv"
+    },
+    {
+      "text": "Built Ovi ID, a chain-agnostic identity layer for Bitcoin, EVM and Solana, with passkey wallets accepting YubiKeys",
+      "source": "cv"
+    },
+    {
+      "text": "Prototyped MPC transaction signing in Project Eden, so that no single device ever held complete key material",
+      "source": "cv"
+    },
+    {
+      "text": "Designed a micro-kernel architecture in which a game is a configuration entry rather than code: 331 playable variants across 35 game families compose from shared movement primitives over eight pluggable topologies, with native ESM serving browser, Worker, and Node.js from one source",
+      "source": "cv"
+    },
+    {
+      "text": "Proved the architecture by retiring per-game engines into it: all 15 draughts variants now run on a single 483-line plugin with no variant-specific code, and Dungeon Chess was built entirely on the consumer APIs with zero engine forks",
+      "source": "cv"
+    },
+    {
+      "text": "Built and deployed the first board game MCP server ( tools.moddable.games ): 94 AI-callable tools, Cloudflare Worker with Durable Object sessions, MCP + REST + OpenAPI + llms.txt, serving 250K+ requests per week from external AI agents",
+      "source": "cv"
+    },
+    {
+      "text": "Engineered the AI and test layers: minimax with transposition tables and quiescence search, MCTS, per-family evaluators and opening books, and an AI for hidden-piece games that plays from its own side's view, backed by 9,462 tests across 317 suites",
+      "source": "cv"
+    },
+    {
+      "text": "Designed and deployed autonomous agent orchestration: Researcher and Builder routines on cloud infrastructure run a 6-repo production pipeline through label-triggered coordination, verifying sources, then branching, implementing, testing and merging without a terminal open",
+      "source": "cv"
+    },
+    {
+      "text": "Built and open-sourced ForgeHorde (MIT), a private studio of open models on one laptop: 42 tools behind one REST API and MCP server, scoped agent keys with an audit log, a memory-aware job queue, and licence tracing on every export. Evaluation-first model selection: retrieval over a 1,304-document corpus took a small local model from 6 to 44 of 50 checked answers; 130 commits in four weeks",
+      "source": "cv"
+    },
+    {
+      "text": "Built Neon Knights , a cyberpunk RPG whose sound, voices and motion came from that local pipeline, with live character conversation on Cloudflare Workers AI and in-game board games played on the Moddable engine's consumer APIs",
+      "source": "cv"
+    },
+    {
+      "text": "Sole developer of the first working prototype for Ordzaar — Bitcoin's leading Ordinals marketplace. Spun out independently, raised US$500K, and was subsequently acquired",
+      "source": "cv"
+    },
+    {
+      "text": "Founded and structured the Moonshot team (1 → 10 engineers): hiring, sprint cadence, product vision, and stakeholder reporting",
+      "source": "cv"
+    },
+    {
+      "text": "Deepened UTXO expertise across Schnorr signatures, Taproot, Ordinals, Inscriptions, and Runes",
+      "source": "cv"
+    },
+    {
+      "text": "Co-authored the SADO Protocol — a decentralised, self-authenticating order-book standard for Bitcoin Ordinals — published as an open-source SDK now used across the ecosystem",
+      "source": "cv"
+    },
+    {
+      "text": "First company admitted to the Securities Commission Malaysia regulatory sandbox",
+      "source": "cv"
+    },
+    {
+      "text": "Delivered Project Castor, a two-year Securities Commission Malaysia engagement with Neuroware as technology partner: an Ethereum pilot market with stablecoin settlement, smart contract escrow that refunded every investor if a target was missed, ERC-20/721 token factories with KYC/AML compliance contracts, and a read-only node letting the regulator supervise every transaction in real time",
+      "source": "cv"
+    },
+    {
+      "text": "Co-founded, funded and architected CoKeeps, now Malaysia's largest Digital Asset Custodian by AUM, taking its compliance, KYC/AML and custody infrastructure from concept to regulatory approval",
+      "source": "cv"
+    },
+    {
+      "text": "Designed and shipped multiple production systems: KYC/AML pipelines, blockchain wallets, learning management, and digital identity platforms — full-stack from protocol to UI",
+      "source": "cv"
+    },
+    {
+      "text": "Authored DN-Key protocol for decentralised key management and SADO for ordinals order-book infrastructure",
+      "source": "cv"
+    },
+    {
+      "text": "Enterprise clients included DBS Bank (Singapore) and Baker Hostetler (USA, 5-day training and advisory engagement)",
+      "source": "cv"
+    },
+    {
+      "text": "Ranked Top 5 by VentureBeat from 500 Startups Batch 9; the only Malaysian company in Deloitte's Top 50 Global RegTech",
+      "source": "cv"
+    },
+    {
+      "text": "Authored Everstore protocol (25-page whitepaper) — complete relational database engine mapped onto BIP32 key derivation with CRUD, encryption tiers, and audit trails on UTXO chains, before Ethereum existed",
+      "source": "cv"
+    },
+    {
+      "text": "Built open-source blockchain wallet and SDK infrastructure — powering the world's first bank-backed blockchain hackathon (DBS Bank Singapore), processing 1M+ API requests; 7 of 15 teams built on our stack",
+      "source": "cv"
+    },
+    {
+      "text": "Developed 30+ Ethereum smart contracts for BloqVerse (~20 upgradeable, ~10 immutable) — fully serverless architecture with IPFS-served frontend and no traditional database",
+      "source": "cv"
+    },
+    {
+      "text": "Led Cortex, Neuroware's blockchain infrastructure product offering multi-signature and threshold signature key management, which later managed the network infrastructure for Project Castor",
+      "source": "cv"
+    },
+    {
+      "text": "SADO Protocol — co-authored self-authenticating, decentralised ordinals order-book; SDK at github.com/sadoprotocol , used in production by Ordzaar and third-party exchanges",
+      "source": "cv"
+    },
+    {
+      "text": "DN-Key Protocol — decentralised key management via DNS TXT records; adopted by ATA Plus ECF, cited by name in SC Malaysia's capital markets blueprint, and reused in Oviato's chain-agnostic identity layer nine years later",
+      "source": "cv"
+    },
+    {
+      "text": "Everstore Protocol — complete on-chain relational database via BIP32 key derivation: CRUD, encryption, indexing, audit trails (2016, pre-EVM; 25-page whitepaper)",
+      "source": "cv"
+    },
+    {
+      "text": "Ordit SDK — indexer, parser, and API toolkit for Ordinals and Inscriptions; ~50K npm downloads ( github.com/sadoprotocol/ordit )",
+      "source": "cv"
+    },
+    {
+      "text": "BackPress — core contributor to Automattic's BackPress framework (WordPress ecosystem)",
+      "source": "cv"
+    },
+    {
+      "text": "DraperVC investment secured (Oviato, 2025) — technical work directly influenced funding decision",
+      "source": "cv"
+    },
+    {
+      "text": "Deloitte Top 50 Global RegTech Companies (Neuroware, 2017)",
+      "source": "cv"
+    },
+    {
+      "text": "TEDx Sarawak speaker (2017) — 'The Cost of Cash'",
+      "source": "cv"
+    },
+    {
+      "text": "Digerati50 — Malaysia's top 50 digital leaders",
+      "source": "cv"
+    },
+    {
+      "text": "Co-founded and led the technical pivot from consumer app to passkey-native wallet infrastructure provider, building on prototype work from Project Eden (weekend hackathon → production architecture). The pivot secured DraperVC investment.",
+      "source": "summary"
+    },
+    {
+      "text": "AI-augmented engineering methodology applied to framework-level architecture. Built a five-repository product ecosystem (a micro-kernel game engine, a rulebook publishing pipeline, an MCP and REST API, a static site generator, and agent tooling) across roughly 2,900 commits as a solo founder, demonstrating how LLM-driven workflows deliver CTO-grade architecture without CTO-sized teams.",
+      "source": "summary"
+    },
+    {
+      "text": "Joined a 170-engineer company as P4 Engineer; promoted to M3 Manager within months. Tasked with designing novel Bitcoin meta-protocols, then given mandate to form and lead a new Moonshot team (grown from 1 to 10) whose first output became Cake's fifth business vertical.",
+      "source": "summary"
+    },
+    {
+      "text": "Founded and operated Malaysia's leading blockchain infrastructure and advisory firm for 13 years. Built and shipped production products across KYC, AML, digital custody, and wallet infrastructure while simultaneously shaping national regulatory policy.",
+      "source": "summary"
+    },
+    {
+      "text": "500 Startups Batch 9 (US$300K+ seed sustaining 12 years of operation). Launched at TechCrunch Disrupt London. Blockchain infrastructure company providing compliance-grade tooling to licensed FinTech operators and regulators across Southeast Asia. Team of 5 engineers.",
+      "source": "summary"
+    },
+    {
+      "text": "UTXO scripting, Schnorr/Taproot, Ordinals, Inscriptions, Runes, BRC-20, BitcoinJS, digital assets",
+      "source": "skills"
+    },
+    {
+      "text": "Solidity, EthersJS, Web3.js, ERC-20, ERC-721, stablecoins, IPFS, smart contracts, Solana",
+      "source": "skills"
+    },
+    {
+      "text": "Multi-signature and MPC transaction signing, threshold signatures, deterministic (HD) keys, passkeys, WebAuthN, FIDO2 hardware keys (YubiKey), custody systems",
+      "source": "skills"
+    },
+    {
+      "text": "Node.js, TypeScript, JavaScript, MongoDB, Neo4j, REST APIs, SDK development, distributed systems",
+      "source": "skills"
+    },
+    {
+      "text": "React, Svelte, VueJS, Tailwind, ThreeJS, WebGL, full-stack delivery",
+      "source": "skills"
+    },
+    {
+      "text": "Docker, CI/CD, Cloudflare Workers, LLM-augmented engineering, AI systems, local open models (Ollama, Hugging Face)",
+      "source": "skills"
+    },
+    {
+      "text": "Cross-functional team leadership, hiring, technical roadmap, stakeholder management, hands-on (P4→M3)",
+      "source": "skills"
+    },
+    {
+      "text": "Engineering leader with 15 years building production digital asset infrastructure: custody, key management, wallets and protocol design (UTXO scripting, Schnorr/Taproot, multi-signature and MPC signing, passkeys/WebAuthN). Delivered Project Castor for the Securities Commission Malaysia, from regulator education to a working Ethereum pilot market. Architected the custody infrastructure behind what is now Malaysia's largest Digital Asset Custodian. Built the Ordzaar prototype that became CakeDefi's fifth business vertical, and led the engineering pivot at Oviato that secured DraperVC investment. Equally comfortable writing cryptographic code and building and leading engineering teams. Based in West Yorkshire since 2025, seeking a CTO or Head of Engineering role where technical depth and hands-on leadership both matter.",
+      "source": "profile"
+    }
+  ],
+  "regtech": [
+    {
+      "text": "First company admitted to the Securities Commission Malaysia (SC) regulatory sandbox for digital assets and cryptocurrency",
+      "source": "cv"
+    },
+    {
+      "text": "Active contributor to Malaysia's national Digital Asset regulatory roadmap — engaged directly with SC and Bank Negara Malaysia stakeholders on Anti-Money Laundering (AML) and Know Your Customer (KYC) frameworks",
+      "source": "cv"
+    },
+    {
+      "text": "Delivered Project Castor — the Securities Commission's blockchain / Distributed Ledger Technology (DLT) blueprint that established Digital Asset Custodian requirements in Malaysian capital markets",
+      "source": "cv"
+    },
+    {
+      "text": "Co-founded and funded CoKeeps — now Malaysia's largest Digital Asset Custodian by AUM — providing two years of product development capital and three years of operational funding through R1",
+      "source": "cv"
+    },
+    {
+      "text": "Delivered blockchain and distributed ledger training and advisory to DBS Bank (Singapore) and Baker Hostetler (USA, 5-day intensive programme) covering compliance strategy, transaction monitoring, and digital asset custody",
+      "source": "cv"
+    },
+    {
+      "text": "Presented on regulatory dimensions of blockchain at the Islamic Finance News Forum (KL, 2017) and the Financial Crime Summit (2017)",
+      "source": "cv"
+    },
+    {
+      "text": "Presented at MDEC FinTech Conference and Finnovasia — addressing institutional audiences on regulatory compliance and digital asset adoption",
+      "source": "cv"
+    },
+    {
+      "text": "Registered HRDF Trainer — designed and delivered multi-day blockchain compliance workshops for financial institutions",
+      "source": "cv"
+    },
+    {
+      "text": "Deloitte Top 50 Global RegTech Companies — Neuroware was the only Malaysian company listed (2017)",
+      "source": "cv"
+    },
+    {
+      "text": "Established R1 as the first blockchain company to enter the SC Malaysia regulatory sandbox, engaging directly in the policy design process",
+      "source": "cv"
+    },
+    {
+      "text": "Designed and shipped compliant KYC and AML pipeline infrastructure adopted by licensed digital asset operators",
+      "source": "cv"
+    },
+    {
+      "text": "Co-founded, funded, and architected CoKeeps — now Malaysia's largest Digital Asset Custodian by AUM — investing two years of R1 capital into product development plus three operational years pending regulatory approval",
+      "source": "cv"
+    },
+    {
+      "text": "Delivered enterprise advisory engagements to DBS Bank (Singapore) and Baker Hostetler (USA, 5-day intensive training and advisory programme) on blockchain compliance strategy",
+      "source": "cv"
+    },
+    {
+      "text": "Authored DN-Key protocol — decentralised key management via DNS TXT records, cited by name in the SC Malaysia capital markets blueprint and adopted by ATA Plus ECF for regulated custody",
+      "source": "cv"
+    },
+    {
+      "text": "Founded the Blockchain Embassy of Asia — Malaysia's first registered blockchain consortium with members from Maybank, RHB, Capital Bay, and ATA Plus",
+      "source": "cv"
+    },
+    {
+      "text": "Delivered Project Castor (2018), with Neuroware as technology partner — the SC Malaysia blockchain blueprint that introduced Digital Asset Custodian regulation into capital markets. Technical implementation progressed from Dogecoin (distributed key-value storage) to Ethereum (ERC-20/721 token standards with programmable compliance)",
+      "source": "cv"
+    },
+    {
+      "text": "Built and maintained long-term relationships with Securities Commission Malaysia, central bank stakeholders, and regional FinTech bodies",
+      "source": "cv"
+    },
+    {
+      "text": "Designed cryptographic framework and passkey/WebAuthN architecture for next-generation non-custodial wallet infrastructure",
+      "source": "cv"
+    },
+    {
+      "text": "Contributed to investor materials and technical due diligence process that resulted in DraperVC funding",
+      "source": "cv"
+    },
+    {
+      "text": "Demonstrated how passkey-native infrastructure can meet institutional-grade security requirements without traditional custodial risk",
+      "source": "cv"
+    },
+    {
+      "text": "Co-authored SADO Protocol — open-source, self-authenticating decentralised order-book standard for Bitcoin Ordinals, with implications for compliant on-chain asset trading",
+      "source": "cv"
+    },
+    {
+      "text": "Demonstrated how open protocol design can underpin transparent, auditable trading infrastructure on Bitcoin",
+      "source": "cv"
+    },
+    {
+      "text": "Authored Everstore protocol (2016) — complete on-chain relational database engine with encryption tiers and audit trails, proving programmable blockchain capabilities to institutional clients before EVM existed",
+      "source": "cv"
+    },
+    {
+      "text": "Built blockchain infrastructure adopted by licensed financial institutions operating under regulatory oversight",
+      "source": "cv"
+    },
+    {
+      "text": "Helped Maybank implement MongoDB for their PFM module — the first bank in Asia to adopt MongoDB for personal financial management",
+      "source": "cv"
+    },
+    {
+      "text": "Engaged directly with regulators to demonstrate technical compliance with emerging distributed ledger frameworks",
+      "source": "cv"
+    },
+    {
+      "text": "Provided infrastructure for the world's first bank-backed blockchain hackathon (DBS Bank Singapore); systems handled over 1 million API requests across the event",
+      "source": "cv"
+    },
+    {
+      "text": "Designed and shipped multi-depth search algorithms (iterative deepening, transposition tables, pattern recognition) and procedural generation systems — architectures directly transferable to algorithmic compliance scoring and transaction monitoring",
+      "source": "cv"
+    },
+    {
+      "text": "Built and open-sourced ForgeHorde, an AI model platform with governance designed in: per-agent keys scoped to the least access needed (only hashes stored), an audit log of every call, decisions reserved for a human reviewer, third-party code sandboxed with no network, and a licence check that traces every exported asset to the model that made it and flags non-commercial terms",
+      "source": "cv"
+    },
+    {
+      "text": "Built extensible plugin architecture and SDK platform with LLM-driven workflows, maintaining delivery across 10+ concurrent repositories as a solo founder. Deployed autonomous agent orchestration (Researcher + Builder routines) managing a multi-repo production pipeline via label-triggered coordination on cloud infrastructure",
+      "source": "cv"
+    },
+    {
+      "text": "TEDx Sarawak (2017) — 'The Cost of Cash' : blockchain, digital currency, and financial inclusion",
+      "source": "cv"
+    },
+    {
+      "text": "Islamic Finance News Forum, Kuala Lumpur (2017) — gold, Bitcoin, and digital Sunnah instruments for Islamic Finance",
+      "source": "cv"
+    },
+    {
+      "text": "Financial Crime Summit (2017) — blockchain applications in financial crime prevention and compliance",
+      "source": "cv"
+    },
+    {
+      "text": "MDEC FinTech Conference — 'Banking on the Future of Blockchains' : addressing institutional adoption",
+      "source": "cv"
+    },
+    {
+      "text": "Finnovasia — regional FinTech leadership forum, presenting on blockchain infrastructure for financial services",
+      "source": "cv"
+    },
+    {
+      "text": "Published: 'Unravelling Blockchain's Future' — IFN (Islamic Finance News), 2017",
+      "source": "cv"
+    },
+    {
+      "text": "Founded and led Malaysia's foremost blockchain infrastructure and regulatory advisory practice for 13 years. R1 sat at the intersection of engineering, compliance, and policy, building production-grade digital asset systems for licensed operators while advising regulators on the frameworks that would govern them.",
+      "source": "summary"
+    },
+    {
+      "text": "Co-founded and led the technical pivot from consumer application to passkey-native identity and custody infrastructure, demonstrating how WebAuthN can meet institutional-grade security requirements. Secured DraperVC investment.",
+      "source": "summary"
+    },
+    {
+      "text": "Engaged to design new Bitcoin meta-protocols and lead an innovation team. Co-authored the open SADO Protocol standard, an open-source, auditable trading infrastructure for Bitcoin assets.",
+      "source": "summary"
+    },
+    {
+      "text": "500 Startups-funded (Batch 9, US$300K+ seed sustaining 12 years of operation). Launched at TechCrunch Disrupt London. Blockchain compliance infrastructure for licensed FinTech operators and regulators across Southeast Asia. The only Malaysian company in Deloitte's Top 50 Global RegTech.",
+      "source": "summary"
+    },
+    {
+      "text": "Technical studio applying AI-augmented engineering to algorithmic decision systems, pattern recognition engines, and automated risk-scoring architectures. Demonstrates continued production delivery using the same methodology applicable to compliance automation and regulatory tooling.",
+      "source": "summary"
+    },
+    {
+      "text": "Digital asset regulation, regulatory sandbox, Know Your Customer (KYC), Anti-Money Laundering (AML), Customer Due Diligence (CDD), custody compliance, transaction monitoring, financial crime prevention",
+      "source": "skills"
+    },
+    {
+      "text": "Blockchain / Distributed Ledger Technology (DLT), cryptographic infrastructure, smart contracts, passkeys/WebAuthN, AI-augmented workflows, on-chain risk analysis",
+      "source": "skills"
+    },
+    {
+      "text": "Institutional client delivery, stakeholder engagement, FinTech strategy, whitepaper authorship, due diligence support, regulatory advisory, policy development",
+      "source": "skills"
+    },
+    {
+      "text": "Digital asset custody, RegTech, cryptocurrency compliance, Islamic Finance / FinTech, payments, identity, DeFi (Decentralized Finance), Virtual Asset Service Providers (VASPs)",
+      "source": "skills"
+    },
+    {
+      "text": "United Kingdom, Malaysia, Singapore, Southeast Asia, EMEA: multi-jurisdictional regulatory experience",
+      "source": "skills"
+    },
+    {
+      "text": "FCA (Financial Conduct Authority) digital asset framework, Markets in Crypto-Assets (MiCA), PRA supervisory approach, FATF recommendations, Travel Rule. Malaysian sandbox model maps onto EU MiCA graduated framework.",
+      "source": "skills"
+    },
+    {
+      "text": "15 years building compliance-grade blockchain infrastructure while simultaneously shaping the regulatory frameworks that govern it. First company in SC Malaysia's digital asset sandbox; co-founded what is now Malaysia's largest Digital Asset Custodian by AUM; delivered to DBS Bank and Baker Hostetler. Based in West Yorkshire since 2025, seeking senior RegTech/FinTech roles where regulatory fluency and production engineering intersect.",
+      "source": "profile"
+    }
+  ],
+  "devrel": [
+    {
+      "text": "TEDx Sarawak (2017) — 'The Cost of Cash' : demystifying Bitcoin and decentralised money for a mainstream audience — on YouTube",
+      "source": "cv"
+    },
+    {
+      "text": "WebCamp KL — regular speaker from 2011; MongoDB CMS Battle (2011, YouTube, official WebCamp KL channel) and 'Introducing Bitcoin' (2013)",
+      "source": "cv"
+    },
+    {
+      "text": "Neuroware / blockchain speaker (2016, YouTube) — developer and institutional audiences on blockchain infrastructure",
+      "source": "cv"
+    },
+    {
+      "text": "Financial Crime Summit (2017), Finnovasia, MDEC FinTech Conference, Islamic Finance News Forum — regular regional speaker",
+      "source": "cv"
+    },
+    {
+      "text": "'District 42' (2026) — a fortnight testing local models on one laptop, with playable samples",
+      "source": "cv"
+    },
+    {
+      "text": "'Unravelling Blockchain's Future' — bylined article in Islamic Finance News (IFN), 2017",
+      "source": "cv"
+    },
+    {
+      "text": "'My Life on the Blockchain' (LVLUPKL) — SlideShare, covering decentralised infrastructure evolution from 2013",
+      "source": "cv"
+    },
+    {
+      "text": "'Banking on the Future of Blockchains' — MDEC FinTech Conference deck, widely circulated on SlideShare",
+      "source": "cv"
+    },
+    {
+      "text": "21 technical presentations across two SlideShare profiles (2012–2018) with 59,000+ cumulative views. 'Introducing Bitcoin' (2013) alone reached 31,500+ views — among the earliest Bitcoin educational content in the region. slideshare.net/marksmalley1",
+      "source": "cv"
+    },
+    {
+      "text": "Moddable Engine — micro-kernel board game engine with a family-agnostic play SDK and embed protocol: 331 playable variants across 35 families over eight pluggable topologies, with developer guides, plugin tutorials and a full API reference",
+      "source": "cv"
+    },
+    {
+      "text": "Moddable Rules ( rules.moddable.games ) — open rulebook system and JSON API: 58 games and 298 variants generate 1,158 rule pages and 1,423 PDFs from a single content source, with oracle tables and entity indexes exposed to developers and AI agents",
+      "source": "cv"
+    },
+    {
+      "text": "MCP Tools Server ( tools.moddable.games ) — first board game engine MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt on a Cloudflare Worker, serving 250K+ requests per week from external AI agents",
+      "source": "cv"
+    },
+    {
+      "text": "ForgeHorde ( github.com/Moddable-Games/forgehorde ) — MIT-licensed studio of local open models: 42 tools, each a browser form, REST call and MCP tool, with a plug-in format and a public record of every model tried",
+      "source": "cv"
+    },
+    {
+      "text": "SADO Protocol ( github.com/sadoprotocol ) — co-authored open-source, self-authenticating decentralised order-book for Bitcoin Ordinals; adopted by Ordzaar and third-party exchanges",
+      "source": "cv"
+    },
+    {
+      "text": "Ordit SDK — open-source indexer, parser, and API toolkit for Ordinals and Inscriptions; ~50K npm downloads, multiple repos under sadoprotocol org",
+      "source": "cv"
+    },
+    {
+      "text": "DN-Key Protocol — authored decentralised key management via DNS TXT records; adopted by ATA Plus ECF (2016), cited in SC Malaysia's capital markets blueprint (2018), reused in Oviato's identity layer (2025)",
+      "source": "cv"
+    },
+    {
+      "text": "Everstore Protocol — complete on-chain relational database via BIP32 key derivation: CRUD, encryption, indexing, audit trails (2016, pre-EVM; 25-page whitepaper); featured in Blockchain Finance",
+      "source": "cv"
+    },
+    {
+      "text": "BackPress — core contributor to Automattic's BackPress framework (WordPress ecosystem)",
+      "source": "cv"
+    },
+    {
+      "text": "Regular speaker at WebCamp KL from 2011 — one of Malaysia's earliest web and blockchain developer communities",
+      "source": "cv"
+    },
+    {
+      "text": "Founded and operated the Blockchain Embassy of Asia — ASEAN's first public blockchain consortium",
+      "source": "cv"
+    },
+    {
+      "text": "Built internal cryptographic and passkey/WebAuthN framework — designed for developer-friendly integration by third-party wallet builders",
+      "source": "cv"
+    },
+    {
+      "text": "Articulated complex infrastructure concepts clearly to non-technical investors and partners during the DraperVC fundraise",
+      "source": "cv"
+    },
+    {
+      "text": "Designed prototypes demonstrating WebAuthN's viability for consumer-grade, non-custodial wallet UX",
+      "source": "cv"
+    },
+    {
+      "text": "Consolidated separate chess and hex engines into a single micro-kernel engine where a game is a configuration entry rather than code: 331 playable variants across 35 families, and Dungeon Chess built entirely on its consumer APIs without engine forks",
+      "source": "cv"
+    },
+    {
+      "text": "Built the rulebook publishing pipeline behind rules.moddable.games : 58 games and 298 variants generating 1,158 rule pages and 1,423 PDFs totalling 48,328 indexed pages from one content source",
+      "source": "cv"
+    },
+    {
+      "text": "Deployed tools.moddable.games — first board game MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt, serving 250K+ requests per week from external AI agents. One-command connection from any MCP client",
+      "source": "cv"
+    },
+    {
+      "text": "Wrote developer documentation spanning plugins (Build a Variant, Crazyhouse, Poison Chess), consumer integration (Dungeon Chess guide), full API reference, SDK demo page, and a Developers section with connection guides and build examples",
+      "source": "cv"
+    },
+    {
+      "text": "Built Neon Knights , a browser RPG on RPGJS Studio whose clubs play board games on the Moddable engine, written up model by model with playable audio samples",
+      "source": "cv"
+    },
+    {
+      "text": "Built the entire product suite using LLM-driven development at production scale: native ESM, zero build step, same source serves browser + Worker + Node.js",
+      "source": "cv"
+    },
+    {
+      "text": "Designed autonomous agent orchestration: Researcher and Builder routines on cloud infrastructure manage a 6-repo production pipeline via label-triggered coordination. Research agents verify sources; Builder agents branch, implement, and merge. A reproducible pattern applicable to any developer team shipping at scale",
+      "source": "cv"
+    },
+    {
+      "text": "Personally built the first Ordzaar prototype — became CakeDefi's fifth business vertical, spun out independently, raised US$500K, and was subsequently acquired",
+      "source": "cv"
+    },
+    {
+      "text": "Co-authored SADO Protocol and led the open-source SDK release at github.com/sadoprotocol — making Ordinals tooling accessible to the developer community",
+      "source": "cv"
+    },
+    {
+      "text": "Promoted from P4 Engineer to M3 Manager; deepened expertise in Schnorr, Taproot, Ordinals, Inscriptions, Runes",
+      "source": "cv"
+    },
+    {
+      "text": "Authored all curriculum and materials for the StartingBlock Tour (2015) — blockchain developer workshops reaching ~1,000 attendees across 6 European cities in 8 days (Istanbul, Amsterdam, Barcelona, Prague, Berlin, London)",
+      "source": "cv"
+    },
+    {
+      "text": "Ran infrastructure for the world's first bank-backed blockchain hackathon (DBS Bank Singapore) — 1M+ API requests processed; 7 of 15 teams built on our stack",
+      "source": "cv"
+    },
+    {
+      "text": "Distributed 100+ developer 'hack-pack' USB drives pre-loaded with blockchain tooling across global workshop events",
+      "source": "cv"
+    },
+    {
+      "text": "Authored technical whitepapers, protocol specifications (DN-Key, SADO), and developer documentation",
+      "source": "cv"
+    },
+    {
+      "text": "Delivered training to DBS Bank (Singapore) and Baker Hostetler (USA, 5-day intensive engagement); contributed to Malaysia's Digital Asset regulatory roadmap",
+      "source": "cv"
+    },
+    {
+      "text": "Authored Everstore protocol (2016, 25-page whitepaper) — complete relational database engine on UTXO chains before EVM existed; emerged from DBS hackathon constraints, featured in Blockchain Finance",
+      "source": "cv"
+    },
+    {
+      "text": "Built open-source blockchain wallet framework — the only one with themes and plugins, targeting mainstream developers rather than blockchain specialists",
+      "source": "cv"
+    },
+    {
+      "text": "Two live BFM Radio appearances (2016) — Malaysia's English business radio — explaining blockchain to mainstream audiences",
+      "source": "cv"
+    },
+    {
+      "text": "Core contributor to Automattic's BackPress framework — meaningful contribution to a major open-source ecosystem",
+      "source": "cv"
+    },
+    {
+      "text": "TEDx speaker (2017) — one of the earliest mainstream Bitcoin talks in Southeast Asia",
+      "source": "cv"
+    },
+    {
+      "text": "StartingBlock 2015 — authored workshop curriculum reaching ~1,000 developers across 6 European cities in 8 days",
+      "source": "cv"
+    },
+    {
+      "text": "Deloitte Top 50 Global RegTech & Digerati50",
+      "source": "cv"
+    },
+    {
+      "text": "DraperVC investment at Oviato — technical work directly contributed to funding outcome",
+      "source": "cv"
+    },
+    {
+      "text": "First Bitcoin talk at WebCamp KL (2013) — among the earliest blockchain developer presentations in Southeast Asia",
+      "source": "cv"
+    },
+    {
+      "text": "500 Startups Batch 9 and Antler Malaysia Batch 2",
+      "source": "cv"
+    },
+    {
+      "text": "Co-founded passkey-native wallet infrastructure startup. Built on Project Eden prototype (weekend hackathon → production). Contributed to the developer narrative and technical positioning that secured DraperVC investment.",
+      "source": "summary"
+    },
+    {
+      "text": "Open-source games studio shipping a developer-facing engine, Consumer SDKs, MCP tools, and documentation, built entirely using AI-augmented engineering workflows. Deployed the first board game engine MCP server and a full Developers section with API docs, SDK demos, and integration examples.",
+      "source": "summary"
+    },
+    {
+      "text": "Sole developer of Ordzaar prototype; co-authored the SADO open protocol standard and its public SDK, a significant open-source contribution to the Bitcoin developer ecosystem.",
+      "source": "summary"
+    },
+    {
+      "text": "Led Malaysia's foremost blockchain infrastructure practice, building products, educating developers and institutions, and shaping the regulatory environment for digital assets in Southeast Asia.",
+      "source": "summary"
+    },
+    {
+      "text": "500 Startups Batch 9 (US$300K+ seed sustaining 12 years of operation). Launched at TechCrunch Disrupt London. Built and promoted open-source wallet and SDK tooling. Featured on CoinDesk and BFM Radio. Team of 5 engineers.",
+      "source": "summary"
+    },
+    {
+      "text": "UTXO scripting, Schnorr/Taproot, Ordinals, Inscriptions, Runes, BRC-20, BitcoinJS, SADO SDK, digital assets",
+      "source": "skills"
+    },
+    {
+      "text": "Solidity, EthersJS, Web3.js, ERC-20, ERC-721, IPFS, smart contract development, Ethereum Virtual Machine (EVM), DeFi",
+      "source": "skills"
+    },
+    {
+      "text": "Passkeys, WebAuthN, FIDO2, DN-Key, cryptographic key management, wallet integration",
+      "source": "skills"
+    },
+    {
+      "text": "Node.js, TypeScript, JavaScript, MongoDB, Neo4j, REST APIs, SDK development, open-source project management",
+      "source": "skills"
+    },
+    {
+      "text": "React, Svelte, VueJS, Tailwind, ThreeJS, WebGL, Canvas, SVG",
+      "source": "skills"
+    },
+    {
+      "text": "LLM-augmented development workflows, AI game engines, procedural generation, MCP (Model Context Protocol)",
+      "source": "skills"
+    },
+    {
+      "text": "Technical writing, API documentation, developer guides, SDK documentation, code samples, tutorial creation, workshop facilitation, hackathon organisation, conference presentations, community building",
+      "source": "skills"
+    },
+    {
+      "text": "Developer advocate and technical evangelist with 15 years building on, and explaining, blockchain technology. One of Southeast Asia's earliest Bitcoin voices, with a track record of making complex cryptographic concepts accessible to developers, institutions, and the general public alike. Personally designed protocols now running in production (SADO, DN-Key), built open-source SDKs used across the Bitcoin Ordinals ecosystem, and currently shipping open-source game engines with full developer documentation and embed APIs. Spoken at TEDx, FinTech conferences, and developer meetups across Asia and Europe. Using AI-native engineering workflows to ship developer tooling at unprecedented pace. Looking for a DevRel or Technical Evangelist role at a Layer 1/2 protocol, developer tooling company, or infrastructure provider where both the code and the community matter.",
+      "source": "profile"
+    }
+  ]
+}

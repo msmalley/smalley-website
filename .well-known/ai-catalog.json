@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:smalley.my:mcp:mark",
+      "type": "application/mcp-server-card+json",
+      "url": "https://mcp.smalley.my/mcp/server-card"
+    }
+  ]
+}

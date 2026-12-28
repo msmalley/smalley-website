@@ -56,6 +56,8 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 - Job ingest no longer mistakes numeric board ids for LinkedIn ids, and re-scoring only ever touches open leads
 - Agent-readable site: `/cv.json`, `/llms.txt` and schema.org Person data on the homepage, generated from the data files on every version bump with live Moddable figures
 - The public profile data no longer carries a phone number or referees' contact details
+- Public MCP server (mcp.smalley.my, not yet deployed): profile, experience search, job description matching against the public CVs, and an intro queue that is read by hand; discoverable through an MCP server card and `/.well-known/ai-catalog.json`
+- The job matcher's scoring core no longer touches the file system, so the CLI and the MCP server run identical code
 - Job ingest and enrichment flag roles that need SC or DV security clearance (five years of UK residency) and keep them off the actionable list; rejections gain an `eligibility` category
 
 #### 2026-12-15

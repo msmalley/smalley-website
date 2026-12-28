@@ -5,6 +5,8 @@
  *   /cv.json      Structured profile, a public subset of data/profile.json
  *   /llms.txt     Site map in the llms.txt format (https://llmstxt.org/)
  *   index.html    schema.org Person data between the agent-profile markers
+ *   /.well-known/ai-catalog.json   Points agents at the MCP server's card
+ *   mcp/profile/data/proofs.json   Public CV proof points for match_role
  *
  * Everything is generated from data/*.json, so the files never drift from the
  * pages. Moddable figures are resolved from the live stats endpoint at build
@@ -16,6 +18,7 @@
 const fs = require('fs');
 const path = require('path');
 const live = require('../js/sm-live.js');
+const { getProofPoints } = require('../cvs/parse-cv-proofs');
 
 const ROOT = path.resolve(__dirname, '..');
 const DOMAIN = 'https://smalley.my';
@@ -213,9 +216,37 @@ function buildPersonJsonLd(cv) {
   console.log(`Updated index.html Person data (${knowsAbout.length} skills)`);
 }
 
+// ── MCP server discovery and data ──
+// The AI Catalog is how an agent finds the MCP server from the domain alone
+// (MCP server card discovery, docs/discovery.md in experimental-ext-server-card).
+function buildAiCatalog() {
+  const catalog = {
+    specVersion: '1.0',
+    entries: [{
+      identifier: 'urn:air:smalley.my:mcp:mark',
+      type: 'application/mcp-server-card+json',
+      url: 'https://mcp.smalley.my/mcp/server-card'
+    }]
+  };
+  fs.mkdirSync(path.join(ROOT, '.well-known'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, '.well-known/ai-catalog.json'), JSON.stringify(catalog, null, 2) + '\n');
+  console.log('Generated .well-known/ai-catalog.json');
+}
+
+// match_role runs in the Worker against the same proof points the CLI reads
+// from the three public CV pages.
+function buildProofs() {
+  const proofs = {};
+  for (const variant of ['cto', 'regtech', 'devrel']) proofs[variant] = getProofPoints(variant);
+  fs.writeFileSync(path.join(ROOT, 'mcp/profile/data/proofs.json'), JSON.stringify(proofs, null, 2) + '\n');
+  console.log(`Generated mcp/profile/data/proofs.json (${Object.values(proofs).flat().length} proof points)`);
+}
+
 (async () => {
   const stats = await fetchStats();
   const cv = buildCV(stats);
   buildLlmsTxt(cv, stats);
   buildPersonJsonLd(cv);
+  buildAiCatalog();
+  buildProofs();
 })();

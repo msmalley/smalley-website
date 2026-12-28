@@ -105,6 +105,8 @@ h2.section-title {
 /* Positions may cross a page, but never strand a heading or split a bullet */
 h3.job-title, .job-company, .job-dates { break-after: avoid; }
 .job-summary, ul.points li { break-inside: avoid; }
+/* Opt-in: start a position on a fresh page when it would otherwise split. */
+.job.job-new-page { break-before: page; }
 .job:first-of-type { margin-top: 0; }
 h3.job-title {
   font-size: var(--fs-title);

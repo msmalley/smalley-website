@@ -54,6 +54,7 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 - Job title matching treats CTO, VP and EM as their spelled-out forms
 - Social and email connections force IPv4 without connection racing, which timed out behind a VPN with a distant exit
 - Job ingest no longer mistakes numeric board ids for LinkedIn ids, and re-scoring only ever touches open leads
+- Job ingest and enrichment flag roles that need SC or DV security clearance (five years of UK residency) and keep them off the actionable list; rejections gain an `eligibility` category
 
 #### 2026-12-15
 - Chess and variant play links open the new play page on moddable.games; hex map links stay on the engine

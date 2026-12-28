@@ -88,6 +88,12 @@ function classifyApplicationMethod(job) {
   return channel;
 }
 
+const CLEARANCE_REGEX = /\b(SC|DV|NPPV\s?\d?)[\s-]+(clear(ed|ance)|vetted|vetting|level)\b|\bsecurity[\s-]+clear(ed|ance)\b|\beligib\w*\s+(for|to obtain)\s+(SC|DV)\b|\b(resident|residen\w*|lived)\s+(in\s+)?(the\s+)?UK\s+for\s+(the\s+)?((last|past)\s+)?(5|five)\s+years|\bUK residen\w*\s+for\s+(the\s+)?(last|past)\s+(5|five)\s+years/i;
+
+function requiresClearance(text) {
+  return CLEARANCE_REGEX.test(text || '');
+}
+
 function enrichFromDescription(channel, description) {
   if (!description) return channel;
 
@@ -134,6 +140,13 @@ function enrichFromDescription(channel, description) {
       channel.method = 'easy_apply';
       channel.action = 'use_easy_apply';
     }
+  }
+
+  // SC and DV clearance need five years of continuous UK residency, which Mark
+  // does not have (UK-based since 2025). Flag these so they never reach the
+  // actionable list; a person still decides the rejection.
+  if (requiresClearance(description)) {
+    channel.clearance_required = true;
   }
 
   const companyPageMatch = description.match(/apply\s+(?:at|on|via)\s+(https?:\/\/[^\s,)]+)/i);
@@ -274,6 +287,7 @@ function findActionable(options = {}) {
   const data = loadJobs();
   let jobs = data.jobs.filter(j => {
     if (!j.channel || !j.channel.action) return false;
+    if (j.clearance_required || j.channel.clearance_required) return false;
     if (j.channel.contact_email) return true;
     return j.status !== 'closed' && j.status !== 'rejected';
   });
@@ -466,4 +480,4 @@ switch (command) {
 
 }
 
-module.exports = { classifyAll, fetchAndEnrich, summary, findByEmail, findActionable, enrichFromDescription };
+module.exports = { requiresClearance, classifyAll, fetchAndEnrich, summary, findByEmail, findActionable, enrichFromDescription };

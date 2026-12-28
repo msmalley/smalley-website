@@ -152,6 +152,7 @@ const REJECTION_CATEGORIES = {
   seniority:    'Level is too junior or too senior for the target',
   'role-fit':   'The actual work does not match (e.g. people manager only, pure infra)',
   location:     'Office attendance, relocation or timezone does not work',
+  eligibility:  'Mark cannot meet a hard requirement (SC/DV clearance needs 5 years UK residency)',
   compensation: 'Pay, equity or contract terms are unacceptable',
   company:      'The company itself (stage, reputation, product, culture)',
   recruiter:    'Posted by a recruiter with no named client, or a known poor agency',

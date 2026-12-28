@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { classifyAll, fetchAndEnrich } = require('./enrich-jobs.js');
+const { classifyAll, fetchAndEnrich, requiresClearance } = require('./enrich-jobs.js');
 const { matchJob } = require('./match-job.js');
 const { sweepTerminal } = require('./job-archive.js');
 
@@ -231,6 +231,9 @@ function ingest(searchResults) {
       matched: scored ? scored.matched : null,
       gaps: scored ? scored.gaps : [],
       proof_points: scored ? scored.proof_points : [],
+      // SC/DV clearance is out of reach (needs 5 years UK residency); the flag
+      // keeps the job off the actionable list until someone rejects it.
+      ...(requiresClearance(`${c.description || ''} ${c.snippet || ''}`) ? { clearance_required: true } : {}),
       source_url: (c.url || '').replace(/^(https?:\/\/)uk\.linkedin\.com/, '$1www.linkedin.com')
         || (c.job_id ? `https://www.linkedin.com/jobs/view/${c.job_id}/` : ''),
       source: c.source || 'unknown',
@@ -311,6 +314,7 @@ async function fetchAndScore(newIds) {
         job.matched = result.matched;
         job.gaps = result.gaps;
         job.proof_points = result.proof_points;
+        if (requiresClearance(description)) job.clearance_required = true;
         job.status = result.score >= 50 ? 'new' : 'low_match';
         scored++;
         console.log(`  [${result.score}] ${job.company} - ${job.role} (${result.variant}, ${result.confidence})`);
@@ -387,6 +391,7 @@ async function validateAndRefetch() {
           job.matched = result.matched;
           job.gaps = result.gaps;
           job.proof_points = result.proof_points;
+          if (requiresClearance(description)) job.clearance_required = true;
           job.status = result.score >= 50 ? 'new' : 'low_match';
           improved++;
           console.log(`  ✓ [${oldReqs}->${result.requirements_found} reqs] ${job.company}: ${job.role} (${result.score}, ${result.variant})`);

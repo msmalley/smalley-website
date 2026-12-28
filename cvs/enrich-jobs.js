@@ -83,6 +83,15 @@ function classifyApplicationMethod(job) {
     channel.method = 'direct_url';
     channel.apply_url = job.source_url;
     channel.action = 'visit_and_apply';
+  } else if (['greenhouse', 'lever', 'ashby', 'workable', 'teamtailor'].includes(source)) {
+    // Posted on the employer's own careers board: the most direct route there is.
+    channel.method = 'company_direct';
+    channel.apply_url = job.source_url;
+    channel.action = 'apply_on_company_site';
+  } else if ((source === 'reed' || source === 'hn') && job.source_url) {
+    channel.method = 'direct_url';
+    channel.apply_url = job.source_url;
+    channel.action = 'visit_and_apply';
   }
 
   return channel;
@@ -165,7 +174,8 @@ function classifyAll(force = false) {
   let enriched = 0;
 
   for (const job of jobs) {
-    if (!job.channel || force) {
+    // Revisit jobs classified before their source had a rule (method still null).
+    if (!job.channel || force || !job.channel.method) {
       const existing = job.channel || {};
       job.channel = classifyApplicationMethod(job);
       if (existing.contact_email) job.channel.contact_email = existing.contact_email;

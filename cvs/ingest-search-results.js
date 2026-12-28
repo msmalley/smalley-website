@@ -247,6 +247,7 @@ function ingest(searchResults) {
     };
 
     existing.push(job);
+    allKnown.push(job); // so a listing repeated within one batch is caught too
     newIds.push(id);
     added++;
   }
@@ -260,6 +261,22 @@ function ingest(searchResults) {
 function isLinkedInListing(candidate) {
   if (/linkedin\.com/i.test(candidate.url || '')) return true;
   return !candidate.url && /^linkedin/i.test(candidate.source || '');
+}
+
+// Copy a match result onto a job, flagging short ads as low confidence.
+function applyScore(job, result, description) {
+  job.score = result.score;
+  job.scores = result.scores;
+  job.confidence = result.confidence;
+  job.variant = result.variant;
+  job.requirements_found = result.requirements_found;
+  job.matched = result.matched;
+  job.gaps = result.gaps;
+  job.proof_points = result.proof_points;
+  if (requiresClearance(description)) job.clearance_required = true;
+  if (result.requirements_found < MIN_SCORABLE) { job.status = 'needs_jd'; return; }
+  if (result.requirements_found < MIN_REQUIREMENTS) { job.thin_jd = true; job.confidence = 'low'; } else delete job.thin_jd;
+  job.status = result.score >= 50 ? 'new' : 'low_match';
 }
 
 async function fetchAndScore(newIds) {
@@ -277,6 +294,29 @@ async function fetchAndScore(newIds) {
   const targetJobs = data.jobs.filter(j => newIds.includes(j.id) && j.linkedin_job_id);
   let fetched = 0;
   let scored = 0;
+
+  // Employer-board jobs (Greenhouse, Lever, Ashby, Workable, Teamtailor) have
+  // no LinkedIn page, but the boards publish full descriptions. The MCP search
+  // drops them to keep responses small, so read the boards again here.
+  const ATS_SOURCES = ['greenhouse', 'lever', 'ashby', 'workable', 'teamtailor'];
+  const boardJobs = data.jobs.filter(j => newIds.includes(j.id) && !j.linkedin_job_id && ATS_SOURCES.includes(j.source));
+  if (boardJobs.length) {
+    try {
+      const { searchAtsBoards } = await import('../mcp/social/providers/ats-boards.js');
+      const { jobs: live } = await searchAtsBoards('', { ukOnly: false, includeDescription: true });
+      const byUrl = new Map(live.map(l => [l.url, l.description || '']));
+      for (const job of boardJobs) {
+        const description = byUrl.get(job.source_url);
+        if (!description || description.length <= 50) continue;
+        fetched++;
+        applyScore(job, matchJob(description), description);
+        scored++;
+        console.log(`  ✓ ${job.company}: ${job.role} (${job.score}, ${job.variant}${job.thin_jd ? ', thin' : ''})`);
+      }
+    } catch (e) {
+      console.log(`  Employer boards: ${e.message}`);
+    }
+  }
 
   for (const job of targetJobs) {
     try {
@@ -332,6 +372,10 @@ async function fetchAndScore(newIds) {
 }
 
 const MIN_REQUIREMENTS = 10;
+// Short ads (a few bullets, common on Reed and small employers) still say enough
+// to rank. Between this and MIN_REQUIREMENTS a job is scored at low confidence and
+// flagged thin_jd, instead of sitting in needs_jd where nobody sees it.
+const MIN_SCORABLE = 4;
 
 async function validateAndRefetch() {
   let load;
@@ -347,6 +391,7 @@ async function validateAndRefetch() {
   const OPEN = ['needs_jd', 'new', 'discovered', 'low_match'];
   const underScored = data.jobs.filter(j =>
     OPEN.includes(j.status) && j.requirements_found != null && j.requirements_found < MIN_REQUIREMENTS && j.linkedin_job_id
+      && !(j.thin_jd && j.status !== 'needs_jd')
   );
 
   if (!underScored.length) {
@@ -381,7 +426,8 @@ async function validateAndRefetch() {
 
       if (description && description.length > 100) {
         const result = matchJob(description);
-        if (result.requirements_found >= MIN_REQUIREMENTS) {
+        if (result.requirements_found >= MIN_SCORABLE) {
+          const thin = result.requirements_found < MIN_REQUIREMENTS;
           const oldReqs = job.requirements_found;
           job.score = result.score;
           job.scores = result.scores;
@@ -392,9 +438,10 @@ async function validateAndRefetch() {
           job.gaps = result.gaps;
           job.proof_points = result.proof_points;
           if (requiresClearance(description)) job.clearance_required = true;
+          if (thin) { job.thin_jd = true; job.confidence = 'low'; } else delete job.thin_jd;
           job.status = result.score >= 50 ? 'new' : 'low_match';
           improved++;
-          console.log(`  ✓ [${oldReqs}->${result.requirements_found} reqs] ${job.company}: ${job.role} (${result.score}, ${result.variant})`);
+          console.log(`  ✓ [${oldReqs}->${result.requirements_found} reqs${thin ? ', thin' : ''}] ${job.company}: ${job.role} (${result.score}, ${result.variant})`);
         } else {
           still_thin++;
           job.status = 'needs_jd';

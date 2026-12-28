@@ -40,7 +40,32 @@ function normalizeJobText(text) {
 function isCompanyVoice(line) {
   return /^(we|we're|we’re|our|us|they|they're|they’re|the company|our client|the client|if you)\b/i.test(line)
     || /^(salary|location|package|benefits|closing date)\b/i.test(line)
-    || /equal (employment )?opportunit|reasonable accommodation|regardless of|without regard to/i.test(line);
+    || /equal (employment )?opportunit|reasonable accommodation|regardless of|without regard to/i.test(line)
+    // Company stage and funding ("Odin is post-PMF, revenue-generating...",
+    // "At our stage...") describe the employer, not the candidate.
+    || /^at (our|this) stage\b/i.test(line)
+    || /\b(post-PMF|pre-seed|seed-stage|series [a-d]\b|revenue-generating|backed by|our stage)/i.test(line);
+}
+
+// Short Title Case lines with no sentence punctuation are section headings
+// ("Experience & Technical Expertise"), not requirements.
+function isTitleHeading(line) {
+  if (line.length > 45 || /[.:;!?,]$/.test(line)) return false;
+  const words = line.split(/\s+/);
+  return words.length <= 5 && words.every(w => /^[A-Z&]/.test(w) || /^(and|of|for|the|to|in|&)$/.test(w));
+}
+
+// The same requirement often appears twice with a word added ("a strong track
+// record of..." and "track record of..."). Keep the longest wording only.
+function dedupeRequirements(requirements) {
+  const norm = r => r.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const byLength = [...requirements].sort((a, b) => b.length - a.length);
+  const kept = [];
+  for (const r of byLength) {
+    const n = norm(r);
+    if (n && !kept.some(k => norm(k).includes(n))) kept.push(r);
+  }
+  return requirements.filter(r => kept.includes(r)).filter((r, i, arr) => arr.indexOf(r) === i);
 }
 
 function extractRequirements(jobDescription) {
@@ -72,7 +97,7 @@ function extractRequirements(jobDescription) {
       inRequirements = false;
       continue;
     }
-    if (inRequirements && isCompanyVoice(line)) continue;
+    if (inRequirements && (isCompanyVoice(line) || isTitleHeading(line))) continue;
     if (inRequirements && (line.startsWith('-') || line.startsWith('•') || line.startsWith('*') || /^\d+[\.\)]/.test(line))) {
       const cleaned = line.replace(/^[-•*\d.)\s]+/, '').trim();
       if (cleaned.length > 10) requirements.push(cleaned);
@@ -107,7 +132,7 @@ function extractRequirements(jobDescription) {
     requirements.push(...extras.slice(0, 10));
   }
 
-  return requirements;
+  return dedupeRequirements(requirements);
 }
 
 function extractMetadata(jobDescription) {

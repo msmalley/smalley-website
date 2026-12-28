@@ -47,6 +47,8 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 ## Changelog
 
 #### 2026-12-28
+- Job pipeline: employer-board, Reed and Hacker News jobs are now scored from the boards' own descriptions and appear on the actionable list; short ads are scored at low confidence instead of waiting for a fuller description; a listing repeated within one search batch is no longer added twice
+- Job matcher: section headings, company-stage lines and reworded duplicates no longer count as requirements
 - Moddable traffic claims corrected: the layer-cake article and CVs now give the dated July spike and December's steady figure instead of a weekly million, with a visible correction note on the article
 - CVs and homepage read as West Yorkshire based (Leeds, Manchester, hybrid London or UK remote) instead of UK, Europe and remote globally; the homepage now seeks Head of Engineering or CTO roles in fintech, digital assets and applied AI
 - CTO CV leads with custody and key management: Project Castor delivery, custody architecture for a licensed digital asset custodian, multi-signature, MPC and threshold signing, and Ovi ID across Bitcoin, EVM and Solana; RegTech CV now says Castor was delivered rather than advised on

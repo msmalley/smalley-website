@@ -20,6 +20,7 @@ function loadArchive() {
 function saveArchive(archive) {
   archive.updated = new Date().toISOString().split('T')[0];
   fs.writeFileSync(archivePath, JSON.stringify(archive, null, 2) + '\n');
+  syncDashboard();
 }
 
 function saveJobs(data) {
@@ -182,7 +183,7 @@ function validateRejection(rejection) {
   return null;
 }
 
-function updateStatus(jobId, newStatus, outcomeDate, rejection) {
+function updateStatus(jobId, newStatus, outcomeDate, rejection, cv) {
   if (newStatus === 'rejected') {
     const problem = validateRejection(rejection);
     if (problem) { console.error(problem); process.exit(1); }
@@ -196,6 +197,7 @@ function updateStatus(jobId, newStatus, outcomeDate, rejection) {
   if (job) {
     job.status = newStatus;
     if (rejection) job.rejection = rejection;
+    if (cv) job.cv_variant = cv;
     stampOutcomeDate(job, newStatus, outcomeDate);
     archiveIfTerminal(data, job);
     saveJobs(data);
@@ -215,6 +217,7 @@ function updateStatus(jobId, newStatus, outcomeDate, rejection) {
 
   archived.status = newStatus;
   if (rejection) archived.rejection = rejection;
+  if (cv) archived.cv_variant = cv;
   stampOutcomeDate(archived, newStatus, outcomeDate);
 
   if (ARCHIVE_STATUSES.includes(newStatus)) {
@@ -405,11 +408,12 @@ switch (command) {
     break;
   }
   case 'status': {
-    if (!arg || !process.argv[4]) { console.error('Usage: node job-pipeline.js status <job-id> <new-status> [outcome-date YYYY-MM-DD] [--reason C --why "..." --of ID]'); process.exit(1); }
+    if (!arg || !process.argv[4]) { console.error('Usage: node job-pipeline.js status <job-id> <new-status> [outcome-date YYYY-MM-DD] [--cv NAME] [--reason C --why "..." --of ID]'); process.exit(1); }
     const flag = n => { const i = process.argv.indexOf('--' + n); return i > -1 ? process.argv[i + 1] : null; };
     const date = process.argv[5] && !process.argv[5].startsWith('--') ? process.argv[5] : null;
     const rejection = flag('reason') ? { category: flag('reason'), why: flag('why'), duplicate_of: flag('of') } : null;
-    updateStatus(arg, process.argv[4], date, rejection);
+    // --cv records which CV was sent, so responses can be compared by CV.
+    updateStatus(arg, process.argv[4], date, rejection, flag('cv'));
     break;
   }
   case 'reasons': {
@@ -454,7 +458,7 @@ switch (command) {
   node job-pipeline.js add <jd-file.txt> [source-url]   Add and match a job
   node job-pipeline.js cover <job-id>                   Generate cover letter
   node job-pipeline.js list [status|variant]            List tracked jobs
-  node job-pipeline.js status <job-id> <new-status> [YYYY-MM-DD]
+  node job-pipeline.js status <job-id> <new-status> [YYYY-MM-DD] [--cv NAME]
                                                         Update job status, dating the
                                                         outcome from the decline itself
   node job-pipeline.js status <job-id> rejected --reason <category> --why "..." [--of <id>]

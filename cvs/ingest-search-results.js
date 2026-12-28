@@ -523,6 +523,7 @@ Options:
         }
         archive.updated = new Date().toISOString().split('T')[0];
         fs.writeFileSync(archivePath, JSON.stringify(archive, null, 2) + '\n');
+        syncDashboard();
         saveJobs(data);
       }
       console.log(`\nDone: ${closed.length} closed, ${data.jobs.length} remaining.`);

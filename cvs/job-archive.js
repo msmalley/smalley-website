@@ -20,6 +20,7 @@ function loadArchive() {
 function saveArchive(archive) {
   archive.updated = new Date().toISOString().split('T')[0];
   fs.writeFileSync(archivePath, JSON.stringify(archive, null, 2) + '\n');
+  syncDashboard();
 }
 
 const norm = v => (v || '').toLowerCase().replace(/[^a-z0-9]/g, '');

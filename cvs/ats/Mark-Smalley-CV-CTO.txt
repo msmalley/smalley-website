@@ -53,7 +53,7 @@ AI-augmented engineering methodology applied to framework-level architecture. Bu
 
 • Proved the architecture by retiring per-game engines into it: all 15 draughts variants now run on a single 483-line plugin with no variant-specific code, and Dungeon Chess was built entirely on the consumer APIs with zero engine forks
 
-• Built and deployed the first board game MCP server (tools.moddable.games): 94 AI-callable tools, Cloudflare Worker with Durable Object sessions, MCP + REST + OpenAPI + llms.txt, serving 250K+ requests per week from external AI agents
+• Built and deployed the first board game MCP server (tools.moddable.games): 94 AI-callable tools, Cloudflare Worker with Durable Object sessions, MCP + REST + OpenAPI + llms.txt, serving around 30,000 requests a week
 
 • Engineered the AI and test layers: minimax with transposition tables and quiescence search, MCTS, per-family evaluators and opening books, and an AI for hidden-piece games that plays from its own side's view, backed by 9,462 tests across 317 suites
 

@@ -16,16 +16,16 @@ html{background:#0B0F1A}body{opacity:0;transition:opacity .15s ease}
 @media(max-width:600px){.engine-embed-demo__controls{grid-template-columns:1fr}.engine-embed-demo{padding:1rem}}
 </style>
 <title>The Moddable Layer Cake — Mark Smalley</title>
-<meta name="description" content="How we decomposed a JS monolith into four layers where data flows downhill. Rules, Engine, Tools, Web. Over 1 million MCP requests per week from external AI agents.">
+<meta name="description" content="How we decomposed a JS monolith into four layers where data flows downhill. Rules, Engine, Tools, Web. Each layer can be replaced without touching the others.">
 <meta property="og:title" content="The Moddable Layer Cake">
-<meta property="og:description" content="How we decomposed a JS monolith into four layers where data flows downhill. Over 1M MCP requests per week from AI agents prove the architecture works.">
+<meta property="og:description" content="How we decomposed a JS monolith into four layers where data flows downhill. Each layer can be replaced without touching the others.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://smalley.my/thoughts/the-moddable-layer-cake/">
 <meta property="og:site_name" content="Mark Smalley">
 <meta property="og:image" content="https://smalley.my/img/og/thoughts-layer-cake.jpg?v=1.0.59">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Moddable Layer Cake">
-<meta name="twitter:description" content="How we decomposed a JS monolith into four layers where data flows downhill. Over 1M MCP requests per week from AI agents prove the architecture works.">
+<meta name="twitter:description" content="How we decomposed a JS monolith into four layers where data flows downhill. Each layer can be replaced without touching the others.">
 <meta name="twitter:image" content="https://smalley.my/img/og/thoughts-layer-cake.jpg?v=1.0.59">
 <link rel="canonical" href="https://smalley.my/thoughts/the-moddable-layer-cake/">
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -53,7 +53,9 @@ html{background:#0B0F1A}body{opacity:0;transition:opacity .15s ease}
 
       <p>Several weeks ago I went silent on social media and disappeared into what became a 1,027-commit sprint. The goal was to replace our client-rendered JavaScript monolith with something architecturally correct. Something where data flows in one direction, each layer has one job, and the rendering layer is so thin that you can delete it and rebuild from scratch in days without losing anything.</p>
 
-      <p>This post explains what we built, why, and how it's now serving over 1 million MCP tool requests per week to external AI agents who discovered the system autonomously.</p>
+      <p>This post explains what we built, why, and what happened when the tools layer opened up to AI agents.</p>
+
+      <p class="article-correction"><em>Corrected 28 December 2026: the first version of this post claimed over a million MCP requests per week from external agents. That was one week's spike, not sustained use. The section on traffic now gives both figures with dates.</em></p>
 
       <h2>What is Moddable.Games</h2>
 
@@ -207,13 +209,15 @@ html{background:#0B0F1A}body{opacity:0;transition:opacity .15s ease}
       loadFamilies();
       </script>
 
-      <h2>1 Million Requests Per Week</h2>
+      <h2>A Million Requests, Once</h2>
 
-      <p>The tools layer serves over 1 million MCP requests per week from external AI agents. These are not our own bots. They are third-party agents (Claude, GPT, and others) that discovered our tools through the <code>.well-known/mcp.json</code> endpoint and started making calls autonomously. They generate chess puzzles, roll oracle tables, look up game rules, render board SVGs, and play full games against our AI opponents.</p>
+      <p>In the last week of July 2026, Cloudflare logged a million invocations of the tools Worker in seven days, up almost 5,900% on the week before, with ten errors and half a millisecond of CPU time per request. I posted the screenshot. The architecture held up, and that part of the story is true.</p>
 
-      <p>This happened without marketing. No launch post. No Product Hunt campaign. AI agents found the system because we published machine-readable discovery endpoints and the tools were genuinely useful. The architecture made it possible: because the tools layer is a standalone service with a clean API contract, any consumer (browser, bot, agent, CLI) can interact with it identically.</p>
+      <p>The chart should have given the rest away. The line went up in a single step and stayed perfectly flat, which is what one automated client looping on an endpoint looks like, not adoption. By December the tools Worker was serving around 30,000 requests a week across MCP, REST and embeds: smaller, steadier, and a far more honest measure of use.</p>
 
-      <p>250,000 of those weekly requests are MCP tool calls specifically. The rest are REST API calls and embed interactions. The number has grown every week since we deployed the discovery endpoints, with no plateau in sight.</p>
+      <p>None of that traffic came from marketing. No launch post. No Product Hunt campaign. AI agents found the system because we published machine-readable discovery endpoints and the tools were genuinely useful. The architecture made it possible: because the tools layer is a standalone service with a clean API contract, any consumer (browser, bot, agent, CLI) can interact with it identically.</p>
+
+      <p>The lesson for anyone publishing an MCP server: count distinct clients, not requests. A single misbehaving agent can make a quiet service look like a hit, and a big number from it is worth less than a small number you can explain.</p>
 
       <h2>The Private Layer as Business Model</h2>
 
@@ -234,7 +238,7 @@ html{background:#0B0F1A}body{opacity:0;transition:opacity .15s ease}
         <li>83 MCP tools across 9 namespaces</li>
         <li>3 new embeddable widgets (Oracle/RPG, Nukes combat, Talisman)</li>
         <li>Full rules API with 2,445 discoverable endpoints</li>
-        <li>Over 1 million tool requests per week from external agents</li>
+        <li>A one-week spike of a million tool requests, served with ten errors</li>
         <li>The web layer rebuilt from scratch twice during the sprint, proving it's genuinely disposable</li>
       </ul>
 
@@ -251,7 +255,7 @@ html{background:#0B0F1A}body{opacity:0;transition:opacity .15s ease}
 
       <p>Contributing a game no longer requires engineering skill. A game designer writes a YAML file. A community member edits structured data. That contribution automatically propagates upward: playable in the engine, callable via MCP, rendered on the web. No layer touched. No deployment needed beyond rules.</p>
 
-      <p>The 1 million weekly requests from external AI agents prove the architecture creates value beyond what any single frontend could deliver. Browsers are one consumer. AI agents are another. Discord bots, mobile apps, voice assistants, embedded hardware: every new consumer benefits from the same rules, the same engine, the same tools. None of them need the web layer to exist.</p>
+      <p>The tools layer is how the architecture creates value beyond what any single frontend could deliver. Browsers are one consumer. AI agents are another. Discord bots, mobile apps, voice assistants, embedded hardware: every new consumer benefits from the same rules, the same engine, the same tools. None of them need the web layer to exist.</p>
 
       <p>Four layers, one direction, no shortcuts upward. That's the cake and it took 1,027 commits to bake.</p>
 

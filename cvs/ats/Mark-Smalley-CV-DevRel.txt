@@ -42,7 +42,7 @@ Open Source & Developer Community
 
 • Moddable Rules (rules.moddable.games) — open rulebook system and JSON API: 58 games and 298 variants generate 1,158 rule pages and 1,423 PDFs from a single content source, with oracle tables and entity indexes exposed to developers and AI agents
 
-• MCP Tools Server (tools.moddable.games) — first board game engine MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt on a Cloudflare Worker, serving 250K+ requests per week from external AI agents
+• MCP Tools Server (tools.moddable.games) — first board game engine MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt on a Cloudflare Worker, serving around 30,000 requests a week
 
 • ForgeHorde (github.com/Moddable-Games/forgehorde) — MIT-licensed studio of local open models: 42 tools, each a browser form, REST call and MCP tool, with a plug-in format and a public record of every model tried
 
@@ -84,7 +84,7 @@ Open-source games studio shipping a developer-facing engine, Consumer SDKs, MCP 
 
 • Built the rulebook publishing pipeline behind rules.moddable.games: 58 games and 298 variants generating 1,158 rule pages and 1,423 PDFs totalling 48,328 indexed pages from one content source
 
-• Deployed tools.moddable.games — first board game MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt, serving 250K+ requests per week from external AI agents. One-command connection from any MCP client
+• Deployed tools.moddable.games — first board game MCP server: 94 AI-callable tools, MCP + REST + OpenAPI + llms.txt, serving around 30,000 requests a week. One-command connection from any MCP client
 
 • Wrote developer documentation spanning plugins (Build a Variant, Crazyhouse, Poison Chess), consumer integration (Dungeon Chess guide), full API reference, SDK demo page, and a Developers section with connection guides and build examples
 

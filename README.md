@@ -46,6 +46,9 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 
 ## Changelog
 
+#### 2026-12-29
+- The MCP server is now findable from the site itself: linked under Contact in the footer, listed in `/llms.txt` and `/cv.json`, and its AI Catalog is linked from the homepage head
+
 #### 2026-12-28
 - Job pipeline: `status` takes `--cv` to record which CV was sent, and changes to archived applications (such as a later decline) now update the dashboard too
 - Dashboard stays in step with the job pipeline: every script that changes the job list refreshes the dashboard's jobs data on exit, the header shows when jobs were last synced, ads too short to score get their own "Read these yourself" panel, and employer-board leads are labelled by channel
@@ -61,7 +64,7 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 - Job ingest no longer mistakes numeric board ids for LinkedIn ids, and re-scoring only ever touches open leads
 - Agent-readable site: `/cv.json`, `/llms.txt` and schema.org Person data on the homepage, generated from the data files on every version bump with live Moddable figures
 - The public profile data no longer carries a phone number or referees' contact details
-- Public MCP server (mcp.smalley.my, not yet deployed): profile, experience search, job description matching against the public CVs, and an intro queue that is read by hand; discoverable through an MCP server card and `/.well-known/ai-catalog.json`
+- Public MCP server (mcp.smalley.my): profile, experience search, job description matching against the public CVs, and an intro queue that is read by hand; discoverable through an MCP server card and `/.well-known/ai-catalog.json`
 - The job matcher's scoring core no longer touches the file system, so the CLI and the MCP server run identical code
 - Job matching reads requirements more accurately: company prose, recruiter voice, salary lines and duplicated ad text no longer count as requirements, and sentences run together without a space are split
 - Job ingest and enrichment flag roles that need SC or DV security clearance (five years of UK residency) and keep them off the actionable list; rejections gain an `eligibility` category

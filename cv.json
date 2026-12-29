@@ -2,7 +2,7 @@
   "name": "Mark Smalley",
   "headline": "Engineering Leader · Protocol Architect · AI-Native Builder",
   "url": "https://smalley.my/",
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "availability": {
     "status": "available",
     "seeking": "Open to Head of Engineering, CTO, RegTech, and DevRel roles",
@@ -355,6 +355,8 @@
     }
   ],
   "links": {
+    "mcp": "https://mcp.smalley.my/mcp",
+    "mcp_server_card": "https://mcp.smalley.my/mcp/server-card",
     "llms": "https://smalley.my/llms.txt",
     "portfolio": "https://smalley.my/portfolio/",
     "writing": "https://smalley.my/thoughts/",

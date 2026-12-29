@@ -22,6 +22,7 @@ const { getProofPoints } = require('../cvs/parse-cv-proofs');
 
 const ROOT = path.resolve(__dirname, '..');
 const DOMAIN = 'https://smalley.my';
+const MCP_ORIGIN = 'https://mcp.smalley.my';
 
 function readData(name) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', name + '.json'), 'utf8'));
@@ -106,6 +107,8 @@ function buildCV(stats) {
     speaking: p.speaking,
     recognition: p.media_recognition,
     links: {
+      mcp: `${MCP_ORIGIN}/mcp`,
+      mcp_server_card: `${MCP_ORIGIN}/mcp/server-card`,
       llms: `${DOMAIN}/llms.txt`,
       portfolio: `${DOMAIN}/portfolio/`,
       writing: `${DOMAIN}/thoughts/`,
@@ -126,6 +129,7 @@ function buildLlmsTxt(cv, stats) {
   sections.push([
     '## Profile',
     line('Structured CV (JSON)', `${DOMAIN}/cv.json`, 'roles, skills, protocols and achievements in one document'),
+    line('MCP server', `${MCP_ORIGIN}/`, `ask about availability and experience, score a job description, or request an intro; connect to ${MCP_ORIGIN}/mcp (streamable HTTP, no key needed)`),
     line('CVs', `${DOMAIN}/cvs/`, 'CTO, RegTech and DevRel versions with PDF downloads'),
     line('Workflow', `${DOMAIN}/workflow/`, 'how the work gets built, agents included'),
     line('RegTech', `${DOMAIN}/regtech/`, 'regulatory technology background')
@@ -198,6 +202,7 @@ function buildPersonJsonLd(cv) {
     START,
     '<link rel="alternate" type="application/json" href="/cv.json" title="Structured CV">',
     '<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">',
+    '<link rel="alternate" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json" title="AI Catalog (MCP server)">',
     '<script type="application/ld+json">',
     json,
     '</script>',
@@ -225,7 +230,7 @@ function buildAiCatalog() {
     entries: [{
       identifier: 'urn:air:smalley.my:mcp:mark',
       type: 'application/mcp-server-card+json',
-      url: 'https://mcp.smalley.my/mcp/server-card'
+      url: `${MCP_ORIGIN}/mcp/server-card`
     }]
   };
   fs.mkdirSync(path.join(ROOT, '.well-known'), { recursive: true });

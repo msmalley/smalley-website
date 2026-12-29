@@ -7,7 +7,8 @@
       SM.el('div', { class: 'sm-footer-col' },
         SM.el('div', { class: 'sm-footer-label' }, 'Contact'),
         SM.el('a', { href: 'mailto:mark@smalley.my' }, 'mark@smalley.my'),
-        SM.el('span', null, '+44 (0) 7526 860 262')
+        SM.el('span', null, '+44 (0) 7526 860 262'),
+        SM.el('a', { href: 'https://mcp.smalley.my/', target: '_blank', rel: 'noopener' }, 'Ask my agent (MCP)')
       ),
       SM.el('div', { class: 'sm-footer-col' },
         SM.el('div', { class: 'sm-footer-label' }, 'Links'),

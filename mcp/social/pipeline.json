@@ -1434,6 +1434,43 @@
         "impressions": 0,
         "likes": 0
       }
+    },
+    {
+      "id": "destinations-unknown-twitter",
+      "created": "2026-12-31",
+      "status": "posted",
+      "posted": "2026-12-31T12:02:59Z",
+      "posted_by": "mark",
+      "platform_id": "2138606844021182558",
+      "url": "https://x.com/m_smalley/status/2138606844021182558",
+      "type": "article-launch",
+      "trigger": "New smalley.my article: Destinations Unknown: Introducing Kara McLaudden",
+      "platforms": [
+        "twitter"
+      ],
+      "content": "During Covid I took a few months off work to make a concept album in LMMS. It never had a title track as I had no way to voice it. Now it does. Meet Kara McLaudden: a fictional singer with a synthetic voice, and a song rebuilt part by part in #ForgeHorde https://smalley.my/thoughts/destinations-unknown/",
+      "chars": 278,
+      "angle": "History first: the Covid album that never had a title track; Kara as the voice it lacked",
+      "notes": "Mark chose the history-first option, then changed '6 months' to 'a few months' and split the first sentence in two."
+    },
+    {
+      "id": "destinations-unknown-linkedin",
+      "created": "2026-12-31",
+      "status": "posted",
+      "posted": "2026-12-31T12:08:57Z",
+      "posted_by": "mark",
+      "platform_id": "urn:li:share:7544374033471934464",
+      "activity_urn": "urn:li:activity:7544374034193620993",
+      "url": "https://www.linkedin.com/posts/msmalley_during-covid-i-took-a-few-months-off-work-activity-7544374034193620993-nVtA",
+      "type": "article-launch",
+      "trigger": "New smalley.my article: Destinations Unknown: Introducing Kara McLaudden",
+      "platforms": [
+        "linkedin"
+      ],
+      "content": "During Covid I took a few months off work to do something that had always been on my bucket list: make a concept album, with each song dedicated to someone or something important in my life. It was called Destinations Unknown.\n\nIt never had a title track, as I had no way to voice one.\n\nIt does now. Kara McLaudden is a fictional singer with a synthetic voice, made with open models running on my laptop. The voice is not the important part though. AI music models hand you a finished recording to keep or throw away, whilst ForgeHorde, the open-source studio being built at Moddable.Games, lets my agents and me split that recording into parts, turn them back into notes and clips, and keep changing them until everyone is happy.\n\nThe music video was made the same way, from NASA / JPL-Caltech's travel posters for other worlds. My write-up, with the video: https://smalley.my/thoughts/destinations-unknown/",
+      "chars": 908,
+      "angle": "The album and its missing title track; editing a generated song rather than keeping or discarding it as 'the most important part'",
+      "notes": "Mark's edits: 'It never had a title track' on its own line, 'the open-source studio being built at Moddable.Games' instead of 'our open-source studio', present tense, and 'until everyone is happy'."
     }
   ],
   "moddable_posts": [

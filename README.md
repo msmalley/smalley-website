@@ -46,6 +46,10 @@ GitHub Pages with custom domain (`smalley.my`). Push to `main` to deploy.
 
 ## Changelog
 
+#### 2026-12-31
+- New article: Destinations Unknown: Introducing Kara McLaudden, on a fictional singer, her first song and music video, and the audio editor they were made in
+- Articles can set a portrait beside a paragraph, with the picture matching the height of the text
+
 #### 2026-12-29
 - The MCP server is now findable from the site itself: linked under Contact in the footer, listed in `/llms.txt` and `/cv.json`, and its AI Catalog is linked from the homepage head
 

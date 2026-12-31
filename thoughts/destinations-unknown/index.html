@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B0F1A">
+<style>html{background:#0B0F1A}body{opacity:0;transition:opacity .15s ease}</style>
+<title>Destinations Unknown: Introducing Kara McLaudden — Mark Smalley</title>
+<meta name="description" content="A cyberpunk city with one four-note motif, an audio editor that began as an LMMS companion, and a song built in it: how Kara McLaudden, a fictional singer with a synthetic voice, got her first song and its video.">
+<meta property="og:title" content="Destinations Unknown: Introducing Kara McLaudden">
+<meta property="og:description" content="A cyberpunk city with one four-note motif, an audio editor that began as an LMMS companion, and a song built in it: how Kara McLaudden, a fictional singer with a synthetic voice, got her first song and its video.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://smalley.my/thoughts/destinations-unknown/">
+<meta property="og:site_name" content="Mark Smalley">
+<meta property="og:image" content="https://smalley.my/img/og/thoughts-destinations-unknown.jpg?v=1.0.62">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Destinations Unknown: Introducing Kara McLaudden">
+<meta name="twitter:description" content="A cyberpunk city with one four-note motif, an audio editor that began as an LMMS companion, and a song built in it: how Kara McLaudden, a fictional singer with a synthetic voice, got her first song and its video.">
+<meta name="twitter:image" content="https://smalley.my/img/og/thoughts-destinations-unknown.jpg?v=1.0.62">
+<link rel="canonical" href="https://smalley.my/thoughts/destinations-unknown/">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/_sm.css?v=1.0.62">
+<link rel="stylesheet" href="../../css/thoughts.css?v=1.0.62">
+<link rel="stylesheet" href="../../css/pages.css?v=1.0.62">
+</head>
+<body>
+<div id="nav-root"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Thoughts</div>
+    <h1>Destinations Unknown: Introducing Kara McLaudden</h1>
+  </div>
+</section>
+
+<section class="page-content">
+  <div class="container">
+    <div class="article-content">
+      <div class="article-date">December 2026 · 6 min read</div>
+
+      <div class="article-profile">
+        <div class="article-profile-image">
+          <img src="../../img/thoughts/destinations-unknown/kara-mclaudden.jpg" alt="Kara McLaudden singing with her eyes closed: long hair fading from teal to pink, freckles and a black high-necked top, lit red from one side and blue from the other">
+        </div>
+        <p>Kara McLaudden has one song, a five-minute video, <a href="https://www.youtube.com/@KaraMcLaudden" target="_blank" rel="noopener">her own YouTube channel</a>, but no pulse beyond the heartbeat in her music. She's a fictional singer with a synthetic voice. So is Duke; the man from the static who talks to her. Everything you hear them say or sing came from open models running on my laptop, and everything around their voices was arranged by hand and scripts from within a web-based audio editor that didn't even exist two blog posts ago.</p>
+      </div>
+
+      <figure>
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/3ZhlcdS8yYY" title="Destinations Unknown by Kara McLaudden (music video)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <figcaption>Destinations Unknown, on <a href="https://www.youtube.com/@KaraMcLaudden" target="_blank" rel="noopener">Kara McLaudden's YouTube channel</a></figcaption>
+      </figure>
+
+      <p>This is the third post about the same city. <a href="../../thoughts/neon-knights-local-models/">The first</a> was about District 42, a cyberpunk city built mostly by scripts used to test frontier models. <a href="../../thoughts/forgehorde-after-district-42/">The second</a> was about ForgeHorde, the open-source studio those scripts turned into as a way to test local open weight models. This post follows a single thread through both of them, from four notes in a neon-drenched noodle bar to a finished song with its own music video.</p>
+
+      <h2>One city, one motif</h2>
+
+      <p>Every unique building in District 42 gets its own music. The genres vary on purpose, from jazz noir in the lounge bar to chiptune in the arcade and lo-fi hip hop with a koto in the noodle bar, because walking through a door should feel like a change of place.</p>
+
+      <p>Two things stop each location from sounding like a different game. Every track is in D minor or one of its close relatives, and every track quotes the same four notes somewhere, in the melody, the bass or the bells: D, C, A, F. Most players will never notice. It is there so that the city sounds like one city.</p>
+
+      <p>None of those tracks were generated as finished audio. Each was written as a plan, turned into an <a href="https://lmms.io" target="_blank" rel="noopener">LMMS</a> project by a script, and rendered without opening the program. That gave me exact tempos, keys and bar counts, loops that join without a click, and projects I could still open and change by hand. The last part turned out to matter most.</p>
+
+      <h2>From LMMS to our own editor</h2>
+
+      <p>On the same day ForgeHorde gained an audio editor, it could open LMMS projects and save them back, which meant the city's tracks could be opened in a browser, by me or by an agent, from day one.</p>
+
+      <p>Opening a file is the easy half. It also had to sound the same, so levels, panning and reverb were matched to LMMS until one of the album tracks sat within 0.2 dB of LMMS's own render. Plug-in instruments, automation, a drum machine, looped clips, ducking and loudness targets followed over the next few weeks.</p>
+
+      <p>That covers a game loop. A whole song, with a singer in it, is a bigger test.</p>
+
+      <figure>
+        <img src="../../img/thoughts/destinations-unknown/audio-editor.png" alt="ForgeHorde's Audio editor with Destinations Unknown open: coloured tracks for soft voices, string chords, bass and drums on a timeline, with volume and pan sliders on the left and the drum machine's step grid for kick, snare, ghost hit and hat below" loading="lazy">
+        <figcaption>Destinations Unknown in ForgeHorde's Audio editor, with the drum machine open</figcaption>
+      </figure>
+
+      <h2>The missing title track</h2>
+
+      <p>The clubs of District 42 offer to play DJ Kaspa's <a href="https://soundcloud.com/dj-k-aspa" target="_blank" rel="noopener"><em>Destinations Unknown</em></a>, an album of 13 tracks. Although the album has a title, it never had a title track.</p>
+
+      <p>That album is mine. I made it during Covid, when I took six months off work to sit down with my bucket list to accomplish something I had always wanted to do: create a concept album, with each song dedicated to someone or something important that had happened in my life up to that point.</p>
+
+      <p>Played in order, the 13 tracks also tell a story of their own: a launch, a drift through space, odd bulletins on the radio, first contact, a war somebody is selling, people for whom nothing is ever enough, and then a freedom that was there all along. The new song is that whole trip, told by the one on board. All 13 titles are hidden in the words. None of the album's sampled voices are quoted, because several of them belong to other people. The song borrows the themes and leaves the recordings alone.</p>
+
+      <p>This week I finally had the opportunity to test some new local models, and to train one of them, Stable Audio 3, on my own musical creations. Those experiments stayed out of this song. Of the two models that can sing, YuE2 had the more believable voice and ACE Music v1 Flash was better at putting voices together. Both returned what these models always return: a finished recording that you can keep or throw away.</p>
+
+      <h2>Taking a finished song apart</h2>
+
+      <p>A finished recording is hard to change. If the bass is too heavy or one word lands late, the usual answer is to generate the whole song again and hope. ForgeHorde's answer is to take the recording apart.</p>
+
+      <p><strong>The Stems Tool</strong> splits a song into vocals, drums, bass and everything else. <strong>The To Notes Tool</strong> listens to one of those parts and writes down what was played. In the Audio editor, a voice can then be cut into clips to move, trim or repeat, a bass line becomes notes on a piano roll, and a beat becomes a pattern in a drum machine. That changes what you can do with a generated song:</p>
+
+      <ul>
+        <li><strong>Fix one thing</strong> — a late word or a heavy bass is a small edit, not a new song</li>
+        <li><strong>Keep the tune, change the sound</strong> — the same notes can play through a sampler, a synth or a plug-in</li>
+        <li><strong>Reuse what works</strong> — a good line can come back wider, further away or an octave lower</li>
+        <li><strong>Mix models</strong> — each part can come from whichever model does it best</li>
+        <li><strong>Share the work</strong> — a script or an agent can edit the same song that I have open in the browser</li>
+      </ul>
+
+      <p>This song used all of them. Kara's lead vocal came from YuE2, her backing vocals from ACE Music and the solo sitar from Stable Audio 3. Sung at the same time as the lead, the backing takes clashed with it. Moved into the gaps after her lines, they sounded like answers.</p>
+
+      <p>Being able to edit everything is also a good reason to stop. Replaying more of the melodies as notes made the song sound worse than the recording it came from, so I cut it back to the layers worth keeping and built on those. Less is more.</p>
+
+      <h2>Travel posters into a music video</h2>
+
+      <p>The video runs for just under five minutes. It was cut and rendered in ForgeHorde's Video editor, and its raw material is a set of travel posters for places nobody has been: the ones NASA's Jet Propulsion Laboratory made for other worlds. The original album's covers were already crops of two of them, TRAPPIST-1e on the front and Europa on the back, so the video went looking for the rest of the series.</p>
+
+      <p>A poster is one flat picture, and a video needs parts that move. Mars, Kepler-16b, Titan, both covers and two backgrounds were redrawn as layered vector drawings by Unlimited-SVG, a model that runs on the same laptop. It was good at planets and bad at people, whom it broke. The skydiver, the couple, the station and the postcards were cut out by name with SAM 3 and traced instead.</p>
+
+      <figure>
+        <img src="../../img/thoughts/destinations-unknown/shadow.jpg" alt="A figure in a space helmet and backpack walks away across a pink landscape while a long shadow stays behind in the foreground" loading="lazy">
+        <figcaption>&quot;Left my shadow at the launching line&quot;: the walker leaves and the shadow stays</figcaption>
+      </figure>
+
+      <h2>What it was for</h2>
+
+      <p>The last post ended by saying that the picture, the song and the film stay open for the next change. This was the test of that. The song began as a finished recording and ended as an arrangement, and every revision since has changed a part rather than replaced the whole.</p>
+
+      <p>District 42 has a motif, its clubs have an album, and the album finally has its title track.</p>
+
+      <p><strong>Credits.</strong> Poster artwork courtesy NASA/JPL-Caltech, adapted. Singing models: YuE2 and <a href="https://acemusic.ai" target="_blank" rel="noopener">ACE Music</a>. Made in <a href="https://forge.moddable.games" target="_blank" rel="noopener">ForgeHorde</a>, which is open source on <a href="https://github.com/Moddable-Games/forgehorde" target="_blank" rel="noopener">GitHub</a>.</p>
+
+      <div class="article-tags">
+        <a class="pill" href="../../explore/?tag=AI/LLM">AI/LLM</a>
+        <a class="pill" href="../../explore/?tag=Open source">Open source</a>
+        <a class="pill" href="../../explore/?tag=Moddable Games">Moddable Games</a>
+        <a class="pill" href="../../explore/?tag=Game design">Game design</a>
+        <a class="pill" href="../../explore/?tag=LMMS">LMMS</a>
+        <a class="pill" href="../../explore/?tag=YuE2">YuE2</a>
+        <a class="pill" href="../../explore/?tag=ACE Music">ACE Music</a>
+        <a class="pill" href="../../explore/?tag=SAM 3">SAM 3</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+<script src="../../js/sm-loader.js?v=1.0.62"></script>
+</body>
+</html>

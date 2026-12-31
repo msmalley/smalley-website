@@ -544,6 +544,41 @@
   border: 1px solid var(--sm-border);
   margin: 0 0 8px;
 }
+.article-content figure .video-embed {
+  margin: 0 0 8px;
+}
+/* Portrait beside a paragraph: the picture takes its height from the text */
+.article-content .article-profile {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  gap: 24px;
+  margin: 0 0 20px;
+}
+.article-content .article-profile p {
+  margin: 0;
+}
+.article-content .article-profile-image {
+  position: relative;
+}
+.article-content .article-profile-image img {
+  position: absolute;
+  inset: 6px 0;
+  width: 100%;
+  height: calc(100% - 12px);
+  margin: 0;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+@media (max-width: 768px) {
+  .article-content .article-profile {
+    grid-template-columns: 1fr;
+  }
+  .article-content .article-profile-image {
+    width: 160px;
+    height: 200px;
+    margin: 0 auto;
+  }
+}
 .article-content .figure-trio {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

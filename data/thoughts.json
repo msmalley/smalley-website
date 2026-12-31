@@ -1,5 +1,23 @@
 [
   {
+    "slug": "destinations-unknown",
+    "title": "Destinations Unknown: Introducing Kara McLaudden",
+    "shortTitle": "Destinations Unknown: Introducing Kara McLaudden",
+    "date": "2026-12-31",
+    "readingTime": "6 min",
+    "tags": [
+      "AI/LLM",
+      "Open source",
+      "Moddable Games",
+      "Game design",
+      "LMMS",
+      "YuE2",
+      "ACE Music",
+      "SAM 3"
+    ],
+    "excerpt": "A cyberpunk city with one four-note motif, an audio editor that began as an LMMS companion, and a song built in it: how Kara McLaudden, a fictional singer with a synthetic voice, got her first song and its video."
+  },
+  {
     "slug": "forgehorde-after-district-42",
     "title": "Forged in District 42: How the Scripts Became a Studio",
     "shortTitle": "Forged in District 42: The Scripts Became a Studio",
